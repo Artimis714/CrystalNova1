@@ -332,6 +332,10 @@ DEF KRIS EQU __trainer_class__
 	const VRENI
 	const JANICA
 	const HANNI
+	const AMELIA
+	const FELICIA
+	const ROSALIE
+	const VIOLET
 
 	trainerclass TEACHER ; 22
 	const COLETTE
@@ -632,7 +636,7 @@ DEF KRIS EQU __trainer_class__
 	const MARTHA
 	const GRACE
 	const MARGRET ; Ghost
-	const AGATHA
+	const AGATHA ; Unused
 	const REBECCA
 	const DORIS
 
@@ -643,6 +647,10 @@ DEF KRIS EQU __trainer_class__
 	const ANTON
 	const SCOTTY
 	const TORSTEIN
+	const ALVIN
+	const MARCUS
+	const PIERCE
+	const FLOYD
 
 	trainerclass POKEFANM ; 3b
 	const WILLIAM

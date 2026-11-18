@@ -220,7 +220,9 @@ INCLUDE "maps/ViridianGym.asm"
 INCLUDE "maps/SoulHouse.asm"
 INCLUDE "maps/MossIsleHouse1.asm"
 INCLUDE "maps/MossIsleHouse2.asm"
-
+INCLUDE "maps/ViridianForest.asm"
+INCLUDE "maps/CitrineHouse1.asm"
+INCLUDE "maps/CitrineHouse2.asm"
 
 
 SECTION "Map Scripts 14", ROMX
@@ -533,6 +535,10 @@ INCLUDE "maps/BreakwaterPokecenter.asm"
 INCLUDE "maps/BreakwaterMart.asm"
 INCLUDE "maps/CitrineMayorF1.asm"
 INCLUDE "maps/CitrineMayorF2.asm"
+INCLUDE "maps/CitrineHouse3.asm"
+INCLUDE "maps/CitrineHouse4.asm"
+INCLUDE "maps/CitrineHouse5.asm"
+INCLUDE "maps/CitrineHouse6.asm"
 
 SECTION "Map Scripts 35", ROMX
 INCLUDE "maps/ViridianCityGate.asm"
@@ -544,16 +550,9 @@ SECTION "Map Scripts 36", ROMX
 INCLUDE "maps/CeruleanCave1F.asm"
 INCLUDE "maps/CeruleanCave2F.asm"
 INCLUDE "maps/CeruleanCave3F.asm"
-INCLUDE "maps/ViridianForest.asm"
 INCLUDE "maps/SeafoamCaveB1.asm"
 INCLUDE "maps/SeafoamCaveB2.asm"
 INCLUDE "maps/SeafoamCaveB3.asm"
-INCLUDE "maps/CitrineHouse1.asm"
-INCLUDE "maps/CitrineHouse2.asm"
-INCLUDE "maps/CitrineHouse3.asm"
-INCLUDE "maps/CitrineHouse4.asm"
-INCLUDE "maps/CitrineHouse5.asm"
-INCLUDE "maps/CitrineHouse6.asm"
 INCLUDE "maps/MossCaveRuins.asm"
 INCLUDE "maps/CitrineGameCorner.asm"
 INCLUDE "maps/BreakwaterLighthouseB1.asm"

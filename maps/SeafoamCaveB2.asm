@@ -3,6 +3,10 @@
 	const SEAFOAM2_BOULDER2
 	const SEAFOAM2_ARTICUNO
 	const SEAFOAM2_BLUE_ORB
+	const SEAFOAM2_BOARDER_PIERCE
+	const SEAFOAM2_BOARDER_FLOYD
+	const SEAFOAM2_SKIER_ROSALIE
+	const SEAFOAM2_SKIER_VIOLET
 
 SeafoamCaveB2_MapScripts:
 	def_scene_scripts
@@ -85,11 +89,142 @@ Seafoam2ArticunoScript:
 	reloadmapafterbattle
 	end
 
+TrainerBoarderPierce:
+	trainer BOARDER, PIERCE, EVENT_BEAT_BOARDER_PIERCE, BoarderPierceSeenText, BoarderPierceBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BoarderPierceAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerBoarderFloyd:
+	trainer BOARDER, FLOYD, EVENT_BEAT_BOARDER_FLOYD, BoarderFloydSeenText, BoarderFloydBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BoarderFloydAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSkierRosalie:
+	trainer SKIER, ROSALIE, EVENT_BEAT_SKIER_ROSALIE, SkierRosalieSeenText, SkierRosalieBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SkierRosalieAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSkierViolet:
+	trainer SKIER, VIOLET, EVENT_BEAT_SKIER_VIOLET, SkierVioletSeenText, SkierVioletBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SkierVioletAfterBattleText
+	waitbutton
+	closetext
+	end
+
 SeafoamBlueOrbScript: 
 	itemball ICE_ORB
 
 SeafoamArticunoText:
 	text "Ahh ho!"
+	done
+
+SkierVioletSeenText:
+	text "The war is over."
+	line "So they say."
+	done
+
+SkierVioletBeatenText:
+	text "How fitting."
+	line "Another defeat."
+	done
+
+SkierVioletAfterBattleText:
+	text "Peace is just"
+	line "another word"
+	cont "for silence."
+
+	para "Nobody speaks."
+	line "Nobody remembers."
+	done
+
+SkierRosalieSeenText:
+	text "You're from"
+	line "Johto, aren't"
+	cont "you?"
+	done
+
+SkierRosalieBeatenText:
+	text "I'm sorry..."
+	line "I really am."
+	done
+
+SkierRosalieAfterBattleText:
+	text "I never wanted"
+	line "any of this."
+
+	para "Not really."
+	line "I just followed."
+
+	para "..."
+	line "..."
+
+	para "No, you're right"
+	line "that's not good"
+	cont "enough."
+	done
+
+BoarderPierceSeenText:
+	text "Have we met"
+	line "somewhere?"
+	done
+
+BoarderPierceBeatenText:
+	text "Strange..."
+	line "Very strange."
+	done
+
+BoarderPierceAfterBattleText:
+	text "You look so"
+	line "familiar..."
+
+	para "Have we met?"
+
+	para "..."
+	line "..."
+
+	para "Hmm... maybe you"
+	line "just have one of"
+	cont "those faces."
+	done
+
+BoarderFloydSeenText:
+	text "Don't come any"
+	line "closer."
+	done
+
+BoarderFloydBeatenText:
+	text "Enough..."
+	line "Please."
+	done
+
+BoarderFloydAfterBattleText:
+	text "The snow was"
+	line "red that day."
+
+	para "I still see it."
+	line "Every night."
 	done
 
 BouderWedgedText:
@@ -107,12 +242,12 @@ SeafoamCaveB2_MapEvents:
 	warp_event  7, 17, SEAFOAM_CAVE_B1, 1
 	warp_event 35, 21, SEAFOAM_CAVE_B1, 2
 	warp_event 24,  3, SEAFOAM_CAVE_B1, 3
-	warp_event 31,  4, SEAFOAM_CAVE_B1, 4
+	warp_event 23,  5, SEAFOAM_CAVE_B1, 4
 	warp_event 15,  3, SEAFOAM_CAVE_B1, 5
 	warp_event 19,  7, SEAFOAM_CAVE_B1, 6
 	warp_event 21, 12, SEAFOAM_CAVE_B1, 7
 	warp_event 19, 12, SEAFOAM_CAVE_B1, 8
-	warp_event 31, 16, SEAFOAM_CAVE_B1, 9
+	warp_event 19,  9, SEAFOAM_CAVE_B1, 9
 	warp_event 10,  4, SEAFOAM_CAVE_B1, 10
 	warp_event 18, 23, SEAFOAM_CAVE_B3, 1
 	warp_event 19, 23, SEAFOAM_CAVE_B3, 2
@@ -127,3 +262,7 @@ SeafoamCaveB2_MapEvents:
 	object_event 19, 14, SPRITE_BOULDER, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, Seafoam2BoulderScript, EVENT_SEAFOAM2_BOULDER2
 	object_event 20,  3, SPRITE_ARTICUNO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, Seafoam2ArticunoScript, EVENT_SEAFOAM_ARTICUNO
 	object_event 20,  3, SPRITE_ORB, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_ITEMBALL, 0, SeafoamBlueOrbScript, EVENT_SEAFOAM_BLUE_ORB
+	object_event  7, 15, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderPierce, -1
+	object_event 25, 10, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderFloyd, -1
+	object_event 33, 19, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierRosalie, -1
+	object_event 11,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierViolet, -1

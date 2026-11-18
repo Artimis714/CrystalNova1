@@ -1168,6 +1168,37 @@ SkierGroup:
 	db 54, STARMIE
 	db -1 ; end
 
+	; SKIER (6)
+	db "AMELIA@", TRAINERTYPE_NORMAL
+	db 83, LAPRAS
+	db 81, DEWGONG
+	db -1 ; end
+
+	; SKIER (7)
+	db "FELICIA@", TRAINERTYPE_NORMAL
+	db 70, PILOSWINE
+	db 72, MAGNETON
+	db 73, JYNX
+	db 75, STARMIE
+	db -1 ; end
+
+	; SKIER (8)
+	db "ROSALIE@", TRAINERTYPE_NORMAL
+	db 75, DEWGONG
+	db 75, MAGNETON
+	db 75, JYNX
+	db 75, LAPRAS
+	db -1 ; end
+
+	; SKIER (9)
+	db "VIOLET@", TRAINERTYPE_NORMAL
+	db 79, SKARMORY
+	db 81, JYNX
+	db 81, HOUNDOOM
+	db 81, PILOSWINE
+	db 82, LAPRAS
+	db -1 ; end
+
 TeacherGroup:
 	; TEACHER (1)
 	db "COLETTE@", TRAINERTYPE_NORMAL
@@ -1905,6 +1936,38 @@ BoarderGroup:
 	db 53, JYNX
 	db 52, FORRETRESS
 	db 54, STEELIX
+	db -1 ; end
+
+	; BOARDER (6)
+	db "ALVIN@", TRAINERTYPE_NORMAL
+	db 86, SNEASEL
+	db 71, DEWGONG
+	db 75, MAGCARGO
+	db -1 ; end
+
+	; BOARDER (6)
+	db "MARCUS@", TRAINERTYPE_NORMAL
+	db 71, CLOYSTER
+	db 72, SKARMORY
+	db 72, SNEASEL
+	db 75, CHARIZARD
+	db -1 ; end
+
+	; BOARDER (6)
+	db "PIERCE@", TRAINERTYPE_NORMAL
+	db 74, PILOSWINE
+	db 75, HOUNDOOM
+	db 75, LANTURN
+	db 76, CLOYSTER
+	db -1 ; end
+
+	; BOARDER (6)
+	db "FLOYD@", TRAINERTYPE_NORMAL
+	db 77, JYNX
+	db 78, SNEASEL
+	db 78, DEWGONG
+	db 79, PILOSWINE
+	db 79, RHYDON
 	db -1 ; end
 
 TwinsGroup:

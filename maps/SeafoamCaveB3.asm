@@ -1,11 +1,99 @@
 	object_const_def
+	const SEAFOAM3_LORELEI1
 
 SeafoamCaveB3_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, Seafoam3LoreleiCallback
 
-; Map Scripts
+Seafoam3LoreleiCallback:
+	disappear SEAFOAM3_LORELEI1
+
+	checkevent EVENT_BEAT_BOARDER_ALVIN
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_BOARDER_MARCUS
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_BOARDER_PIERCE
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_BOARDER_FLOYD
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_SKIER_AMELIA
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_SKIER_FELICIA
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_SKIER_ROSALIE
+	iffalse .HideLorelei
+	checkevent EVENT_BEAT_SKIER_VIOLET
+	iffalse .HideLorelei
+
+	appear SEAFOAM3_LORELEI1
+	endcallback
+
+.HideLorelei:
+	endcallback
+
+TrainerLoreleiLorelei1:
+	trainer LORELEI, LORELEI1, EVENT_BEAT_SEAFOAM_LORELEI, LoreleiLorelei1SeenText, LoreleiLorelei1BeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext LoreleiLorelei1AfterBattleText
+	waitbutton
+	closetext
+	end
+
+LoreleiLorelei1SeenText:
+	text "So. A trainer"
+	line "from Johto."
+	para "How unfortunate."
+	line "For both of us."
+	done
+
+LoreleiLorelei1BeatenText:
+	text "I have grown"
+	line "rather rusty."
+	done
+
+LoreleiLorelei1AfterBattleText:
+	text "I once served"
+	line "Kanto proudly."
+
+	para "Then came the"
+	line "questioning."
+
+	para "They called me"
+	line "a traitor."
+
+	para "I had refused"
+	line "to look away."
+
+	para "Lance destroyed"
+	line "the Archives."
+
+	para "That was too"
+	line "much for me."
+
+	para "I fled with"
+	line "those I could."
+
+	para "We have lived"
+	line "in hiding since."
+
+	text "..."
+	line "..."
+
+	para "You have been"
+	line "to the ruins?"
+
+	para "You saw them?"
+	line "The shades of"
+	cont "those he killed?"
+
+	para "Then you know"
+	line "why I left."
+	done
 
 SeafoamCaveB3_MapEvents:
 	db 0, 0 ; filler
@@ -20,3 +108,4 @@ SeafoamCaveB3_MapEvents:
 	def_bg_events
 
 	def_object_events
+	object_event 18,  6, SPRITE_LORELEI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerLoreleiLorelei1, EVENT_SEAFOAM_LORELEI_HIDDEN

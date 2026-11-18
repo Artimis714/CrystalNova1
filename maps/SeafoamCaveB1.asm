@@ -1,6 +1,10 @@
 	object_const_def
 	const SEAFOAM1_BOULDER1
 	const SEAFOAM1_BOULDER2
+	const SEAFOAM1_BOARDER_ALVIN
+	const SEAFOAM1_BOARDER_MARCUS
+	const SEAFOAM1_SKIER_AMELIA
+	const SEAFOAM1_SKIER_FELICIA
 
 SeafoamCaveB1_MapScripts:
 	def_scene_scripts
@@ -47,9 +51,124 @@ SeafoamB1SetUpStoneTableCallback:
 SeafoamB1FBoulder:
 	jumpstd StrengthBoulderScript
 
+TrainerBoarderAlvin:
+	trainer BOARDER, ALVIN, EVENT_BEAT_BOARDER_ALVIN, BoarderAlvinSeenText, BoarderAlvinBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BoarderAlvinAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerBoarderMarcus:
+	trainer BOARDER, MARCUS, EVENT_BEAT_BOARDER_MARCUS, BoarderMarcusSeenText, BoarderMarcusBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BoarderMarcusAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSkierAmelia:
+	trainer SKIER, AMELIA, EVENT_BEAT_SKIER_AMELIA, SkierAmeliaSeenText, SkierAmeliaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SkierAmeliaAfterBattleText
+	waitbutton
+	closetext
+	end
+
+TrainerSkierFelicia:
+	trainer SKIER, FELICIA, EVENT_BEAT_SKIER_FELICIA, SkierFeliciaSeenText, SkierFeliciaBeatenText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext SkierFeliciaAfterBattleText
+	waitbutton
+	closetext
+	end
+
 SeafoamBoulderFellThroughText:
 	text "The boulder fell"
 	line "through."
+	done
+
+SkierAmeliaSeenText:
+	text "We had our"
+	line "reasons, Johto."
+	done
+
+SkierAmeliaBeatenText:
+	text "Perhaps not."
+	line "Perhaps not."
+	done
+
+SkierAmeliaAfterBattleText:
+	text "I thought we'd"
+	line "bring peace."
+
+	para "What a fool."
+	line "What a fool."
+	done
+
+SkierFeliciaSeenText:
+	text "Leave Lorelei"
+	line "alone."
+	done
+
+SkierFeliciaBeatenText:
+	text "She must not"
+	line "be disturbed."
+	done
+
+SkierFeliciaAfterBattleText:
+	text "She saved us."
+
+	para "We won't leave"
+	line "her behind."
+	done
+
+BoarderAlvinSeenText:
+	text "Another Johto"
+	line "trainer..."
+	done
+
+BoarderAlvinBeatenText:
+	text "Still standing."
+	line "I see."
+	done
+
+BoarderAlvinAfterBattleText:
+	text "I saw Red fight."
+	line "Just once."
+
+	para "It was enough."
+	line "Believe me."
+	done
+
+BoarderMarcusSeenText:
+	text "You should turn"
+	line "back, Johto."
+	done
+
+BoarderMarcusBeatenText:
+	text "I was wrong."
+	line "Perhaps."
+	done
+
+BoarderMarcusAfterBattleText:
+	text "We thought we"
+	line "were liberators."
+
+	para "Funny, isn't it?"
+	line "We were conquerors."
 	done
 
 SeafoamCaveB1_MapEvents:
@@ -57,15 +176,15 @@ SeafoamCaveB1_MapEvents:
 
 	def_warp_events
 	warp_event  7, 17, SEAFOAM_CAVE_B2, 1
-	warp_event 35, 21, SEAFOAM_CAVE_B2, 2
-	warp_event 27,  4, SEAFOAM_CAVE_B2, 3
-	warp_event 35,  6, SEAFOAM_CAVE_B2, 4
-	warp_event 28,  9, SEAFOAM_CAVE_B2, 5
-	warp_event 25, 10, SEAFOAM_CAVE_B2, 6
+	warp_event 35,  7, SEAFOAM_CAVE_B2, 2
+	warp_event  7,  8, SEAFOAM_CAVE_B2, 5
+	warp_event 23,  3, SEAFOAM_CAVE_B2, 4
+	warp_event 28,  9, SEAFOAM_CAVE_B2, 7
+	warp_event 25, 10, SEAFOAM_CAVE_B2, 8
 	warp_event 20, 14, SEAFOAM_CAVE_B2, 7
 	warp_event 15, 21, SEAFOAM_CAVE_B2, 8
 	warp_event 27, 21, SEAFOAM_CAVE_B2, 9
-	warp_event  7,  8, SEAFOAM_CAVE_B2, 10
+	warp_event 20,  6, SEAFOAM_CAVE_B2, 10
 	warp_event 19, 21, SEAFOAM_GYM, 2
 
 	def_coord_events
@@ -74,4 +193,8 @@ SeafoamCaveB1_MapEvents:
 
 	def_object_events
 	object_event 26, 23, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, SeafoamB1FBoulder, EVENT_SEAFOAM1_BOULDER1
-	object_event 36, 16, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, SeafoamB1FBoulder, EVENT_SEAFOAM1_BOULDER2
+	object_event 33, 24, SPRITE_BOULDER, SPRITEMOVEDATA_STRENGTH_BOULDER, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, SeafoamB1FBoulder, EVENT_SEAFOAM1_BOULDER2
+	object_event 32, 21, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderAlvin, -1
+	object_event 13, 20, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderMarcus, -1
+	object_event 17,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierAmelia, -1
+	object_event  5, 16, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierFelicia, -1
