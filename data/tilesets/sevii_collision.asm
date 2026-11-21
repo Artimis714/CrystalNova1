@@ -31,9 +31,9 @@
 	tilecoll WALL, WALL, WALL, WALL ; 1e
 	tilecoll WALL, WALL, WALL, WALL ; 1f
 	tilecoll WALL, WALL, WALL, WALL ; 20
-	tilecoll WALL, WATER, WALL, WALL ; 21
-	tilecoll WALL, WATER, WALL, WATER ; 22
-	tilecoll WATER, WALL, WALL, WALL ; 23
+	tilecoll BUOY, WATER, BUOY, BUOY ; 21
+	tilecoll CURRENT_RIGHT, CURRENT_RIGHT, CURRENT_UP, CURRENT_UP ; 22
+	tilecoll WATER, BUOY, BUOY, BUOY ; 23
 	tilecoll WALL, WALL, WALL, WALL ; 24
 	tilecoll HOP_DOWN_RIGHT, WALL, WALL, WALL ; 25
 	tilecoll WATER, WATER, FLOOR, WATER ; 26
@@ -43,9 +43,9 @@
 	tilecoll WALL, WALL, WALL, DOOR ; 2a
 	tilecoll WALL, WALL, WALL, WALL ; 2b
 	tilecoll WATER, WATER, WATER, WATER ; 2c
-	tilecoll WATER, WATER, WATER, WATER ; 2d
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 2d
 	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 2e
-	tilecoll WALL, WALL, WALL, WALL ; 2f
+	tilecoll BUOY, BUOY, BUOY, BUOY ; 2f
 	tilecoll WATER, WATER, WATER, WATER ; 30
 	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, FLOOR, FLOOR ; 31
 	tilecoll HOP_RIGHT, WALL, HOP_RIGHT, WALL ; 32

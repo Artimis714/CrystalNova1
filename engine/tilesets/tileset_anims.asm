@@ -145,16 +145,12 @@ TilesetEliteFourRoomAnim:
 	dw NULL,  DoneTileAnimation
 
 TilesetSeviiAnim:
-; Animate the custom Sevii waterfall, flowers, and water.
-; Waterfall tile $53 scrolls vertically.
-; Flower tile $03 and water tile $14 scroll horizontally.
-
 	; Water tile $14
 	dw vTiles2 tile $14, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
 	dw vTiles2 tile $14, WriteTileFromAnimBuffer
 
-	; Flower tile $03 (existing behavior)
+	; Flower tile $03
 	dw vTiles2 tile $03, ReadTileToAnimBuffer
 	dw wTileAnimBuffer, ScrollTileRightLeft
 	dw vTiles2 tile $03, WriteTileFromAnimBuffer
@@ -164,6 +160,11 @@ TilesetSeviiAnim:
 	dw wTileAnimBuffer, ScrollTileDown
 	dw wTileAnimBuffer, ScrollTileDown
 	dw vTiles2 tile $53, WriteTileFromAnimBuffer
+
+	; Current tile $1D (adapted from Ice Path tile $35)
+	dw vTiles2 tile $1D, ReadTileToAnimBuffer
+	dw wTileAnimBuffer, ScrollTileRightLeft
+	dw vTiles2 tile $1D, WriteTileFromAnimBuffer
 
 	dw NULL, DoneTileAnimation
 

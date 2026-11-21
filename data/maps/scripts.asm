@@ -516,9 +516,6 @@ INCLUDE "maps/MansionRuins2.asm"
 
 SECTION "Map Scripts 34", ROMX
 
-INCLUDE "maps/CinnabarVolcano1F.asm"
-INCLUDE "maps/CinnabarVolcano2F.asm"
-INCLUDE "maps/CinnabarVolcano3F.asm"
 INCLUDE "maps/CinnabarVolcanoSummit.asm"
 INCLUDE "maps/Route9.asm"
 INCLUDE "maps/TempestIsle.asm"
@@ -564,3 +561,13 @@ INCLUDE "maps/BreakwaterLighthouseObservationDeck.asm"
 INCLUDE "maps/BreakwaterGym.asm"
 INCLUDE "maps/CitrineLab.asm"
 INCLUDE "maps/BreakwaterSchoolhouse.asm"
+
+SECTION "Map CinabarVolcano1", ROMX
+
+INCLUDE "maps/CinnabarVolcano1F.asm"
+
+SECTION "Map CinabarVolcano2", ROMX
+INCLUDE "maps/CinnabarVolcano2F.asm"
+
+SECTION "Map CinabarVolcano3", ROMX
+INCLUDE "maps/CinnabarVolcano3F.asm"

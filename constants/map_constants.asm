@@ -209,27 +209,26 @@ ENDM
 	map_const ROUTE_21,                                    10, 18 ;  7
 	map_const CINNABAR_ISLAND,                             10,  9 ;  8
 	map_const THUNDER_SEA,                                 10, 26 ;  9
-	map_const TEMPEST_ISLE,                                30, 27 ; 10
-	map_const TEMPEST_ISLE_CAVE1,                          10, 16 ; 11
-	map_const TEMPEST_ISLE_CAVE2,                          15, 25 ; 12
-	map_const TEMPEST_ISLE_CAVE3,                          22, 22 ; 13
-	map_const TEMPEST_ISLE_CAVE4,                          15, 15 ; 14
-	map_const SOUTHERN_SEA,                                25,  9 ; 15
-	map_const CINNABAR_VOLCANO_SUMMIT,                     20, 20 ; 16
-	map_const BREAKWATER_ISLE,                             19, 15 ; 17
-	map_const BREAKWATER_POKECENTER,                        5,  4 ; 18
-	map_const BREAKWATER_MART,                              6,  4 ; 19
-	map_const BREAKWATER_HOUSE1,                            4,  4 ; 20
-	map_const CORAL_SEA,				       10, 25 ; 21
-	map_const BREAKWATER_LIGHTHOUSEB1,                     11, 11 ; 22
-	map_const BREAKWATER_LIGHTHOUSEF1,                     10, 10 ; 23
-	map_const BREAKWATER_LIGHTHOUSEF2,                     10, 10 ; 24
-	map_const BREAKWATER_LIGHTHOUSEF3,                     10, 10 ; 25
-	map_const BREAKWATER_LIGHTHOUSEF4,                     10, 10 ; 26
-	map_const BREAKWATER_LIGHTHOUSE_OBV,                   10,  8 ; 27
-	map_const BREAKWATER_GYM,                               7,  9 ; 28
-	map_const BILLS_HOUSE,                                  4,  4 ; 29
-	map_const BREAKWATER_SCHOOLHOUSE,                       4,  8 ; 30 
+	map_const TEMPEST_ISLE_CAVE1,                          10, 16 ; 10
+	map_const TEMPEST_ISLE_CAVE2,                          15, 25 ; 11
+	map_const TEMPEST_ISLE_CAVE3,                          22, 22 ; 12
+	map_const TEMPEST_ISLE_CAVE4,                          15, 15 ; 13
+	map_const SOUTHERN_SEA,                                25,  9 ; 14
+	map_const CINNABAR_VOLCANO_SUMMIT,                     20, 20 ; 15
+	map_const BREAKWATER_ISLE,                             19, 15 ; 16
+	map_const BREAKWATER_POKECENTER,                        5,  4 ; 17
+	map_const BREAKWATER_MART,                              6,  4 ; 18
+	map_const BREAKWATER_HOUSE1,                            4,  4 ; 19
+	map_const CORAL_SEA,				       10, 25 ; 20
+	map_const BREAKWATER_LIGHTHOUSEB1,                     11, 11 ; 21
+	map_const BREAKWATER_LIGHTHOUSEF1,                     10, 10 ; 22
+	map_const BREAKWATER_LIGHTHOUSEF2,                     10, 10 ; 23
+	map_const BREAKWATER_LIGHTHOUSEF3,                     10, 10 ; 24
+	map_const BREAKWATER_LIGHTHOUSEF4,                     10, 10 ; 25
+	map_const BREAKWATER_LIGHTHOUSE_OBV,                   10,  8 ; 26
+	map_const BREAKWATER_GYM,                               7,  9 ; 27
+	map_const BILLS_HOUSE,                                  4,  4 ; 28
+	map_const BREAKWATER_SCHOOLHOUSE,                       4,  8 ; 29 
 	endgroup
 
 	newgroup CERULEAN                                             ;  7
@@ -407,6 +406,7 @@ ENDM
 	map_const SILVER_CAVE_OUTSIDE,                         20, 18 ;  2
 	map_const SILVER_CAVE_POKECENTER_1F,                    5,  4 ;  3
 	map_const ROUTE_28_STEEL_WING_HOUSE,                    4,  4 ;  4
+	map_const TEMPEST_ISLE,                                30, 27 ;  5
 	endgroup
 
 	newgroup CELADON                                              ; 20

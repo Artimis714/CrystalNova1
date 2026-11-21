@@ -260,6 +260,11 @@ DEF KRIS EQU __trainer_class__
 	const REENA2
 	const REENA3
 	const CARA
+	const CECELIA
+	const OPHELIA
+	const CLARA
+	const BIANCA
+	const ABBY
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -273,6 +278,8 @@ DEF KRIS EQU __trainer_class__
 	const SERENITY ; Ghost
 	const ELECTRA
 	const JOLENE
+	const NATALIE
+	const PEARL1
 
 	trainerclass POKEMANIAC ; 1e
 	const LARRY
@@ -498,6 +505,9 @@ DEF KRIS EQU __trainer_class__
 	const PARRY3
 	const ANTHONY4
 	const ANTHONY5
+	const NIGEL
+	const GRAHAM
+	const CEDERIC
 
 	trainerclass BIKER ; 2d
 	const DWAYNE
@@ -517,6 +527,10 @@ DEF KRIS EQU __trainer_class__
 	const EDDIE
 	const COREY
 	const JAX ; Ghost
+	const MARTIN1
+	const LUCAS
+	const FELIX
+	const QUINCY
 
 	trainerclass FIREBREATHER ; 30
 	const OTIS
@@ -528,6 +542,9 @@ DEF KRIS EQU __trainer_class__
 	const AZAR ; Ghost
 	const HUGO
 	const ZANE
+	const AL1
+	const CANE
+	const DAN
 
 	trainerclass JUGGLER ; 31
 	const IRWIN1
@@ -748,11 +765,15 @@ DEF KRIS EQU __trainer_class__
 	const SUE
 	const BREAKWATER
 	const IMOGEN
-
+	const ZELDA
+	const YVETT
+	const LEONA
+	
 	trainerclass ARCHAEOLOGIST ; 4b
-	const GEOFFREY
+	const GEOFF
+	const LEWIS
 
 	trainerclass OFFICER_JENNY ; 4c
-	const JENNY
+	const JENNY1
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

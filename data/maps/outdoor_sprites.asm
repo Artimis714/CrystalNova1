@@ -71,7 +71,6 @@ CinnabarGroupSprites:
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 	db SPRITE_MOLTRES
-	db SPRITE_ZAPDOS
 	db SPRITE_ORB
 	db SPRITE_FISHER
 	db SPRITE_YOUNGSTER
@@ -157,7 +156,6 @@ IndigoGroupSprites:
 	db SPRITE_YOUNGSTER
 	db SPRITE_BEAUTY
 	db SPRITE_CLERK
-
 	db SPRITE_SAGE
 	db 0 ; end
 
@@ -319,7 +317,15 @@ BlackthornGroupSprites:
 SilverGroupSprites:
 ; Route28, SilverCaveOutside
 	db SPRITE_OAK
-	; 1 of max 9 walking sprites
+	db SPRITE_GREEN_T
+	db SPRITE_POKEFAN_M
+	db SPRITE_COOLTRAINER_F
+	db SPRITE_BEAUTY
+	; 5 of max 9 walking sprites
+	db SPRITE_POKE_BALL
+	db SPRITE_FRUIT_TREE
+	db SPRITE_ZAPDOS
+	db SPRITE_ORB
 	db 0 ; end
 
 DungeonsGroupSprites:

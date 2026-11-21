@@ -252,26 +252,26 @@ ENDM
 	map_attributes PalletTown, PALLET_TOWN, $0f, NORTH
 	connection north, Route1, ROUTE_1, 0
 
-	map_attributes Route21, ROUTE_21, $02, SOUTH | WEST
+	map_attributes Route21, ROUTE_21, $33, SOUTH | WEST
 	connection south, CinnabarIsland, CINNABAR_ISLAND, 0
 
-	map_attributes CinnabarIsland, CINNABAR_ISLAND, $02, NORTH | SOUTH | WEST | EAST
+	map_attributes CinnabarIsland, CINNABAR_ISLAND, $33, NORTH | SOUTH | WEST | EAST
 	connection north, Route21, ROUTE_21, 0
 	connection south, ThunderSea, THUNDER_SEA, 0
 	connection west, SouthernSea, SOUTHERN_SEA, 0
 	connection east, Route20, ROUTE_20, 0
 
-	map_attributes SouthernSea, SOUTHERN_SEA, $02, EAST
+	map_attributes SouthernSea, SOUTHERN_SEA, $33, EAST
 	connection east, CinnabarIsland, CINNABAR_ISLAND, 0
 
-	map_attributes ThunderSea, THUNDER_SEA, $02, NORTH
+	map_attributes ThunderSea, THUNDER_SEA, $33, NORTH
 	connection north, CinnabarIsland, CINNABAR_ISLAND, 0
 
-	map_attributes Route20, ROUTE_20, $02, WEST | EAST
+	map_attributes Route20, ROUTE_20, $33, WEST | EAST
 	connection west, CinnabarIsland, CINNABAR_ISLAND, 0
 	connection east, Route19, ROUTE_19, -9
 
-	map_attributes Route19, ROUTE_19, $02, SOUTH | WEST
+	map_attributes Route19, ROUTE_19, $33, SOUTH | WEST
 	connection south, CoralSea, CORAL_SEA, 0
 	connection west, Route20, ROUTE_20, 9
 
@@ -279,7 +279,7 @@ ENDM
 	connection west, Route18, ROUTE_18, 7
 	connection east, Route15, ROUTE_15, 9
 
-	map_attributes CoralSea, CORAL_SEA, $02, NORTH
+	map_attributes CoralSea, CORAL_SEA, $33, NORTH
 	connection north, Route19, ROUTE_19, 0
 
 	map_attributes Route18, ROUTE_18, $43, WEST | EAST
@@ -696,7 +696,7 @@ ENDM
 	map_attributes CinnabarVolcano2F, CINNABAR_VOLCANO_2F, $09, 0
 	map_attributes CinnabarVolcano3F, CINNABAR_VOLCANO_3F, $09, 0
 	map_attributes CinnabarVolcanoSummit, CINNABAR_VOLCANO_SUMMIT, $0F, 0
-	map_attributes TempestIsle, TEMPEST_ISLE, $02, 0
+	map_attributes TempestIsle, TEMPEST_ISLE, $33, 0
 	map_attributes TempestIsleCave1, TEMPEST_ISLE_CAVE1, $09, 0
 	map_attributes TempestIsleCave2, TEMPEST_ISLE_CAVE2, $09, 0
 	map_attributes TempestIsleCave3, TEMPEST_ISLE_CAVE3, $09, 0
@@ -705,11 +705,11 @@ ENDM
 	map_attributes MossForest, MOSS_FOREST, $33, 0
 	map_attributes MossCave, MOSS_CAVE, $09, 0
 	map_attributes MossPokecenter, MOSS_POKECENTER, $00, 0
-	map_attributes GreenSea, GREEN_SEA, $02, 0
-	map_attributes MossIsle, MOSS_ISLE, $02, 0
+	map_attributes GreenSea, GREEN_SEA, $33, 0
+	map_attributes MossIsle, MOSS_ISLE, $33, 0
 	map_attributes MossGreenGate, MOSS_GREEN_GATE, $00, 0
 	map_attributes MossWhisperGate, MOSS_WHISPER_GATE, $00, 0
-	map_attributes WhisperSea, WHISPER_SEA, $02, 0
+	map_attributes WhisperSea, WHISPER_SEA, $33, 0
 	map_attributes TanobyRuinsF1, TANOBY_RUINS_1F, $00, 0
 	map_attributes TanobyRuinsF2, TANOBY_RUINS_2F, $00, 0
 	map_attributes TanobyRuinsItemRoom, TANOBY_RUINS_ITEM_ROOM, $00, 0
