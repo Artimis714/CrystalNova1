@@ -7,6 +7,7 @@ TalkToTrainerScript::
 	sjump StartBattleWithMapTrainerScript
 
 SeenByTrainerScript::
+	waitnpcstep
 	loadtemptrainer
 	encountermusic
 	showemote EMOTE_SHOCK, LAST_TALKED, 30

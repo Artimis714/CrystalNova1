@@ -1065,4 +1065,9 @@ MACRO checksave
 	db checksave_command
 ENDM
 
+	const waitnpcstep_command ; $aa
+MACRO waitnpcstep 
+	db waitnpcstep_command
+ENDM
+
 DEF NUM_EVENT_COMMANDS EQU const_value

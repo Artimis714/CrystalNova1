@@ -22,6 +22,7 @@ ScriptEvents::
 	dw RunScriptCommand
 	dw WaitScriptMovement
 	dw WaitScript
+	dw WaitNPCStep
 
 EndScript:
 	call StopScript
@@ -50,6 +51,32 @@ WaitScriptMovement:
 
 	farcall UnfreezeAllObjects
 
+	ld a, SCRIPT_READ
+	ld [wScriptMode], a
+	call StartScript
+	ret
+
+WaitNPCStep:
+	call StopScript
+
+	; Find the trainer's object struct.
+	ldh a, [hLastTalked]
+	call GetMapObject
+	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
+	add hl, bc
+	ld a, [hl]
+	cp -1
+	jr z, .resume
+	call GetObjectStruct
+
+	; Is the trainer still walking?
+	ld hl, OBJECT_WALKING
+	add hl, bc
+	ld a, [hl]
+	cp STANDING
+	ret nz
+
+.resume
 	ld a, SCRIPT_READ
 	ld [wScriptMode], a
 	call StartScript
@@ -234,6 +261,7 @@ ScriptCommandTable:
 	dw Script_getname                    ; a7
 	dw Script_wait                       ; a8
 	dw Script_checksave                  ; a9
+	dw Script_waitnpcstep                ; aa
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -2344,6 +2372,12 @@ Script_wait:
 	dec a
 	jr nz, .loop
 	pop bc
+	ret
+
+Script_waitnpcstep:
+	ld a, SCRIPT_WAIT_NPC_STEP
+	ld [wScriptMode], a
+	call StopScript
 	ret
 
 Script_checksave:
