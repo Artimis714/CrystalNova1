@@ -136,6 +136,7 @@ wMapTimeOfDay:: db
 wPrinterConnectionOpen:: db
 wPrinterOpcode:: db
 wPrevDexEntry:: db
+wPokedexAreaTimeFilter:: db
 wDisableTextAcceleration:: db
 wPrevLandmark:: db
 wCurLandmark:: db
@@ -158,7 +159,7 @@ wMovementDataBank:: db
 wMovementDataAddress:: dw
 wIndexedMovement2Pointer:: dw
 
-	ds 2
+	ds 1
 
 wContinueReadingMovement:: db
 

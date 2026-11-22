@@ -2335,6 +2335,8 @@ Pokedex_GetArea:
 	push af
 	ld a, [wTownMapCursorLandmark]
 	push af
+	xor a
+	ld [wPokedexAreaTimeFilter], a ; Start on MORN
 	ld a, e
 	ld [wTownMapPlayerIconLandmark], a
 	call ClearSprites
@@ -2377,6 +2379,7 @@ Pokedex_GetArea:
 	ldh a, [hJoypadDown]
 	and SELECT
 	jr nz, .select
+	call .UpDownInput
 	call .LeftRightInput
 	call .BlinkNestIcons
 	jr .next
@@ -2395,7 +2398,66 @@ Pokedex_GetArea:
 	ld [wTownMapPlayerIconLandmark], a
 	ret
 
+.UpDownInput:
+	ld hl, hJoyPressed
+	ld a, [hl]
+	and D_UP
+	jr nz, .up
+
+	ld a, [hl]
+	and D_DOWN
+	jr nz, .down
+
+	ret
+
+.up
+	ld a, [wPokedexAreaTimeFilter]
+	inc a
+	and 3
+	ld [wPokedexAreaTimeFilter], a
+	jr .refresh_nest
+
+.down
+	ld a, [wPokedexAreaTimeFilter]
+	dec a
+	and 3
+	ld [wPokedexAreaTimeFilter], a
+
+.refresh_nest
+	call ClearSprites
+
+	; Determine which region is currently displayed.
+	ldh a, [hWY]
+	and a
+	jr z, .refresh_kanto
+
+	xor a ; JOHTO_REGION
+	jr .refresh
+
+.refresh_kanto
+	ld a, KANTO_REGION
+
+.refresh
+	push af
+
+	call FillKantoMap
+	call .PlaceString_MonsNest
+	call TownMapPals
+	hlbgcoord 0, 0, vBGMap1
+	call TownMapBGUpdate
+
+	call FillJohtoMap
+	call .PlaceString_MonsNest
+	call TownMapPals
+	hlbgcoord 0, 0
+	call TownMapBGUpdate
+
+	pop af
+	call .GetAndPlaceNest
+	ret
+
 .LeftRightInput:
+	ld hl, hJoyPressed
 	ld a, [hl]
 	and D_LEFT
 	jr nz, .left
@@ -2452,6 +2514,7 @@ Pokedex_GetArea:
 	ld bc, SCREEN_WIDTH
 	ld a, " "
 	call ByteFill
+
 	hlcoord 0, 1
 	ld a, $06
 	ld [hli], a
@@ -2459,17 +2522,53 @@ Pokedex_GetArea:
 	ld a, $07
 	call ByteFill
 	ld [hl], $17
+
 	call GetPokemonName
 	hlcoord 2, 0
 	call PlaceString
+
 	ld h, b
 	ld l, c
-	ld de, .String_SNest
+
+	ld a, [wPokedexAreaTimeFilter]
+	and a
+	jr z, .morn_label
+
+	cp 1
+	jr z, .day_label
+
+	cp 2
+	jr z, .nite_label
+
+	ld de, .String_Water
+	jr .place_label
+
+.morn_label
+	ld de, .String_Morn
+	jr .place_label
+
+.day_label
+	ld de, .String_Day
+	jr .place_label
+
+.nite_label
+	ld de, .String_Nite
+
+.place_label
 	call PlaceString
 	ret
 
-.String_SNest:
-	db "'S NEST@"
+.String_Morn:
+	db " MORN@"
+
+.String_Day:
+	db " DAY@"
+
+.String_Nite:
+	db " NITE@"
+
+.String_Water:
+	db " WATER@"
 
 .GetAndPlaceNest:
 	ld [wTownMapCursorLandmark], a

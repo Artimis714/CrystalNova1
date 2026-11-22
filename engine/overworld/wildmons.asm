@@ -29,42 +29,85 @@ FindNest:
 ; Parameters:
 ; e: 0 = Johto, 1 = Kanto
 ; wNamedObjectIndex: species
+; wPokedexAreaTimeFilter: 0 = morn, 1 = day, 2 = nite, 3 = water
+
 	hlcoord 0, 0
 	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
 	xor a
 	call ByteFill
+
 	ld a, e
 	and a
 	jr nz, .kanto
+
+	; Johto
 	decoord 0, 0
+	ld a, [wPokedexAreaTimeFilter]
+	cp 3
+	jr z, .johto_water
+
 	ld hl, JohtoGrassWildMons
 	call .FindGrass
+	jr .johto_roam
+
+.johto_water
 	ld hl, JohtoWaterWildMons
 	call .FindWater
+
+.johto_roam
 	call .RoamMon1
 	call .RoamMon2
 	ret
 
 .kanto
+	; Kanto
 	decoord 0, 0
+	ld a, [wPokedexAreaTimeFilter]
+	cp 3
+	jr z, .kanto_water
+
 	ld hl, KantoGrassWildMons
 	call .FindGrass
-	ld hl, KantoWaterWildMons
-	jp .FindWater
+	ret
 
-.FindGrass:
+.kanto_water
+	ld hl, KantoWaterWildMons
+	call .FindWater
+	ret
+
+.FindGrass
 	ld a, [hl]
 	cp -1
 	ret z
 	push hl
+
 	ld a, [hli]
 	ld b, a
 	ld a, [hli]
 	ld c, a
+
+	; Skip the three encounter-rate bytes.
 	inc hl
 	inc hl
 	inc hl
-	ld a, NUM_GRASSMON * 3
+
+	; Offset to the selected period's seven entries.
+	ld a, [wPokedexAreaTimeFilter]
+	and a
+	jr z, .grass_ready
+
+	push de
+	ld de, NUM_GRASSMON * 4
+	cp 1
+	jr z, .skip_one_period
+
+	add hl, de
+.skip_one_period
+	add hl, de
+	pop de
+
+.grass_ready
+	ld a, NUM_GRASSMON
 	call .SearchMapForMon
 	jr nc, .next_grass
 	ld [de], a
@@ -76,16 +119,18 @@ FindNest:
 	add hl, bc
 	jr .FindGrass
 
-.FindWater:
+.FindWater
 	ld a, [hl]
 	cp -1
 	ret z
 	push hl
+
 	ld a, [hli]
 	ld b, a
 	ld a, [hli]
 	ld c, a
 	inc hl
+
 	ld a, NUM_WATERMON
 	call .SearchMapForMon
 	jr nc, .next_water
@@ -97,6 +142,7 @@ FindNest:
 	ld bc, WATER_WILDDATA_LENGTH
 	add hl, bc
 	jr .FindWater
+
 
 .SearchMapForMon:
 	inc hl
