@@ -2005,6 +2005,15 @@ BattleCommand_MoveAnimNoSub:
 	xor a
 	ld [wBattleAnimParam], a
 
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp WEATHER_BALL
+	jr nz, .got_anim_param
+
+	ld a, [wBattleWeather]
+	ld [wBattleAnimParam], a
+
+.got_anim_param
 .triplekick
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar

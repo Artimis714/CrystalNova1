@@ -1338,7 +1338,6 @@ BattleAnim_Thunder:
 	anim_ret
 
 BattleAnim_RazorWind:
-	anim_if_param_equal $1, BattleAnim_FocusEnergy
 	anim_1gfx BATTLE_ANIM_GFX_WHIP
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $1, $0
 .loop
@@ -2712,7 +2711,6 @@ BattleAnim_Minimize:
 	anim_ret
 
 BattleAnim_SkyAttack:
-	anim_if_param_equal $1, BattleAnim_FocusEnergy
 	anim_1gfx BATTLE_ANIM_GFX_SKY_ATTACK
 	anim_bgeffect BATTLE_BG_EFFECT_REMOVE_MON, $0, BG_EFFECT_USER, $0
 	anim_wait 32
@@ -4441,6 +4439,59 @@ BattleAnim_Moonlight:
 	anim_ret
 
 BattleAnim_WeatherBall:
+	anim_3gfx BATTLE_ANIM_GFX_HAZE, BATTLE_ANIM_GFX_EGG, BATTLE_ANIM_GFX_SMOKE
+	anim_sound 6, 2, SFX_WHIRLWIND
+	anim_obj BATTLE_ANIM_OBJ_OCTAZOOKA, 64, 92, $4
+	anim_wait 24
+	anim_sound 0, 1, SFX_BALL_POOF
+	anim_obj BATTLE_ANIM_OBJ_BALL_POOF, 132, 56, $10
+	anim_wait 12
+
+	anim_if_param_equal $1, .rain
+	anim_if_param_equal $2, .sun
+	anim_if_param_equal $3, .sandstorm
+	anim_if_param_equal $4, .hail
+	anim_if_param_equal $5, .smog
+	anim_ret ; No weather: no extra effect
+
+.rain
+	anim_1gfx BATTLE_ANIM_GFX_WATER
+	anim_sound 0, 1, SFX_WATER_GUN
+	anim_obj BATTLE_ANIM_OBJ_WATER_GUN, 132, 56, $0
+	anim_wait 24
+	anim_ret
+
+.sun
+	anim_1gfx BATTLE_ANIM_GFX_FIRE
+	anim_sound 0, 1, SFX_EMBER
+	anim_call BattleAnimSub_Fire
+	anim_wait 16
+	anim_ret
+
+.sandstorm
+	anim_2gfx BATTLE_ANIM_GFX_ROCKS, BATTLE_ANIM_GFX_HIT
+	anim_sound 0, 1, SFX_SPARK
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 128, 56, $0
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 128, 64, $28
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 128, 64, $5c
+	anim_obj BATTLE_ANIM_OBJ_ROCK_SMASH, 128, 64, $10
+	anim_wait 24
+	anim_ret
+
+.hail
+	anim_1gfx BATTLE_ANIM_GFX_ICE
+	anim_sound 0, 1, SFX_SHINE
+	anim_call BattleAnimSub_Ice
+	anim_wait 16
+	anim_ret
+
+.smog
+	anim_1gfx BATTLE_ANIM_GFX_POISON
+	anim_sound 0, 1, SFX_SLUDGE_BOMB
+	anim_call BattleAnimSub_Sludge
+	anim_ret
+
+
 BattleAnim_HiddenPower:
 	anim_1gfx BATTLE_ANIM_GFX_CHARGE
 	anim_call BattleAnim_TargetObj_1Row
