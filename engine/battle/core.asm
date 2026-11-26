@@ -1716,11 +1716,14 @@ HandleWeather:
 	cp WEATHER_SMOG
 	jr z, .handle_smog
 
+	cp WEATHER_MIST
+	jp z, .handle_mist
+
 	cp WEATHER_SUN
-	jr z, .handle_sun
+	jp z, .handle_sun
 
 	cp WEATHER_RAIN
-	jr z, .handle_rain
+	jp z, .handle_rain
 
 	; No matching weather condition, return
 	ret
@@ -1737,7 +1740,7 @@ HandleWeather:
 	call SetPlayerTurn
 	call .SandstormDamage
 	call SetEnemyTurn
-	jr .SandstormDamage
+	jp .SandstormDamage
 
 .enemy_first_sandstorm
 	call SetEnemyTurn
@@ -1757,7 +1760,7 @@ HandleWeather:
 	call SetPlayerTurn
 	call .HailDamage
 	call SetEnemyTurn
-	jr .HailDamage
+	jp .HailDamage
 
 .enemy_first_hail
 	call SetEnemyTurn
@@ -1782,6 +1785,27 @@ HandleWeather:
 .enemy_first_smog
 	call SetEnemyTurn
 	call .SmogDamage
+	call SetPlayerTurn
+	ret
+
+.handle_mist
+	; Play Mist animation
+	ld de, MIST
+	call Call_PlayBattleAnim
+
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .enemy_first_mist
+
+; player first
+	call SetPlayerTurn
+	call .MistEffect
+	call SetEnemyTurn
+	jp .MistEffect
+
+.enemy_first_mist
+	call SetEnemyTurn
+	call .MistEffect
 	call SetPlayerTurn
 	ret
 
@@ -1925,6 +1949,64 @@ HandleWeather:
 	ld hl, ChokesOnSmogText
 	jp StdBattleTextbox
 
+.MistEffect:
+	; Underground Pokemon are unaffected
+	ld a, BATTLE_VARS_SUBSTATUS3
+	call GetBattleVar
+	bit SUBSTATUS_UNDERGROUND, a
+	ret nz
+
+	; Check the current Pokemon's typing
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .check_mist_types
+	ld hl, wEnemyMonType1
+
+.check_mist_types
+	ld a, [hli]
+	cp PSYCHIC_TYPE
+	ret z
+	cp GHOST
+	ret z
+	cp DRAGON
+	ret z
+	cp FIGHTING
+	ret z
+
+	ld a, [hl]
+	cp PSYCHIC_TYPE
+	ret z
+	cp GHOST
+	ret z
+	cp DRAGON
+	ret z
+	cp FIGHTING
+	ret z
+
+	; Find the current Pokemon's accuracy stage
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .player_mist
+
+	ld hl, wEnemyAccLevel
+	jr .lower_accuracy
+
+.player_mist
+	ld hl, wPlayerAccLevel
+
+.lower_accuracy
+	; Don't lower accuracy below -6
+	ld a, [hl]
+	cp 1
+	ret z
+
+	dec [hl]
+
+	; Display the Mist accuracy message
+	ld hl, MistDropsAccuracyBattleText
+	jp StdBattleTextbox
+
 .PrintWeatherMessage:
 	ld a, [wBattleWeather]
 	dec a
@@ -1944,6 +2026,7 @@ HandleWeather:
 	dw BattleText_TheSandstormRages
 	dw BattleText_HailContinuesToFall
 	dw BattleText_SmogContinues
+	dw BattleText_MistContinuesBattleText
 
 .WeatherEndedMessages:
 ; entries correspond to WEATHER_* constants
@@ -1952,6 +2035,10 @@ HandleWeather:
 	dw BattleText_TheSandstormSubsided
 	dw BattleText_TheHailStopped
 	dw BattleText_TheSmogCleared
+	dw BattleText_MistEndBattleText
+
+
+
 
 
 SubtractHPFromTarget:
@@ -1964,148 +2051,33 @@ SubtractHPFromUser:
 	jp UpdateHPBarBattleHuds
 
 SubtractHP:
-	ld hl, wBattleMonHP
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wEnemyMonHP
-.ok
-	inc hl
-	ld a, [hl]
-	ld [wHPBuffer2], a
-	sub c
-	ld [hld], a
-	ld [wHPBuffer3], a
-	ld a, [hl]
-	ld [wHPBuffer2 + 1], a
-	sbc b
-	ld [hl], a
-	ld [wHPBuffer3 + 1], a
-	ret nc
-
-	ld a, [wHPBuffer2]
-	ld c, a
-	ld a, [wHPBuffer2 + 1]
-	ld b, a
-	xor a
-	ld [hli], a
-	ld [hl], a
-	ld [wHPBuffer3], a
-	ld [wHPBuffer3 + 1], a
-	ret
-
-GetSixteenthMaxHP:
-	call GetQuarterMaxHP
-; quarter result
-	srl c
-	srl c
-; at least 1
-	ld a, c
-	and a
-	jr nz, .ok
-	inc c
-.ok
-	ret
-
-GetEighthMaxHP:
-; output: bc
-	call GetQuarterMaxHP
-; assumes nothing can have 1024 or more hp
-; halve result
-	srl c
-; at least 1
-	ld a, c
-	and a
-	jr nz, .end
-	inc c
-.end
-	ret
-
-GetQuarterMaxHP:
-; output: bc
-	call GetMaxHP
-
-; quarter result
-	srl b
-	rr c
-	srl b
-	rr c
-
-; assumes nothing can have 1024 or more hp
-; at least 1
-	ld a, c
-	and a
-	jr nz, .end
-	inc c
-.end
-	ret
-
-GetHalfMaxHP:
-; output: bc
-	call GetMaxHP
-
-; halve result
-	srl b
-	rr c
-
-; at least 1
-	ld a, c
-	or b
-	jr nz, .end
-	inc c
-.end
+	farcall BattleSubtractHP
 	ret
 
 GetMaxHP:
-; output: bc, wHPBuffer1
-
-	ld hl, wBattleMonMaxHP
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wEnemyMonMaxHP
-.ok
-	ld a, [hli]
-	ld [wHPBuffer1 + 1], a
-	ld b, a
-
-	ld a, [hl]
-	ld [wHPBuffer1], a
-	ld c, a
+	farcall BattleGetMaxHP
 	ret
 
-GetHalfHP: ; unreferenced
-	ld hl, wBattleMonHP
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wEnemyMonHP
-.ok
-	ld a, [hli]
-	ld b, a
-	ld a, [hli]
-	ld c, a
-	srl b
-	rr c
-	ld a, [hli]
-	ld [wHPBuffer1 + 1], a
-	ld a, [hl]
-	ld [wHPBuffer1], a
+GetHalfMaxHP:
+	farcall BattleGetHalfMaxHP
+	ret
+
+GetQuarterMaxHP:
+	farcall BattleGetQuarterMaxHP
+	ret
+
+GetEighthMaxHP:
+	farcall BattleGetEighthMaxHP
+	ret
+
+GetSixteenthMaxHP:
+	farcall BattleGetSixteenthMaxHP
 	ret
 
 CheckUserHasEnoughHP:
-	ld hl, wBattleMonHP + 1
-	ldh a, [hBattleTurn]
-	and a
-	jr z, .ok
-	ld hl, wEnemyMonHP + 1
-.ok
-	ld a, c
-	sub [hl]
-	dec hl
-	ld a, b
-	sbc [hl]
+	farcall BattleCheckUserHasEnoughHP
 	ret
+
 
 RestoreHP:
 	ld hl, wEnemyMonMaxHP

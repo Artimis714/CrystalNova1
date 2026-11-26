@@ -79,9 +79,24 @@ HurtByCurseText:
 	line "hurt by the CURSE!"
 	prompt
 
+BattleText_MistStartBattleText: 
+	text "MIST obscured"
+	line "the battle field!"
+	prompt
+
 SandstormHitsText:
 	text "The SANDSTORM hits"
 	line "<USER>!"
+	prompt
+
+
+BattleText_MistEndBattleText:
+	text "The MIST cleared."
+	prompt
+
+BattleText_MistContinuesBattleText:
+	text "The MIST billows"
+	line "around the battle."
 	prompt
 
 BattleText_HailContinuesToFall:
@@ -98,18 +113,52 @@ BattleText_TheSmogCleared:
 	text "The smog cleared."
 	prompt
 
+BattleText_RainContinuesToFall:
+	text "Rain continues to"
+	line "fall."
+	prompt
+
+BattleText_TheSunlightIsStrong:
+	text "The sunlight is"
+	line "strong."
+	prompt
+
+BattleText_TheSandstormRages:
+	text "The SANDSTORM"
+	line "rages."
+	prompt
+
+BattleText_TheRainStopped:
+	text "The rain stopped."
+	prompt
+
+BattleText_TheSunlightFaded:
+	text "The sunlight"
+	line "faded."
+	prompt
+
+BattleText_TheSandstormSubsided:
+	text "The SANDSTORM"
+	line "subsided."
+	prompt
+
+BattleText_TheHailStopped:
+	text "The hail stopped."
+	prompt
+
+MistDropsAccuracyBattleText:
+	text "<USER>"
+	line "can't see through!"
+	prompt
+
 ItStartedToSmogText:
-	text "Smog obscured the"
+	text "SMOG obscured the"
 	line "battlefield!"
 	prompt
 
 ChokesOnSmogText:
 	text "<USER>"
 	line "chokes on SMOG!"
-	prompt
-
-BattleText_TheHailStopped:
-	text "The hail stopped."
 	prompt
 
 ItStartedToHailText:
@@ -168,34 +217,6 @@ BattleText_MonsReflectFaded:
 	line "REFLECT faded!"
 	prompt
 
-BattleText_RainContinuesToFall:
-	text "Rain continues to"
-	line "fall."
-	prompt
-
-BattleText_TheSunlightIsStrong:
-	text "The sunlight is"
-	line "strong."
-	prompt
-
-BattleText_TheSandstormRages:
-	text "The SANDSTORM"
-	line "rages."
-	prompt
-
-BattleText_TheRainStopped:
-	text "The rain stopped."
-	prompt
-
-BattleText_TheSunlightFaded:
-	text "The sunlight"
-	line "faded."
-	prompt
-
-BattleText_TheSandstormSubsided:
-	text "The SANDSTORM"
-	line "subsided."
-	prompt
 
 BattleText_EnemyMonFainted:
 	text "Enemy @"
@@ -818,7 +839,7 @@ EnemyHitTimesText:
 	text " times!"
 	prompt
 
-MistText:
+MistText: ; unreferenced
 	text "<USER>'s"
 	line "shrouded in MIST!"
 	prompt

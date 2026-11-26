@@ -227,11 +227,13 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 	const WEATHER_SANDSTORM
 	const WEATHER_HAIL
 	const WEATHER_SMOG
+	const WEATHER_MIST
 	const WEATHER_RAIN_END
 	const WEATHER_SUN_END
 	const WEATHER_SANDSTORM_END
 	const WEATHER_HAIL_END
 	const WEATHER_SMOG_END
+	const WEATHER_MIST_END
 
 ; wBattleAction
 	const_def

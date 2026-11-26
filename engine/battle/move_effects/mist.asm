@@ -1,13 +1,17 @@
 BattleCommand_Mist:
-	ld a, BATTLE_VARS_SUBSTATUS4
-	call GetBattleVarAddr
-	bit SUBSTATUS_MIST, [hl]
-	jr nz, .already_mist
-	set SUBSTATUS_MIST, [hl]
+; startmist
+	ld a, [wBattleWeather]
+	cp WEATHER_MIST
+	jr z, .failed
+
+	ld a, WEATHER_MIST
+	ld [wBattleWeather], a
+	ld a, 5
+	ld [wWeatherCount], a
 	call AnimateCurrentMove
-	ld hl, MistText
+	ld hl, BattleText_MistStartBattleText
 	jp StdBattleTextbox
 
-.already_mist
+.failed
 	call AnimateFailedMove
 	jp PrintButItFailed
