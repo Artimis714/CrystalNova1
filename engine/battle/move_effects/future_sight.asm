@@ -36,6 +36,46 @@ BattleCommand_FutureSight:
 	call GetBattleVarAddr
 	ld [hl], b
 .AlreadyChargingFutureSight:
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVar
+	cp STRUGGLE
+	jr z, .NoSTAB
+; Apply STAB (1.5x) without weather, badge or type effectiveness.
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .GetUserTypes
+	ld hl, wEnemyMonType1
+.GetUserTypes:
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp b
+	jr z, .ApplySTAB
+	cp c
+	jr nz, .NoSTAB
+
+.ApplySTAB:
+	ld hl, wCurDamage + 1
+	ld a, [hld]
+	ld h, [hl]
+	ld l, a
+
+	ld b, h
+	ld c, l
+	srl b
+	rr c
+	add hl, bc
+
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
+
+.NoSTAB:
 	ld hl, wPlayerFutureSightCount
 	ldh a, [hBattleTurn]
 	and a
@@ -57,16 +97,17 @@ BattleCommand_FutureSight:
 	and a
 	jr z, .StoreDamage
 	ld de, wEnemyFutureSightDamage
+
 .StoreDamage:
 	ld hl, wCurDamage
-	ld a, [hl]
+	ld a, [hli]
 	ld [de], a
-	ld [hl], 0
-	inc hl
 	inc de
 	ld a, [hl]
 	ld [de], a
-	ld [hl], 0
+	xor a
+	ld [hli], a
+	ld [hl], a
 	jp EndMoveEffect
 
 .failed

@@ -498,7 +498,7 @@ wPayDayMoney:: ds 3
 
 wSafariMonAngerCount:: db ; unreferenced
 wSafariMonEating:: db
-	ds 1
+wEnemyFutureSightCritical:: db ; unreferenced
 wEnemyBackupDVs:: dw ; used when enemy is transformed
 wAlreadyDisobeyed:: db
 
@@ -592,7 +592,7 @@ wEnemyFutureSightDamage:: dw
 wPlayerRageCounter:: db
 wEnemyRageCounter:: db
 
-wBeatUpHitAtLeastOnce:: db
+wPlayerFutureSightCritical:: db ; unreferenced
 
 wPlayerTrappingMove:: db
 wEnemyTrappingMove:: db

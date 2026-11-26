@@ -907,6 +907,8 @@ AlakazamEvosAttacks:
 	db 31, SWIFT
 	db 45, REFLECT
 	db 65, PSYCHIC_M
+	db 72, PSYWAVE
+	db 89, FUTURE_SIGHT
 	db 0 ; no more level-up moves
 
 MachopEvosAttacks:
@@ -2635,7 +2637,7 @@ TogepiEvosAttacks:
 
 TogeticEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, GROWL
+	db 1, MIRROR_MOVE
 	db 1, CHARM
 	db 1, METRONOME
 	db 10, MIMIC
@@ -2672,7 +2674,7 @@ NatuEvosAttacks:
 
 XatuEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, PECK
+	db 1, FUTURE_SIGHT
 	db 1, MIRROR_COAT
 	db 1, KINESIS
 	db 1, SAFEGUARD
@@ -2989,7 +2991,7 @@ QuagsireEvosAttacks:
 
 EspeonEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, KINESIS
+	db 1, FUTURE_SIGHT
 	db 8, CONFUSION
 	db 16, KINESIS
 	db 19, MORNING_SUN
@@ -3003,7 +3005,7 @@ EspeonEvosAttacks:
 
 UmbreonEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, GLARE
+	db 1, LIGHT_SCREEN
 	db 8, PURSUIT
 	db 16, GLARE
 	db 19, MOONLIGHT

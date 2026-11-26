@@ -6,6 +6,15 @@ BattleCommand_Transform:
 	jp nz, BattleEffect_ButItFailed
 	call CheckHiddenOpponent
 	jp nz, BattleEffect_ButItFailed
+
+	call ProtectChance
+	ret c
+	ld a, BATTLE_VARS_SUBSTATUS1
+	call GetBattleVarAddr
+	set SUBSTATUS_PROTECT, [hl]
+
+	ld hl, ProtectedItselfText
+	call StdBattleTextbox
 	xor a
 	ld [wNumHits], a
 	ld [wFXAnimID + 1], a

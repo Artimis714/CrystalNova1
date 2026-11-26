@@ -1079,6 +1079,7 @@ BattleAnim_Bubblebeam:
 	anim_wait 8
 	anim_ret
 
+
 BattleAnim_Scald:
 	anim_bgeffect BATTLE_BG_EFFECT_START_WATER, $0, BG_EFFECT_TARGET, $0
 	anim_1gfx BATTLE_ANIM_GFX_WATER
@@ -1089,8 +1090,20 @@ BattleAnim_Scald:
 	anim_wait 8
 	anim_call BattleAnim_ShowMon_1
 	anim_bgeffect BATTLE_BG_EFFECT_END_WATER, $0, $0, $0
-	anim_2gfx BATTLE_ANIM_GFX_HIT, BATTLE_ANIM_GFX_FIRE
-	anim_call BattleAnimSub_Fire
+
+	; Flash of superheated water
+	anim_2gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_HAZE
+	anim_sound 0, 1, SFX_EMBER
+	anim_obj BATTLE_ANIM_OBJ_FIRE_BLAST, 136, 48, $1
+	anim_obj BATTLE_ANIM_OBJ_FIRE_BLAST, 136, 48, $4
+	anim_obj BATTLE_ANIM_OBJ_FIRE_BLAST, 136, 48, $5
+	anim_wait 8
+
+	; Steam rising from the impact
+	anim_sound 0, 1, SFX_BUBBLEBEAM
+	anim_obj BATTLE_ANIM_OBJ_SMOG, 132, 48, $0
+	anim_wait 12
+	anim_obj BATTLE_ANIM_OBJ_SMOG, 132, 48, $0
 	anim_wait 16
 	anim_ret
 
@@ -1275,12 +1288,11 @@ BattleAnim_Thunderpunch:
 	anim_ret
 
 BattleAnim_ShockWave:
-	anim_3gfx BATTLE_ANIM_GFX_FIRE, BATTLE_ANIM_GFX_ICE, BATTLE_ANIM_GFX_LIGHTNING
+	anim_1gfx BATTLE_ANIM_GFX_LIGHTNING
 	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $4
 	anim_sound 0, 1, SFX_THUNDER
-	anim_obj BATTLE_ANIM_OBJ_THUNDER_RIGHT, 152, 68, $0
+	anim_obj BATTLE_ANIM_OBJ_THUNDER_CENTER, 136, 68, $0
 	anim_wait 16
-	anim_1gfx BATTLE_ANIM_GFX_LIGHTNING
 	anim_wait 6
 	anim_bgeffect BATTLE_BG_EFFECT_FLASH_INVERTED, $0, $4, $3
 	anim_sound 0, 1, SFX_THUNDERSHOCK
@@ -1612,6 +1624,12 @@ BattleAnim_FurySwipes:
 
 BattleAnim_Cut:
 	anim_1gfx BATTLE_ANIM_GFX_CUT
+	anim_sound 0, 1, SFX_CUT
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
+	anim_wait 24
+	anim_sound 0, 1, SFX_CUT
+	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_RIGHT, 130, 40, $0
+	anim_wait 24
 	anim_sound 0, 1, SFX_CUT
 	anim_obj BATTLE_ANIM_OBJ_CUT_LONG_DOWN_LEFT, 152, 40, $0
 	anim_wait 32
