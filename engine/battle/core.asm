@@ -1789,6 +1789,9 @@ HandleWeather:
 	ret
 
 .handle_mist
+	xor a
+	ld [wNumHits], a
+
 	; Play Mist animation
 	ld de, MIST
 	call Call_PlayBattleAnim
@@ -1996,15 +1999,22 @@ HandleWeather:
 	ld hl, wPlayerAccLevel
 
 .lower_accuracy
-	; Don't lower accuracy below -6
+	; Check whether accuracy is already at -6
 	ld a, [hl]
 	cp 1
-	ret z
+	jr z, .cant_lower
 
+	; Lower accuracy by one stage
 	dec [hl]
 
-	; Display the Mist accuracy message
+	; Display accuracy reduction message
 	ld hl, MistDropsAccuracyBattleText
+	call StdBattleTextbox
+	ret
+
+.cant_lower
+	; Accuracy cannot fall any further
+	ld hl, MistAccuracyCannotFallBattleText
 	jp StdBattleTextbox
 
 .PrintWeatherMessage:
@@ -9214,6 +9224,10 @@ GetWeatherImage:
 	ld de, SmogWeatherImage
 	ld b, PAL_BATTLE_OB_RED
 	cp WEATHER_SMOG
+	jr z, .done
+	ld de, MistWeatherImage
+	ld b, PAL_BATTLE_OB_BLUE
+	cp WEATHER_MIST
 	ret nz
 	
 .done

@@ -2352,7 +2352,7 @@ BattleAnim_Haze:
 BattleAnim_Mist:
 	anim_obp0 $54
 	anim_1gfx BATTLE_ANIM_GFX_HAZE
-	anim_sound 0, 0, SFX_SURF
+	anim_sound 0, 0, SFX_SWEET_SCENT
 .loop
 	anim_obj BATTLE_ANIM_OBJ_MIST, 48, 56, $0
 	anim_wait 8

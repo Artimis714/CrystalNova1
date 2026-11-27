@@ -5,6 +5,7 @@
 	const AUTOMATIC_SANDSTORM
 	const AUTOMATIC_HAIL
 	const AUTOMATIC_SMOG
+	const AUTOMATIC_MIST
 
 MornAutomaticWeatherMaps:
 MACRO morn_auto_weather_map
@@ -150,8 +151,8 @@ MACRO nite_auto_weather_map
 ENDM
 	nite_auto_weather_map ROUTE_43, AUTOMATIC_RAIN
 	nite_auto_weather_map LAKE_OF_RAGE, AUTOMATIC_RAIN
-	nite_auto_weather_map ROUTE_45, AUTOMATIC_SANDSTORM
-	nite_auto_weather_map ROUTE_46, AUTOMATIC_SANDSTORM
+	nite_auto_weather_map ROUTE_45, AUTOMATIC_MIST
+	nite_auto_weather_map ROUTE_46, AUTOMATIC_MIST
 	nite_auto_weather_map ROUTE_29, AUTOMATIC_RAIN
 	nite_auto_weather_map CHERRYGROVE_CITY, AUTOMATIC_RAIN
 	nite_auto_weather_map ROUTE_30, AUTOMATIC_RAIN
@@ -214,3 +215,4 @@ ENDM
 	auto_weather_effect WEATHER_SANDSTORM, ANIM_IN_SANDSTORM, SandstormBrewedText
 	auto_weather_effect WEATHER_HAIL, ANIM_IN_HAIL, ItStartedToHailText
 	auto_weather_effect WEATHER_SMOG, ANIM_IN_SMOG, ItStartedToSmogText
+	auto_weather_effect WEATHER_MIST, MIST, BattleText_MistStartBattleText

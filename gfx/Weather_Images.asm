@@ -14,3 +14,6 @@ INCBIN "gfx/battle/weather/hail_icon.2bpp"
 
 SmogWeatherImage:
 INCBIN "gfx/battle/weather/smog_icon.2bpp"
+
+MistWeatherImage:
+INCBIN "gfx/battle/weather/mist_icon.2bpp"

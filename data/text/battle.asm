@@ -149,6 +149,18 @@ BattleText_TheHailStopped:
 MistDropsAccuracyBattleText:
 	text "<USER>"
 	line "can't see through!"
+
+	para "<USER>'s"
+	line "accuracy fell!"
+	prompt
+
+MistAccuracyCannotFallBattleText:
+	text "<USER>"
+	line "can't see through!"
+
+	para "<USER>'s"
+	line "accuracy won't"
+	cont "fall any further!"
 	prompt
 
 ItStartedToSmogText:
@@ -844,7 +856,7 @@ MistText: ; unreferenced
 	line "shrouded in MIST!"
 	prompt
 
-ProtectedByMistText:
+ProtectedByMistText: ; unreferenced
 	text "<TARGET>'s"
 	line "protected by MIST."
 	prompt
