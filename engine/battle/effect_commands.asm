@@ -6927,7 +6927,7 @@ BattleCommand_SmogPoison:
 BattleCommand_WeatherBallStatus:
 	; Roll chance once
 	call BattleRandom
-	cp 25 percent
+	cp 15 percent
 	ret nc  ; Exit if it fails
 
 	; Now check weather and apply corresponding effect
@@ -6942,6 +6942,8 @@ BattleCommand_WeatherBallStatus:
 	call z, BattleCommand_FreezeTarget
 	cp WEATHER_SMOG
 	call z, BattleCommand_PoisonTarget
+	cp WEATHER_MIST
+	call z, BattleCommand_SleepTarget
 
 	; End the turn only if a status was applied
 	; (Optional: if your status commands never fail silently,

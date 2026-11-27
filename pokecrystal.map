@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 16035 bytes used / 349 free
-	ROMX: 1828582 bytes used / 252186 free in 127 banks
+	ROMX: 1828614 bytes used / 252154 free in 127 banks
 	SRAM: 48192 bytes used / 17344 free in 8 banks
 	WRAM0: 4043 bytes used / 53 free
 	WRAMX: 22988 bytes used / 5684 free in 7 banks
@@ -7734,7 +7734,7 @@ ROMX bank #12:
 	TOTAL EMPTY: $0960 bytes
 
 ROMX bank #13:
-	SECTION: $4000-$7d74 ($3d75 bytes) ["Effect Commands"]
+	SECTION: $4000-$7d7e ($3d7f bytes) ["Effect Commands"]
 	         $4000 = DoPlayerTurn
 	         $400a = DoEnemyTurn
 	         $401d = DoTurn
@@ -8524,118 +8524,118 @@ ROMX bank #13:
 	         $769b = BattleCommand_Present.do_animation
 	         $769e = PresentPower
 	         $76a5 = BattleCommand_WeatherBall
-	         $76c4 = BattleCommand_WeatherBall.changetype
-	         $76d1 = BattleCommand_DoubleWeatherBallDamage
-	         $76da = BattleCommand_Safeguard
-	         $76eb = BattleCommand_Safeguard.ok
-	         $76fd = BattleCommand_Safeguard.failed
-	         $7703 = SafeCheckSafeguard
-	         $770f = SafeCheckSafeguard.got_turn
-	         $7713 = BattleCommand_CheckSafeguard
-	         $771e = BattleCommand_CheckSafeguard.got_turn
-	         $7732 = BattleCommand_GetMagnitude
-	         $773a = BattleCommand_GetMagnitude.loop
-	         $7742 = BattleCommand_GetMagnitude.ok
-	         $7755 = MagnitudePower
-	         $776a = BattleCommand_BatonPass
-	         $77c6 = BattleCommand_BatonPass.Enemy
-	         $7808 = BatonPass_LinkPlayerSwitch
-	         $7823 = BatonPass_LinkEnemySwitch
-	         $7841 = BatonPass_LinkEnemySwitch.baton_pass
-	         $7849 = BatonPass_LinkEnemySwitch.switch
-	         $784c = FailedBatonPass
-	         $7852 = ResetBatonPassStatus
-	         $7862 = ResetBatonPassStatus.ok
-	         $788a = CheckAnyOtherAlivePartyMons
-	         $7897 = CheckAnyOtherAliveEnemyMons
-	         $78a2 = CheckAnyOtherAliveMons
-	         $78a5 = CheckAnyOtherAliveMons.loop
-	         $78b2 = CheckAnyOtherAliveMons.next
-	         $78bb = CheckAnyOtherAliveMons.done
-	         $78be = BattleCommand_Pursuit
-	         $78c9 = BattleCommand_Pursuit.ok
-	         $78da = BattleCommand_ClearHazards
-	         $78eb = BattleCommand_ClearHazards.not_leeched
-	         $78fc = BattleCommand_ClearHazards.got_screens_wrap
-	         $790a = BattleCommand_ClearHazards.no_spikes
-	         $7915 = BattleCommand_HealMorn
-	         $7919 = BattleCommand_HealDay
-	         $791d = BattleCommand_HealNite
-	         $791f = BattleCommand_TimeBasedHealContinue
-	         $7930 = BattleCommand_TimeBasedHealContinue.start
-	         $7946 = BattleCommand_TimeBasedHealContinue.Weather
-	         $7953 = BattleCommand_TimeBasedHealContinue.Heal
-	         $7978 = BattleCommand_TimeBasedHealContinue.Full
-	         $7981 = BattleCommand_TimeBasedHealContinue.Multipliers
-	         $7989 = BattleCommand_HiddenPower
-	         $7995 = BattleCommand_StartRain
-	         $79a8 = BattleCommand_StartSun
-	         $79bb = BattleCommand_BellyDrum
-	         $79e2 = BattleCommand_BellyDrum.max_attack_loop
-	         $79f0 = BattleCommand_BellyDrum.failed
-	         $79f6 = BattleCommand_MirrorCoat
-	         $7a42 = BattleCommand_MirrorCoat.capped
-	         $7a47 = BattleCommand_DoubleMinimizeDamage
-	         $7a52 = BattleCommand_DoubleMinimizeDamage.ok
-	         $7a63 = BattleCommand_SkipSunCharge
-	         $7a6e = BattleCommand_CheckFutureSight
-	         $7a7f = BattleCommand_CheckFutureSight.ok
-	         $7a95 = BattleCommand_FutureSight
-	         $7aac = BattleCommand_FutureSight.AlreadyChargingFutureSight
-	         $7ac0 = BattleCommand_FutureSight.GetUserTypes
-	         $7ace = BattleCommand_FutureSight.ApplySTAB
-	         $7ae3 = BattleCommand_FutureSight.NoSTAB
-	         $7aee = BattleCommand_FutureSight.GotFutureSightCount
-	         $7b0f = BattleCommand_FutureSight.StoreDamage
-	         $7b1d = BattleCommand_FutureSight.failed
-	         $7b2a = BattleCommand_ThunderAccuracy
-	         $7b3d = BattleCommand_ThunderAccuracy.rain
-	         $7b40 = BattleCommand_StartHail
-	         $7b5a = BattleCommand_StartHail.failed
-	         $7b60 = BattleCommand_StartSmog
-	         $7b7a = BattleCommand_StartSmog.failed
-	         $7b80 = CheckHiddenOpponent
-	         $7b88 = GetUserItem
-	         $7b93 = GetUserItem.go
-	         $7b97 = GetOpponentItem
-	         $7ba2 = GetOpponentItem.go
-	         $7ba6 = GetItemHeldEffect
-	         $7bbf = AnimateCurrentMoveEitherSide
-	         $7bd7 = AnimateCurrentMove
-	         $7bef = PlayDamageAnim
-	         $7c06 = PlayDamageAnim.player
-	         $7c0c = LoadMoveAnim
-	         $7c1a = LoadAnim
-	         $7c1d = PlayUserBattleAnim
-	         $7c2a = PlayOpponentBattleAnim
-	         $7c49 = CallBattleCore
-	         $7c4d = AnimateFailedMove
-	         $7c56 = BattleCommand_MoveDelay
-	         $7c5b = BattleCommand_ClearText
-	         $7c61 = BattleCommand_ClearText.text
-	         $7c62 = SkipToBattleCommand
-	         $7c6a = SkipToBattleCommand.loop
-	         $7c77 = GetMoveAttr
-	         $7c83 = GetMoveData
-	         $7c91 = GetMoveByte
-	         $7c96 = DisappearUser
-	         $7c9d = AppearUserLowerSub
-	         $7ca4 = AppearUserRaiseSub
-	         $7cab = _CheckBattleScene
-	         $7cb8 = BattleCommand_CheckPowder
-	         $7ccf = BattleCommand_CheckPowder.CheckGrassType
-	         $7cd8 = BattleCommand_CheckPowder.Immune
-	         $7cde = SandstormSpDefBoost
-	         $7cef = SandstormSpDefBoost.ok
-	         $7cfe = SandstormSpDefBoost.start_boost
-	         $7d08 = SmogDefSpDefBoost
-	         $7d19 = SmogDefSpDefBoost.ok
-	         $7d22 = SmogDefSpDefBoost.start_boost
-	         $7d2c = BattleCommand_HailFreeze
-	         $7d3e = BattleCommand_SmogPoison
-	         $7d50 = BattleCommand_WeatherBallStatus
-	EMPTY: $7d75-$7fff ($028b bytes)
-	TOTAL EMPTY: $028b bytes
+	         $76c9 = BattleCommand_WeatherBall.changetype
+	         $76d6 = BattleCommand_DoubleWeatherBallDamage
+	         $76df = BattleCommand_Safeguard
+	         $76f0 = BattleCommand_Safeguard.ok
+	         $7702 = BattleCommand_Safeguard.failed
+	         $7708 = SafeCheckSafeguard
+	         $7714 = SafeCheckSafeguard.got_turn
+	         $7718 = BattleCommand_CheckSafeguard
+	         $7723 = BattleCommand_CheckSafeguard.got_turn
+	         $7737 = BattleCommand_GetMagnitude
+	         $773f = BattleCommand_GetMagnitude.loop
+	         $7747 = BattleCommand_GetMagnitude.ok
+	         $775a = MagnitudePower
+	         $776f = BattleCommand_BatonPass
+	         $77cb = BattleCommand_BatonPass.Enemy
+	         $780d = BatonPass_LinkPlayerSwitch
+	         $7828 = BatonPass_LinkEnemySwitch
+	         $7846 = BatonPass_LinkEnemySwitch.baton_pass
+	         $784e = BatonPass_LinkEnemySwitch.switch
+	         $7851 = FailedBatonPass
+	         $7857 = ResetBatonPassStatus
+	         $7867 = ResetBatonPassStatus.ok
+	         $788f = CheckAnyOtherAlivePartyMons
+	         $789c = CheckAnyOtherAliveEnemyMons
+	         $78a7 = CheckAnyOtherAliveMons
+	         $78aa = CheckAnyOtherAliveMons.loop
+	         $78b7 = CheckAnyOtherAliveMons.next
+	         $78c0 = CheckAnyOtherAliveMons.done
+	         $78c3 = BattleCommand_Pursuit
+	         $78ce = BattleCommand_Pursuit.ok
+	         $78df = BattleCommand_ClearHazards
+	         $78f0 = BattleCommand_ClearHazards.not_leeched
+	         $7901 = BattleCommand_ClearHazards.got_screens_wrap
+	         $790f = BattleCommand_ClearHazards.no_spikes
+	         $791a = BattleCommand_HealMorn
+	         $791e = BattleCommand_HealDay
+	         $7922 = BattleCommand_HealNite
+	         $7924 = BattleCommand_TimeBasedHealContinue
+	         $7935 = BattleCommand_TimeBasedHealContinue.start
+	         $794b = BattleCommand_TimeBasedHealContinue.Weather
+	         $7958 = BattleCommand_TimeBasedHealContinue.Heal
+	         $797d = BattleCommand_TimeBasedHealContinue.Full
+	         $7986 = BattleCommand_TimeBasedHealContinue.Multipliers
+	         $798e = BattleCommand_HiddenPower
+	         $799a = BattleCommand_StartRain
+	         $79ad = BattleCommand_StartSun
+	         $79c0 = BattleCommand_BellyDrum
+	         $79e7 = BattleCommand_BellyDrum.max_attack_loop
+	         $79f5 = BattleCommand_BellyDrum.failed
+	         $79fb = BattleCommand_MirrorCoat
+	         $7a47 = BattleCommand_MirrorCoat.capped
+	         $7a4c = BattleCommand_DoubleMinimizeDamage
+	         $7a57 = BattleCommand_DoubleMinimizeDamage.ok
+	         $7a68 = BattleCommand_SkipSunCharge
+	         $7a73 = BattleCommand_CheckFutureSight
+	         $7a84 = BattleCommand_CheckFutureSight.ok
+	         $7a9a = BattleCommand_FutureSight
+	         $7ab1 = BattleCommand_FutureSight.AlreadyChargingFutureSight
+	         $7ac5 = BattleCommand_FutureSight.GetUserTypes
+	         $7ad3 = BattleCommand_FutureSight.ApplySTAB
+	         $7ae8 = BattleCommand_FutureSight.NoSTAB
+	         $7af3 = BattleCommand_FutureSight.GotFutureSightCount
+	         $7b14 = BattleCommand_FutureSight.StoreDamage
+	         $7b22 = BattleCommand_FutureSight.failed
+	         $7b2f = BattleCommand_ThunderAccuracy
+	         $7b42 = BattleCommand_ThunderAccuracy.rain
+	         $7b45 = BattleCommand_StartHail
+	         $7b5f = BattleCommand_StartHail.failed
+	         $7b65 = BattleCommand_StartSmog
+	         $7b7f = BattleCommand_StartSmog.failed
+	         $7b85 = CheckHiddenOpponent
+	         $7b8d = GetUserItem
+	         $7b98 = GetUserItem.go
+	         $7b9c = GetOpponentItem
+	         $7ba7 = GetOpponentItem.go
+	         $7bab = GetItemHeldEffect
+	         $7bc4 = AnimateCurrentMoveEitherSide
+	         $7bdc = AnimateCurrentMove
+	         $7bf4 = PlayDamageAnim
+	         $7c0b = PlayDamageAnim.player
+	         $7c11 = LoadMoveAnim
+	         $7c1f = LoadAnim
+	         $7c22 = PlayUserBattleAnim
+	         $7c2f = PlayOpponentBattleAnim
+	         $7c4e = CallBattleCore
+	         $7c52 = AnimateFailedMove
+	         $7c5b = BattleCommand_MoveDelay
+	         $7c60 = BattleCommand_ClearText
+	         $7c66 = BattleCommand_ClearText.text
+	         $7c67 = SkipToBattleCommand
+	         $7c6f = SkipToBattleCommand.loop
+	         $7c7c = GetMoveAttr
+	         $7c88 = GetMoveData
+	         $7c96 = GetMoveByte
+	         $7c9b = DisappearUser
+	         $7ca2 = AppearUserLowerSub
+	         $7ca9 = AppearUserRaiseSub
+	         $7cb0 = _CheckBattleScene
+	         $7cbd = BattleCommand_CheckPowder
+	         $7cd4 = BattleCommand_CheckPowder.CheckGrassType
+	         $7cdd = BattleCommand_CheckPowder.Immune
+	         $7ce3 = SandstormSpDefBoost
+	         $7cf4 = SandstormSpDefBoost.ok
+	         $7d03 = SandstormSpDefBoost.start_boost
+	         $7d0d = SmogDefSpDefBoost
+	         $7d1e = SmogDefSpDefBoost.ok
+	         $7d27 = SmogDefSpDefBoost.start_boost
+	         $7d31 = BattleCommand_HailFreeze
+	         $7d43 = BattleCommand_SmogPoison
+	         $7d55 = BattleCommand_WeatherBallStatus
+	EMPTY: $7d7f-$7fff ($0281 bytes)
+	TOTAL EMPTY: $0281 bytes
 
 ROMX bank #14:
 	SECTION: $4000-$5b96 ($1b97 bytes) ["Enemy Trainers"]
@@ -22897,7 +22897,7 @@ ROMX bank #49:
 	TOTAL EMPTY: $0080 bytes
 
 ROMX bank #50:
-	SECTION: $4000-$7e9f ($3ea0 bytes) ["bank32"]
+	SECTION: $4000-$7eb5 ($3eb6 bytes) ["bank32"]
 	         $4000 = ExecuteBGEffects
 	         $4005 = ExecuteBGEffects.loop
 	         $4012 = ExecuteBGEffects.next
@@ -23675,67 +23675,68 @@ ROMX bank #50:
 	         $78d2 = BattleAnim_Moonlight
 	         $7901 = BattleAnim_Moonlight.three
 	         $7905 = BattleAnim_WeatherBall
-	         $7930 = BattleAnim_WeatherBall.rain
-	         $793c = BattleAnim_WeatherBall.sun
-	         $7946 = BattleAnim_WeatherBall.sandstorm
-	         $7962 = BattleAnim_WeatherBall.hail
-	         $796c = BattleAnim_WeatherBall.smog
-	         $7975 = BattleAnim_HiddenPower
-	         $79ac = BattleAnim_HiddenPower.loop
-	         $79d4 = BattleAnim_CrossChop
-	         $79f4 = BattleAnim_Twister
-	         $79f7 = BattleAnim_Twister.loop1
-	         $7a04 = BattleAnim_Twister.loop2
-	         $7a24 = BattleAnim_Twister.loop3
-	         $7a31 = BattleAnim_Twister.loop4
-	         $7a4d = BattleAnim_RainDance
-	         $7a69 = BattleAnim_SunnyDay
-	         $7a83 = BattleAnim_MirrorCoat
-	         $7a8b = BattleAnim_MirrorCoat.loop
-	         $7ab1 = BattleAnim_Extremespeed
-	         $7aeb = BattleAnim_Ancientpower
-	         $7b37 = BattleAnim_ShadowBall
-	         $7b4c = BattleAnim_FutureSight
-	         $7b81 = BattleAnim_FutureSight.loop
-	         $7b8c = BattleAnim_RockSmash
-	         $7bdb = BattleAnim_Whirlpool
-	         $7be6 = BattleAnim_Whirlpool.loop
-	         $7bf5 = BattleAnimSub_Drain
-	         $7c1e = BattleAnimSub_EyeBeams
-	         $7c54 = BattleAnimSub_WarpAway
-	         $7c7b = BattleAnimSub_Beam
-	         $7ca4 = BattleAnimSub_Explosion1
-	         $7cd1 = BattleAnimSub_Explosion2
-	         $7cfe = BattleAnimSub_Sound
-	         $7d0e = BattleAnimSub_Fire
-	         $7d11 = BattleAnimSub_Fire.loop
-	         $7d21 = BattleAnimSub_Ice
-	         $7d57 = BattleAnim_PoisonFang
-	         $7d87 = BattleAnimSub_Sludge
-	         $7d87 = BattleAnimSub_Sludge.loop
-	         $7da7 = BattleAnimSub_Acid
-	         $7da7 = BattleAnimSub_Acid.loop
-	         $7db5 = BattleAnimSub_Metallic
-	         $7dcd = BattleAnimSub_SandOrMud
-	         $7dcd = BattleAnimSub_SandOrMud.loop
-	         $7ddc = BattleAnimSub_Glimmer
-	         $7df2 = BattleAnimSub_Glimmer2
-	         $7df5 = BattleAnimSub_Glimmer2.loop
-	         $7e19 = BattleAnim_TargetObj_1Row
-	         $7e21 = BattleAnim_TargetObj_2Row
-	         $7e29 = BattleAnim_ShowMon_0
-	         $7e34 = BattleAnim_UserObj_1Row
-	         $7e3c = BattleAnim_UserObj_2Row
-	         $7e44 = BattleAnim_ShowMon_1
-	         $7e4f = LoadPoisonBGPals
-	         $7e57 = LoadPoisonBGPals.LoadPals
-	         $7e69 = LoadPoisonBGPals.convert_pals
-	         $7e78 = LoadPoisonBGPals.cgb
-	         $7e84 = LoadPoisonBGPals.loop
-	SECTION: $7ea0-$7f9f ($0100 bytes) ["The End"]
-	         $7ea0 = TheEndGFX
-	EMPTY: $7fa0-$7fff ($0060 bytes)
-	TOTAL EMPTY: $0060 bytes
+	         $7934 = BattleAnim_WeatherBall.rain
+	         $7940 = BattleAnim_WeatherBall.sun
+	         $794a = BattleAnim_WeatherBall.sandstorm
+	         $7966 = BattleAnim_WeatherBall.hail
+	         $7970 = BattleAnim_WeatherBall.smog
+	         $7979 = BattleAnim_WeatherBall.mist
+	         $798b = BattleAnim_HiddenPower
+	         $79c2 = BattleAnim_HiddenPower.loop
+	         $79ea = BattleAnim_CrossChop
+	         $7a0a = BattleAnim_Twister
+	         $7a0d = BattleAnim_Twister.loop1
+	         $7a1a = BattleAnim_Twister.loop2
+	         $7a3a = BattleAnim_Twister.loop3
+	         $7a47 = BattleAnim_Twister.loop4
+	         $7a63 = BattleAnim_RainDance
+	         $7a7f = BattleAnim_SunnyDay
+	         $7a99 = BattleAnim_MirrorCoat
+	         $7aa1 = BattleAnim_MirrorCoat.loop
+	         $7ac7 = BattleAnim_Extremespeed
+	         $7b01 = BattleAnim_Ancientpower
+	         $7b4d = BattleAnim_ShadowBall
+	         $7b62 = BattleAnim_FutureSight
+	         $7b97 = BattleAnim_FutureSight.loop
+	         $7ba2 = BattleAnim_RockSmash
+	         $7bf1 = BattleAnim_Whirlpool
+	         $7bfc = BattleAnim_Whirlpool.loop
+	         $7c0b = BattleAnimSub_Drain
+	         $7c34 = BattleAnimSub_EyeBeams
+	         $7c6a = BattleAnimSub_WarpAway
+	         $7c91 = BattleAnimSub_Beam
+	         $7cba = BattleAnimSub_Explosion1
+	         $7ce7 = BattleAnimSub_Explosion2
+	         $7d14 = BattleAnimSub_Sound
+	         $7d24 = BattleAnimSub_Fire
+	         $7d27 = BattleAnimSub_Fire.loop
+	         $7d37 = BattleAnimSub_Ice
+	         $7d6d = BattleAnim_PoisonFang
+	         $7d9d = BattleAnimSub_Sludge
+	         $7d9d = BattleAnimSub_Sludge.loop
+	         $7dbd = BattleAnimSub_Acid
+	         $7dbd = BattleAnimSub_Acid.loop
+	         $7dcb = BattleAnimSub_Metallic
+	         $7de3 = BattleAnimSub_SandOrMud
+	         $7de3 = BattleAnimSub_SandOrMud.loop
+	         $7df2 = BattleAnimSub_Glimmer
+	         $7e08 = BattleAnimSub_Glimmer2
+	         $7e0b = BattleAnimSub_Glimmer2.loop
+	         $7e2f = BattleAnim_TargetObj_1Row
+	         $7e37 = BattleAnim_TargetObj_2Row
+	         $7e3f = BattleAnim_ShowMon_0
+	         $7e4a = BattleAnim_UserObj_1Row
+	         $7e52 = BattleAnim_UserObj_2Row
+	         $7e5a = BattleAnim_ShowMon_1
+	         $7e65 = LoadPoisonBGPals
+	         $7e6d = LoadPoisonBGPals.LoadPals
+	         $7e7f = LoadPoisonBGPals.convert_pals
+	         $7e8e = LoadPoisonBGPals.cgb
+	         $7e9a = LoadPoisonBGPals.loop
+	SECTION: $7eb6-$7fb5 ($0100 bytes) ["The End"]
+	         $7eb6 = TheEndGFX
+	EMPTY: $7fb6-$7fff ($004a bytes)
+	TOTAL EMPTY: $004a bytes
 
 ROMX bank #51:
 	SECTION: $4000-$7e42 ($3e43 bytes) ["Move Animations"]

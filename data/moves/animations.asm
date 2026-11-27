@@ -4470,6 +4470,7 @@ BattleAnim_WeatherBall:
 	anim_if_param_equal $3, .sandstorm
 	anim_if_param_equal $4, .hail
 	anim_if_param_equal $5, .smog
+	anim_if_param_equal $6, .mist
 	anim_ret ; No weather: no extra effect
 
 .rain
@@ -4509,6 +4510,15 @@ BattleAnim_WeatherBall:
 	anim_call BattleAnimSub_Sludge
 	anim_ret
 
+
+.mist
+	anim_1gfx BATTLE_ANIM_GFX_PSYCHIC
+	anim_sound 0, 1, SFX_PSYCHIC
+	anim_obj BATTLE_ANIM_OBJ_WAVE, 132, 56, $2
+	anim_wait 16
+	anim_obj BATTLE_ANIM_OBJ_WAVE, 132, 56, $2
+	anim_wait 16
+	anim_ret
 
 BattleAnim_HiddenPower:
 	anim_1gfx BATTLE_ANIM_GFX_CHARGE
