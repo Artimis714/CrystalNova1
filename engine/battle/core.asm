@@ -1845,8 +1845,26 @@ HandleWeather:
 	ret
 
 .handle_rain
-	ld de, RAIN_DANCE              ; Play RAIN_DANCE animation for WEATHER_RAIN
+	ld de, RAIN_DANCE
 	call Call_PlayBattleAnim
+
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .enemy_first_rain
+
+	call SetPlayerTurn
+	call .RainEffect
+	call SetEnemyTurn
+	call .RainEffect
+	call SetPlayerTurn
+	ret
+
+.enemy_first_rain
+	call SetEnemyTurn
+	call .RainEffect
+	call SetPlayerTurn
+	call .RainEffect
+	call SetEnemyTurn
 	ret
 
 .SandstormDamage:
@@ -2140,6 +2158,100 @@ HandleWeather:
 	farcall BattleCommand_StatDownMessage
 	ret
 
+.RainEffect
+	farcall RainWeatherTypeModifier
+
+	ld a, [wWeatherStatModifier]
+	cp $FE ; -2
+	jr z, .RainDown2
+
+	cp $FF ; -1
+	jr z, .RainDown1
+
+	cp 0
+	jr z, .RainEnd
+
+	cp 1
+	jr z, .RainUp1
+
+	cp 2
+	jr z, .RainUp2
+
+	jp ClearBattleWeatherBuffer
+
+.RainDown2
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+
+	farcall BattleCommand_SpecialDefenseDown2
+	call .RainStatDownMessage
+
+	pop af
+	ldh [hBattleTurn], a
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.RainDown1
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+
+	farcall BattleCommand_SpecialDefenseDown
+	call .RainStatDownMessage
+
+	pop af
+	ldh [hBattleTurn], a
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.RainUp1
+	farcall BattleCommand_SpecialDefenseUp
+	call .RainStatUpMessage
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.RainUp2
+	farcall BattleCommand_SpecialDefenseUp2
+	call .RainStatUpMessage
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.RainEnd
+	jp ClearBattleWeatherBuffer
+
+
+.RainStatUpMessage
+	ld a, [wFailedMessage]
+	and a
+	jr z, .RainStatUpSuccess
+	cp 2
+	ret nz
+	ld hl, RainSPDEFCannotRiseFartherText
+	jp StdBattleTextbox
+
+.RainStatUpSuccess
+	farcall BattleCommand_StatUpMessage
+	ret
+
+.RainStatDownMessage
+	ld a, [wFailedMessage]
+	and a
+	jr z, .RainStatDownSuccess
+	cp 3
+	ret nz
+	ld hl, RainSPDEFCannotFallFartherText
+	jp StdBattleTextbox
+
+.RainStatDownSuccess
+	farcall BattleCommand_StatDownMessage
+	ret
 
 .PrintWeatherMessage:
 	ld a, [wBattleWeather]
