@@ -73,3 +73,116 @@ GetAutomaticBattleWeather:
 	jr .loop
 
 INCLUDE "data/battle/automatic_weather.asm"
+
+
+RainWeatherTypeModifier:
+	ld a, 0
+	ld [wWeatherStatModifier], a
+
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .gotmon
+	ld hl, wEnemyMonType1
+
+.gotmon
+	; Check type 1
+	ld a, [hli]
+	call .CheckRainType
+
+	; Check type 2
+	ld a, [hl]
+	call .CheckRainType
+	ret
+
+.CheckRainType
+	; Buffed types
+	cp WATER
+	jr z, .AddModifier
+	cp ELECTRIC
+	jr z, .AddModifier
+	cp GRASS
+	jr z, .AddModifier
+	cp BUG
+	jr z, .AddModifier
+
+	; Nerfed types
+	cp FIRE
+	jr z, .SubtractModifier
+	cp GROUND
+	jr z, .SubtractModifier
+	cp FLYING
+	jr z, .SubtractModifier
+	cp STEEL
+	jr z, .SubtractModifier
+
+	ret
+
+.AddModifier
+	ld a, [wWeatherStatModifier]
+	inc a
+	ld [wWeatherStatModifier], a
+	ret
+
+.SubtractModifier
+	ld a, [wWeatherStatModifier]
+	dec a
+	ld [wWeatherStatModifier], a
+	ret
+
+SunWeatherTypeModifier:
+	ld a, 0
+	ld [wWeatherStatModifier], a
+
+	ld hl, wBattleMonType1
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .gotmon
+	ld hl, wEnemyMonType1
+
+.gotmon
+	; Check type 1
+	ld a, [hli]
+	call .CheckSunType
+
+	; Check type 2
+	ld a, [hl]
+	call .CheckSunType
+	ret
+
+.CheckSunType
+	; Buffed types: Fire, Grass, Ground, Bug
+	cp FIRE
+	jr z, .AddModifier
+	cp GRASS
+	jr z, .AddModifier
+	cp GROUND
+	jr z, .AddModifier
+	cp BUG
+	jr z, .AddModifier
+
+	; Nerfed types: Water, Ice, Ghost, Dark
+	cp WATER
+	jr z, .SubtractModifier
+	cp ICE
+	jr z, .SubtractModifier
+	cp GHOST
+	jr z, .SubtractModifier
+	cp DARK
+	jr z, .SubtractModifier
+
+	; Neutral type
+	ret
+
+.AddModifier
+	ld a, [wWeatherStatModifier]
+	inc a
+	ld [wWeatherStatModifier], a
+	ret
+
+.SubtractModifier
+	ld a, [wWeatherStatModifier]
+	dec a
+	ld [wWeatherStatModifier], a
+	ret
+

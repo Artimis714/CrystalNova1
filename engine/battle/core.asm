@@ -1822,8 +1822,26 @@ HandleWeather:
 	ret
 
 .handle_sun
-	ld de, SUNNY_DAY               ; Play SUNNY_DAY animation for WEATHER_SUN
+	ld de, SUNNY_DAY
 	call Call_PlayBattleAnim
+
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .enemy_first_sun
+
+	call SetPlayerTurn
+	call .SunEffect
+	call SetEnemyTurn
+	call .SunEffect
+	call SetPlayerTurn
+	ret
+
+.enemy_first_sun
+	call SetEnemyTurn
+	call .SunEffect
+	call SetPlayerTurn
+	call .SunEffect
+	call SetEnemyTurn
 	ret
 
 .handle_rain
@@ -2025,6 +2043,103 @@ HandleWeather:
 	; Accuracy cannot fall any further
 	ld hl, MistAccuracyCannotFallBattleText
 	jp StdBattleTextbox
+
+.SunEffect
+	farcall SunWeatherTypeModifier
+
+	ld a, [wWeatherStatModifier]
+	cp $FE ; -2
+	jr z, .SunDown2
+
+	cp $FF ; -1
+	jr z, .SunDown1
+
+	cp 0
+	jr z, .SunEnd
+
+	cp 1
+	jr z, .SunUp1
+
+	cp 2
+	jr z, .SunUp2
+
+	jp ClearBattleWeatherBuffer
+
+.SunDown2
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+
+	farcall BattleCommand_SpecialAttackDown2
+	call .SunStatDownMessage
+
+	pop af
+	ldh [hBattleTurn], a
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.SunDown1
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+
+	farcall BattleCommand_SpecialAttackDown
+	call .SunStatDownMessage
+
+	pop af
+	ldh [hBattleTurn], a
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.SunUp1
+	farcall BattleCommand_SpecialAttackUp
+	call .SunStatUpMessage
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.SunUp2
+	farcall BattleCommand_SpecialAttackUp2
+	call .SunStatUpMessage
+	xor a
+	ld [wAttackMissed], a
+	jp ClearBattleWeatherBuffer
+
+.SunEnd
+	jp ClearBattleWeatherBuffer
+
+
+.SunStatUpMessage
+	ld a, [wFailedMessage]
+	and a
+	jr z, .SunStatUpSuccess
+	cp 2
+	ret nz
+	ld hl, SunSPATKCannotRiseFartherText
+	jp StdBattleTextbox
+
+.SunStatUpSuccess
+	farcall BattleCommand_StatUpMessage
+	ret
+
+
+.SunStatDownMessage
+	ld a, [wFailedMessage]
+	and a
+	jr z, .SunStatDownSuccess
+	cp 3
+	ret nz
+	ld hl, SunSPATKCannotFallFartherText
+	jp StdBattleTextbox
+
+.SunStatDownSuccess
+	farcall BattleCommand_StatDownMessage
+	ret
+
 
 .PrintWeatherMessage:
 	ld a, [wBattleWeather]
@@ -8413,95 +8528,12 @@ CheckPayDay:
 	ret
 
 ShowLinkBattleParticipantsAfterEnd:
-	farcall StubbedTrainerRankings_LinkBattles
-	farcall BackupGSBallFlag
-	ld a, [wCurOTMon]
-	ld hl, wOTPartyMon1Status
-	call GetPartyLocation
-	ld a, [wEnemyMonStatus]
-	ld [hl], a
-	call ClearTilemap
-	farcall _ShowLinkBattleParticipants
+	farcall ExtShowLinkBattleParticipantsAfterEnd
 	ret
 
 DisplayLinkBattleResult:
-	farcall CheckMobileBattleError
-	jp c, .Mobile_InvalidBattle
-	call IsMobileBattle2
-	jr nz, .proceed
-
-	ld hl, wcd2a
-	bit 4, [hl]
-	jr z, .proceed
-
-	farcall DetermineLinkBattleResult
-
-.proceed
-	ld a, [wBattleResult]
-	and $f
-	cp LOSE
-	jr c, .win ; WIN
-	jr z, .lose ; LOSE
-	; DRAW
-	farcall StubbedTrainerRankings_ColosseumDraws
-	ld de, .Draw
-	jr .store_result
-
-.win
-	farcall StubbedTrainerRankings_ColosseumWins
-	ld de, .YouWin
-	jr .store_result
-
-.lose
-	farcall StubbedTrainerRankings_ColosseumLosses
-	ld de, .YouLose
-	jr .store_result
-
-.store_result
-	hlcoord 6, 8
-	call PlaceString
-	farcall BackupGSBallFlag
-	ld c, 200
-	call DelayFrames
-
-	ld a, BANK(sLinkBattleStats)
-	call OpenSRAM
-
-	call AddLastLinkBattleToLinkRecord
-	call ReadAndPrintLinkBattleRecord
-
-	call CloseSRAM
-
-	call IsMobileBattle2
-	jr z, .mobile
-	call WaitPressAorB_BlinkCursor
-	call ClearTilemap
+	farcall ExtDisplayLinkBattleResult
 	ret
-
-.mobile
-	ld c, 200
-	call DelayFrames
-	call ClearTilemap
-	ret
-
-.YouWin:
-	db "YOU WIN@"
-.YouLose:
-	db "YOU LOSE@"
-.Draw:
-	db "  DRAW@"
-
-.Mobile_InvalidBattle:
-	hlcoord 6, 8
-	ld de, .InvalidBattle
-	call PlaceString
-	ld c, 200
-	call DelayFrames
-	call ClearTilemap
-	ret
-
-.InvalidBattle:
-	db "INVALID BATTLE@"
 
 IsMobileBattle2:
 	ld a, [wLinkMode]
@@ -8509,155 +8541,12 @@ IsMobileBattle2:
 	ret
 
 _DisplayLinkRecord:
-	ld a, BANK(sLinkBattleStats)
-	call OpenSRAM
-
-	call ReadAndPrintLinkBattleRecord
-
-	call CloseSRAM
-	hlcoord 0, 0, wAttrmap
-	xor a
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	call ByteFill
-	call WaitBGMap2
-	ld b, SCGB_DIPLOMA
-	call GetSGBLayout
-	call SetPalettes
-	ld c, 8
-	call DelayFrames
-	call WaitPressAorB_BlinkCursor
+	farcall Ext_DisplayLinkRecord
 	ret
 
 ReadAndPrintLinkBattleRecord:
-	call ClearTilemap
-	call ClearSprites
-	call .PrintBattleRecord
-	hlcoord 0, 8
-	ld b, NUM_LINK_BATTLE_RECORDS
-	ld de, sLinkBattleRecord1Name
-.loop
-	push bc
-	push hl
-	push de
-	ld a, [de]
-	and a
-	jr z, .PrintFormatString
-	ld a, [wSavedAtLeastOnce]
-	and a
-	jr z, .PrintFormatString
-	push hl
-	push hl
-	ld h, d
-	ld l, e
-	ld de, wLinkBattleRecordName
-	ld bc, NAME_LENGTH - 1
-	call CopyBytes
-	ld a, "@"
-	ld [de], a
-	inc de ; wLinkBattleRecordWins
-	ld bc, 6
-	call CopyBytes
-	ld de, wLinkBattleRecordName
-	pop hl
-	call PlaceString
-	pop hl
-	ld de, 26
-	add hl, de
-	push hl
-	ld de, wLinkBattleRecordWins
-	lb bc, 2, 4
-	call PrintNum
-	pop hl
-	ld de, 5
-	add hl, de
-	push hl
-	ld de, wLinkBattleRecordLosses
-	lb bc, 2, 4
-	call PrintNum
-	pop hl
-	ld de, 5
-	add hl, de
-	ld de, wLinkBattleRecordDraws
-	lb bc, 2, 4
-	call PrintNum
-	jr .next
-
-.PrintFormatString:
-	ld de, .Format
-	call PlaceString
-.next
-	pop hl
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	add hl, bc
-	ld d, h
-	ld e, l
-	pop hl
-	ld bc, 2 * SCREEN_WIDTH
-	add hl, bc
-	pop bc
-	dec b
-	jr nz, .loop
+	farcall ExtReadAndPrintLinkBattleRecord
 	ret
-
-.PrintBattleRecord:
-	hlcoord 1, 0
-	ld de, .Record
-	call PlaceString
-
-	hlcoord 0, 6
-	ld de, .Result
-	call PlaceString
-
-	hlcoord 0, 2
-	ld de, .Total
-	call PlaceString
-
-	hlcoord 6, 4
-	ld de, sLinkBattleWins
-	call .PrintZerosIfNoSaveFileExists
-	jr c, .quit
-
-	lb bc, 2, 4
-	call PrintNum
-
-	hlcoord 11, 4
-	ld de, sLinkBattleLosses
-	call .PrintZerosIfNoSaveFileExists
-
-	lb bc, 2, 4
-	call PrintNum
-
-	hlcoord 16, 4
-	ld de, sLinkBattleDraws
-	call .PrintZerosIfNoSaveFileExists
-
-	lb bc, 2, 4
-	call PrintNum
-
-.quit
-	ret
-
-.PrintZerosIfNoSaveFileExists:
-	ld a, [wSavedAtLeastOnce]
-	and a
-	ret nz
-	ld de, .Scores
-	call PlaceString
-	scf
-	ret
-
-.Scores:
-	db "   0    0    0@"
-
-.Format:
-	db "  ---  <LF>"
-	db "         -    -    -@"
-.Record:
-	db "<PLAYER>'s RECORD@"
-.Result:
-	db "RESULT WIN LOSE DRAW@"
-.Total:
-	db "TOTAL  WIN LOSE DRAW@"
 
 BattleEnd_HandleRoamMons:
 	ld a, [wBattleType]
@@ -9265,3 +9154,8 @@ GetWeatherImage:
 	db $88, $14 ; y/x - bottom left
 	db $80, $1c ; y/x - top right
 	db $80, $14 ; y/x - top left
+
+ClearBattleWeatherBuffer:
+	xor a
+	ld [wWeatherStatModifier], a
+	ret

@@ -163,6 +163,31 @@ MistAccuracyCannotFallBattleText:
 	cont "fall any further!"
 	prompt
 
+
+SunSPATKCannotRiseFartherText:
+	text "<USER>'s"
+	line "special attack"
+	cont "won't rise further!"
+	prompt
+
+SunSPATKCannotFallFartherText:
+	text "<USER>'s"
+	line "special attack"
+	cont "won't fall further!"
+	prompt
+
+RainSPDEFCannotRiseFartherText:
+	text "<USER>'s"
+	line "special defense"
+	cont "won't rise further!"
+	prompt
+
+RainSPDEFCannotFallFartherText:
+	text "<USER>'s"
+	line "special defense"
+	cont "won't fall further!"
+	prompt
+
 ItStartedToSmogText:
 	text "SMOG obscured the"
 	line "battlefield!"

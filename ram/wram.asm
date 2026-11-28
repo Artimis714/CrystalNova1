@@ -592,7 +592,7 @@ wEnemyFutureSightDamage:: dw
 wPlayerRageCounter:: db
 wEnemyRageCounter:: db
 
-wPlayerFutureSightCritical:: db ; unreferenced
+wWeatherStatModifier:: db 
 
 wPlayerTrappingMove:: db
 wEnemyTrappingMove:: db
