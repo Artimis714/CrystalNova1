@@ -1,182 +1,75 @@
+GetAutomaticBattleWeather:
+	; Default to no automatic weather.
+	ld a, WEATHER_NONE
+	ld [wBattleWeather], a
 
-StartAutomaticBattleWeather:
+	; Determine which weather slot to use.
 	ld a, [wTimeOfDay]
 	cp MORN_F
-	jr z, .MornTimes
-
-	ld a, [wTimeOfDay]
+	ld d, 0
+	jr z, .time_ready
 	cp DAY_F
-	jr z, .DayTimes
-	
-	ld a, [wTimeOfDay]
+	jr z, .day
 	cp NITE_F
-	jr z, .NightTimes
+	jr z, .nite
+	xor a
+	ret
 
-.MornTimes
-	call GetAutomaticMornBattleWeather
-	and a
-	ret z
-; get current AutomaticWeatherEffects entry
-	dec a
-	ld hl, AutomaticWeatherEffects
-	ld bc, 5 ; size of one entry
-	call AddNTimes
-; [wBattleWeather] = weather
-	ld a, [hli]
-	ld [wBattleWeather], a
-; de = animation
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-; hl = text pointer
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-; start weather for 255 turns
-	ld a, 255
-	ld [wWeatherCount], a
-	push hl
-	call Call_PlayBattleAnim ; uses de
-	pop hl
-	call StdBattleTextbox ; uses hl
-	jp EmptyBattleTextbox
+.day
+	ld d, 1
+	jr .time_ready
 
+.nite
+	ld d, 2
 
-.DayTimes
-	call GetAutomaticDayBattleWeather
-	and a
-	ret z
-; get current AutomaticWeatherEffects entry
-	dec a
-	ld hl, AutomaticWeatherEffects
-	ld bc, 5 ; size of one entry
-	call AddNTimes
-; [wBattleWeather] = weather
-	ld a, [hli]
-	ld [wBattleWeather], a
-; de = animation
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-; hl = text pointer
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-; start weather for 255 turns
-	ld a, 255
-	ld [wWeatherCount], a
-	push hl
-	call Call_PlayBattleAnim ; uses de
-	pop hl
-	call StdBattleTextbox ; uses hl
-	jp EmptyBattleTextbox
+.time_ready
+	ld hl, AutomaticWeatherMaps
 
-
-.NightTimes
-	call GetAutomaticNiteBattleWeather
-	and a
-	ret z
-; get current AutomaticWeatherEffects entry
-	dec a
-	ld hl, AutomaticWeatherEffects
-	ld bc, 5 ; size of one entry
-	call AddNTimes
-; [wBattleWeather] = weather
-	ld a, [hli]
-	ld [wBattleWeather], a
-; de = animation
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-; hl = text pointer
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-; start weather for 255 turns
-	ld a, 255
-	ld [wWeatherCount], a
-	push hl
-	call Call_PlayBattleAnim ; uses de
-	pop hl
-	call StdBattleTextbox ; uses hl
-	jp EmptyBattleTextbox
-
-
-GetAutomaticMornBattleWeather:
-	ld hl, MornAutomaticWeatherMaps
+	; Current map ID.
 	ld a, [wMapGroup]
 	ld b, a
 	ld a, [wMapNumber]
 	ld c, a
+
 .loop
-	ld a, [hli] ; group
-	and a
-	ret z ; end
+	ld a, [hli]
+	cp -1
+	ret z
+
 	cp b
 	jr nz, .wrong_group
-	ld a, [hli] ; map
+
+	ld a, [hli]
 	cp c
 	jr nz, .wrong_map
-	ld a, [hl] ; weather
+
+	; HL points to morning's weather.
+	ld a, d
+	and a
+	jr z, .get_weather
+	inc hl
+	dec a
+	jr z, .get_weather
+	inc hl
+
+.get_weather
+	ld a, [hl]
+	ld [wBattleWeather], a
 	ret
 
-.wrong_group:
-	inc hl ; skip map
-.wrong_map
-	inc hl ; skip weather
+.wrong_group
+	; Skip map number and all three weather slots.
+	inc hl
+	inc hl
+	inc hl
+	inc hl
 	jr .loop
 
-
-GetAutomaticDayBattleWeather:
-	ld hl, DayAutomaticWeatherMaps
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-.loop
-	ld a, [hli] ; group
-	and a
-	ret z ; end
-	cp b
-	jr nz, .wrong_group
-	ld a, [hli] ; map
-	cp c
-	jr nz, .wrong_map
-	ld a, [hl] ; weather
-	ret
-
-.wrong_group:
-	inc hl ; skip map
 .wrong_map
-	inc hl ; skip weather
-	jr .loop
-
-
-GetAutomaticNiteBattleWeather:
-	ld hl, NiteAutomaticWeatherMaps
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-.loop
-	ld a, [hli] ; group
-	and a
-	ret z ; end
-	cp b
-	jr nz, .wrong_group
-	ld a, [hli] ; map
-	cp c
-	jr nz, .wrong_map
-	ld a, [hl] ; weather
-	ret
-
-.wrong_group:
-	inc hl ; skip map
-.wrong_map
-	inc hl ; skip weather
+	; Skip the three weather slots.
+	inc hl
+	inc hl
+	inc hl
 	jr .loop
 
 INCLUDE "data/battle/automatic_weather.asm"

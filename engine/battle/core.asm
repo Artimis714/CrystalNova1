@@ -110,11 +110,20 @@ DoBattle:
 	call SpikesDamage
 
 .not_linked_2
-	farcall StartAutomaticBattleWeather
+	call StartAutomaticBattleWeather
 	jp BattleTurn
 
 .tutorial_debug
 	jp BattleMenu
+
+StartAutomaticBattleWeather:
+	farcall GetAutomaticBattleWeather
+
+	ld a, 255
+	ld [wWeatherCount], a
+
+	call HandleWeather
+	ret
 
 WildFled_EnemyFled_LinkBattleCanceled:
 	call SafeLoadTempTilemapToTilemap
@@ -2046,10 +2055,6 @@ HandleWeather:
 	dw BattleText_TheHailStopped
 	dw BattleText_TheSmogCleared
 	dw BattleText_MistEndBattleText
-
-
-
-
 
 SubtractHPFromTarget:
 	call SubtractHP
