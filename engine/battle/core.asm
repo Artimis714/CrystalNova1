@@ -2004,6 +2004,25 @@ HandleWeather:
 	bit SUBSTATUS_UNDERGROUND, a
 	ret nz
 
+	; Echolocation immunity
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .check_enemy_echolocation
+
+	ld a, [wBattleMonSpecies]
+	jr .check_echolocation
+
+.check_enemy_echolocation
+	ld a, [wEnemyMonSpecies]
+
+.check_echolocation
+	cp ZUBAT
+	jr z, .echolocation
+	cp GOLBAT
+	jr z, .echolocation
+	cp CROBAT
+	jr z, .echolocation
+
 	; Check the current Pokemon's typing
 	ld hl, wBattleMonType1
 	ldh a, [hBattleTurn]
@@ -2032,6 +2051,7 @@ HandleWeather:
 	cp FIGHTING
 	ret z
 
+	; Continue with your existing accuracy reduction here
 	; Find the current Pokemon's accuracy stage
 	ldh a, [hBattleTurn]
 	and a
@@ -2060,6 +2080,11 @@ HandleWeather:
 .cant_lower
 	; Accuracy cannot fall any further
 	ld hl, MistAccuracyCannotFallBattleText
+	jp StdBattleTextbox
+
+.echolocation
+	; Custom Interaction for the bats
+	ld hl, EchoLocationMistText
 	jp StdBattleTextbox
 
 .SunEffect

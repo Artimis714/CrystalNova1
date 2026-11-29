@@ -163,6 +163,11 @@ MistAccuracyCannotFallBattleText:
 	cont "fall any further!"
 	prompt
 
+EchoLocationMistText:
+	text "<USER>"
+	line "navigates the MIST"
+	cont "with echolocation!"
+	prompt
 
 SunSPATKCannotRiseFartherText:
 	text "<USER>'s"
