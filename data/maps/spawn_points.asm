@@ -23,8 +23,10 @@ SpawnPoints:
 	spawn FUCHSIA_CITY,               19, 28
 	spawn BREAKWATER_ISLE,            23,  8
 	spawn CINNABAR_ISLAND,            11, 12
+	spawn THUNDER_SEA,                12, 46
 	spawn CITRINE_CITY,               25, 30
 	spawn MOSS_ISLE,                   7, 18
+	spawn WHISPER_SEA,                48, 10
 	spawn ROUTE_23,                    9,  6
 
 	spawn NEW_BARK_TOWN,              13,  6

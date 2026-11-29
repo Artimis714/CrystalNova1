@@ -4,8 +4,11 @@ TanobyRuinsF1_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, TanobyFlypointCallback
 
-; Map Scripts
+TanobyFlypointCallback:
+	setflag ENGINE_FLYPOINT_TANOBY
+	endcallback
 
 TanobyRuinsF1_MapEvents:
 	db 0, 0 ; filler

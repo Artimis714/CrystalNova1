@@ -46,9 +46,6 @@ TrainerSwimmermCameron:
 	closetext
 	end
 
-CinnabarGymSign:
-	jumptext CinnabarGymSignText
-
 SwimmerfNicoleSeenText:
 	text "I feel so much"
 	line "lighter in water."
@@ -127,24 +124,14 @@ SwimmermCameronAfterBattleText:
 	line "of ILEX."
 	done
 
-CinnabarGymSignText:
-	text "What does this"
-	line "sign say?"
-
-	para "CINNABAR GYM"
-	line "LEADER: BLAINE"
-	done
-
 Route20_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 34,  9, SEAFOAM_GYM, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 30, 10, BGEVENT_READ, CinnabarGymSign
 
 	def_object_events
 	object_event 52,  8, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfNicole, -1

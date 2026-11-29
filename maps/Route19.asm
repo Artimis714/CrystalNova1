@@ -8,19 +8,7 @@ Route19_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_TILES, Route19ClearRocksCallback
 
-Route19ClearRocksCallback:
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iftrue .Done
-	changeblock  6,  6, $7a ; rock
-	changeblock  8,  6, $7a ; rock
-	changeblock 10,  6, $7a ; rock
-	changeblock 12,  8, $7a ; rock
-	changeblock  4,  8, $7a ; rock
-	changeblock 10, 10, $7a ; rock
-.Done:
-	endcallback
 
 TrainerSwimmerfDawn:
 	trainer SWIMMERF, DAWN, EVENT_BEAT_SWIMMERF_DAWN, SwimmerfDawnSeenText, SwimmerfDawnBeatenText, 0, .Script
@@ -88,7 +76,7 @@ SwimmermHaroldAfterBattleText:
 
 	para "The STARYU blaze"
 	line "in the waters of"
-	cont "the SEVII SEA."
+	cont "the CORAL SEA."
 
 	para "And the water"
 	line "glimmers like the"
@@ -103,7 +91,7 @@ SwimmermTuckerSeenText:
 	line "Just… a little…"
 
 	para "farther… to…"
-	line "FUCHSIA…"
+	line "SEAFOAM…"
 	done
 
 SwimmermTuckerBeatenText:
@@ -113,7 +101,7 @@ SwimmermTuckerBeatenText:
 SwimmermTuckerAfterBattleText:
 	text "I… asked my girl-"
 	line "friend to swim to"
-	cont "FUCHSIA… Gasp…"
+	cont "SEAFOAM… Gasp…"
 
 	para "I'm worried she"
 	line "won't think I'm"
@@ -138,10 +126,10 @@ SwimmerfDawnBeatenText:
 
 SwimmerfDawnAfterBattleText:
 	text "It's a quick swim"
-	line "between FUCHSIA"
+	line "between CITRINE"
 
 	para "and SEAFOAM IS-"
-	line "LANDS…"
+	line "LAND…"
 
 	para "Sheesh, some big"
 	line "man my boyfriend"
@@ -153,8 +141,8 @@ SwimmerfDawnAfterBattleText:
 	para "my cross-fit"
 	line "instructor when"
 
-	para "we get to FUCH-"
-	line "sia."
+	para "we get back to"
+	line "CITRINE."
 	done
 
 SwimmermJeromeSeenText:
@@ -187,25 +175,24 @@ SwimmermJeromeAfterBattleText:
 	done
 
 CarefulSwimmingSignText:
-	text "Please be careful"
-	line "if you are swim-"
-	cont "ming to SEAFOAM"
-	cont "ISLANDS."
+	text "SEAFOAM ISLAND"
 	done
+
 
 Route19_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
+	warp_event  8, 15, SEAFOAM_CAVE_B1, 11
 
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 10,  4, BGEVENT_READ, CarefulSwimmingSign
+	bg_event 10, 18, BGEVENT_READ, CarefulSwimmingSign
 
 	def_object_events
-	object_event  9, 23, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerSwimmerfDawn, -1
+	object_event  4, 23, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 0, TrainerSwimmerfDawn, -1
 	object_event 13, 28, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermHarold, -1
-	object_event 11, 17, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
-	object_event  8, 23, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermTucker, -1
+	object_event  9, 32, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermJerome, -1
+	object_event  3, 23, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerSwimmermTucker, -1

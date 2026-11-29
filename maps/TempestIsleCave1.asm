@@ -4,8 +4,11 @@ TempestIsleCave1_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_NEWMAP, TempestFlypointCallback
 
-; Map Scripts
+TempestFlypointCallback:
+	setflag ENGINE_FLYPOINT_TEMPEST
+	endcallback
 
 TempestIsleCave1_MapEvents:
 	db 0, 0 ; filler

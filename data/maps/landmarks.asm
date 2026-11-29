@@ -107,18 +107,18 @@ Landmarks:
 	landmark  52, 116, CinnabarIslandName
 	landmark  52, 124, ThunderSeaName
 	landmark  60, 132, TempestIsleName
-	landmark  68, 116, Route20Name
+	landmark  64, 116, Route20Name
 	landmark  76, 116, SeafoamIslandsName
-	landmark  92, 116, Route19Name
-	landmark  92, 124, CitrineCityName
-	landmark 100, 124, GreenSeaName
-	landmark 116, 124, MossIsleName
+	landmark  76, 124, Route19Name
+	landmark  84, 124, CitrineCityName
+	landmark  96, 124, GreenSeaName
+	landmark 108, 124, MossIsleName
 	landmark 124, 124, WhisperSeaName
 	landmark 132, 124, TanobyRuinsName
 	landmark  20, 108, FastShipName
 	landmark  52, 116, CinnibarVolcanoName
-	landmark 116, 124, MossForestName
-	landmark 116, 124, MossCaveName
+	landmark 108, 124, MossForestName
+	landmark 108, 124, MossCaveName
 	landmark 100,  52, SilphCoName
 	landmark  28, 116, BreakwaterCaveName
 	assert_table_length NUM_LANDMARKS
@@ -165,7 +165,7 @@ RockTunnelName:      db "ROCK¯TUNNEL@"
 LavRadioTowerName:   db "LAVENDER¯TOWER@"
 SilphCoName:         db "SILPH CO.@"
 SafariZoneName:      db "SAFARI ZONE@"
-SeafoamIslandsName:  db "SEAFOAM¯ISLANDS@"
+SeafoamIslandsName:  db "SEAFOAM¯ISLE@"
 CinnibarVolcanoName: db "CINNABAR¯VOLCANO@"
 CeruleanCaveName:    db "CERULEAN¯CAVE@"
 Route1Name:          db "ROUTE 1@"
