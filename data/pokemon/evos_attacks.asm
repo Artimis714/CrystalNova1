@@ -1891,10 +1891,9 @@ GyaradosEvosAttacks:
 
 LaprasEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, WATER_GUN
 	db 1, SING
 	db 1, RAGE
-	db 8, MIST
+	db 8, WATER_GUN
 	db 12, HAIL
 	db 15, TWISTER
 	db 19, ICY_WIND
@@ -1905,6 +1904,7 @@ LaprasEvosAttacks:
 	db 70, DRAGONBREATH
 	db 75, SAFEGUARD
 	db 85, BLIZZARD
+	db 88, MIST
 	db 95, SHEER_COLD
 	db 0 ; no more level-up moves
 
@@ -2094,8 +2094,11 @@ SnorlaxEvosAttacks:
 
 ArticunoEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, ICY_WIND
-	db 1, HAIL
+	db 1, AEROBLAST
+	db 2, ICY_WIND
+	db 2, HAIL
+	db 2, WING_ATTACK
+	db 2, HAZE
 	db 13, FROSTBITE
 	db 22, DRILL_PECK
 	db 25, AGILITY
@@ -2109,8 +2112,11 @@ ArticunoEvosAttacks:
 
 ZapdosEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, SHOCK_WAVE
-	db 1, RAIN_DANCE
+	db 1, ZAP_CANNON
+	db 2, SHOCK_WAVE
+	db 2, RAIN_DANCE
+	db 2, WING_ATTACK
+	db 2, AMNESIA
 	db 13, THUNDER_WAVE
 	db 22, DRILL_PECK
 	db 25, AGILITY
@@ -2124,9 +2130,12 @@ ZapdosEvosAttacks:
 
 MoltresEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, FLAME_WHEEL
-	db 1, SUNNY_DAY
-	db 13, FIRE_SPIN
+	db 1, SACRED_FIRE
+	db 2, FLAME_WHEEL
+	db 2, SUNNY_DAY
+	db 2, WING_ATTACK
+	db 2, FIRE_SPIN
+	db 13, WILL_O_WISP
 	db 22, DRILL_PECK
 	db 25, AGILITY
 	db 49, FLAMETHROWER
@@ -2148,6 +2157,7 @@ DratiniEvosAttacks:
 	db 29, BODY_SLAM
 	db 36, AGILITY
 	db 39, DRAGONBREATH
+	db 40, MIST
 	db 43, SAFEGUARD
 	db 70, OUTRAGE
 	db 80, HYPER_BEAM
@@ -2158,7 +2168,7 @@ DragonairEvosAttacks:
 	db EVOLVE_HAPPINESS, TR_ANYTIME, DRAGONITE
 	db 0 ; no more evolutions
 	db 1, WRAP
-	db 1, LEER
+	db 1, MIST
 	db 1, RAGE
 	db 8, THUNDER_WAVE
 	db 15, DRAGON_RAGE
@@ -2184,6 +2194,7 @@ DragoniteEvosAttacks:
 	db 41, DRAGONBREATH
 	db 45, WING_ATTACK
 	db 47, SAFEGUARD
+	db 60, MIST
 	db 85, OUTRAGE
 	db 95, HYPER_BEAM
 	db 0 ; no more level-up moves
@@ -2197,7 +2208,7 @@ MewtwoEvosAttacks:
 	db 44, TRI_ATTACK
 	db 55, MIST
 	db 66, PSYCHIC_M
-	db 77, AMNESIA
+	db 77, FUTURE_SIGHT
 	db 88, RECOVER
 	db 99, SAFEGUARD
 	db 0 ; no more level-up moves
@@ -2206,12 +2217,19 @@ MewEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, HIDDEN_POWER
 	db 1, CONFUSION
+	db 5, SKETCH
 	db 10, TRANSFORM
+	db 15, SUBSTITUTE
 	db 20, MEGA_PUNCH
+	db 25, SPIKES
 	db 30, METRONOME
+	db 35, SAFEGUARD
 	db 40, PSYCHIC_M
+	db 45, MIST
 	db 50, ANCIENTPOWER
+	db 55, SOFTBOILED
 	db 60, FUTURE_SIGHT
+	db 65, SPORE
 	db 70, HEAL_BELL
 	db 0 ; no more level-up moves
 
@@ -2425,7 +2443,7 @@ HoothootEvosAttacks:
 
 NoctowlEvosAttacks:
 	db 0 ; no more evolutions
-	db 1, PECK
+	db 1, DRILL_PECK
 	db 1, PERISH_SONG
 	db 6, FORESIGHT
 	db 11, WHIRLWIND
@@ -2518,8 +2536,8 @@ AriadosEvosAttacks:
 
 CrobatEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, MIST
 	db 1, SCREECH
-	db 1, POISON_FANG
 	db 6, SUPERSONIC
 	db 12, BITE
 	db 19, CONFUSE_RAY
@@ -3774,7 +3792,6 @@ EnteiEvosAttacks:
 SuicuneEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, AURORA_BEAM
-	db 1, MIST
 	db 1, FROSTBITE
 	db 11, HEAL_BELL
 	db 21, HAIL
@@ -3873,6 +3890,8 @@ CelebiEvosAttacks:
 	db 30, FUTURE_SIGHT
 	db 40, BATON_PASS
 	db 50, PERISH_SONG
+	db 55, MIST
+	db 60, SOLARBEAM
 	db 0 ; no more level-up moves
 
 MissingnoEvosAttacks:

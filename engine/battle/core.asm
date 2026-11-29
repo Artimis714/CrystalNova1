@@ -9232,7 +9232,7 @@ GetWeatherImage:
 	cp WEATHER_SMOG
 	jr z, .done
 	ld de, MistWeatherImage
-	ld b, PAL_BATTLE_OB_BLUE
+	ld b, PAL_BATTLE_OB_GRAY
 	cp WEATHER_MIST
 	ret nz
 	

@@ -689,7 +689,7 @@ SECTION "Battle Weather Images", ROMX
 
 INCLUDE "gfx/weather_images.asm"
 
-SECTION "Battle Weather", ROMX
+SECTION "Battle Core Extras", ROMX
 
-INCLUDE "engine/battle/BattleWeather.asm"
+INCLUDE "engine/battle/BattleCoreExtraStorage.asm"
 

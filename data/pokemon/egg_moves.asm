@@ -29,7 +29,7 @@ CharmanderEggMoves:
 SquirtleEggMoves:
 	db MIRROR_COAT
 	db HAZE
-	db MIST
+	db OCTAZOOKA
 	db CONFUSION
 	db SHEER_COLD
 	db FLAIL
@@ -102,6 +102,8 @@ VulpixEggMoves:
 	db -1 ; end
 
 ZubatEggMoves:
+	db MIST
+	db RAZOR_WIND
 	db QUICK_ATTACK
 	db PURSUIT
 	db FAINT_ATTACK
@@ -306,6 +308,8 @@ CuboneEggMoves:
 	db ANCIENTPOWER
 	db BELLY_DRUM
 	db SCREECH
+	db BONE_RUSH
+	db SWEET_KISS
 	db PERISH_SONG
 	db -1 ; end
 
@@ -356,6 +360,7 @@ KangaskhanEggMoves:
 	db -1 ; end
 
 HorseaEggMoves:
+	db MIST
 	db FLAIL
 	db AURORA_BEAM
 	db OCTAZOOKA
@@ -388,10 +393,14 @@ PinsirEggMoves:
 	db FURY_ATTACK
 	db FLAIL
 	db SCALD
+	db WILL_O_WISP
+	db CUT
 	db -1 ; end
 
 LaprasEggMoves:
-	db AURORA_BEAM
+	db SHEER_COLD
+	db HYPER_BEAM
+	db MIST
 	db FORESIGHT
 	db -1 ; end
 
@@ -462,6 +471,7 @@ DratiniEggMoves:
 	db -1 ; end
 
 MewTwoEggMoves:
+	db MIST
 	db HYPER_BEAM
 	db SHADOW_BALL
 	db CROSS_CHOP
@@ -469,6 +479,7 @@ MewTwoEggMoves:
 	db -1 ; end
 
 MewEggMoves:
+	db MIST
 	db FISSURE
 	db HORN_DRILL
 	db SHEER_COLD
@@ -539,9 +550,12 @@ ChinchouEggMoves:
 	db FLAIL
 	db SUPERSONIC
 	db SCREECH
+	db SHOCK_WAVE
 	db -1 ; end
 
 PichuEggMoves:
+	db SURF
+	db WATERFALL
 	db REVERSAL
 	db BIDE
 	db PRESENT
@@ -585,6 +599,8 @@ MareepEggMoves:
 	db TAKE_DOWN
 	db BODY_SLAM
 	db SAFEGUARD
+	db VINE_WHIP
+	db RAZOR_LEAF
 	db SCREECH
 	db REFLECT
 	db -1 ; end
@@ -602,6 +618,9 @@ MarillEggMoves:
 
 SudowoodoEggMoves:
 	db SELFDESTRUCT
+	db ANCIENTPOWER
+	db STRENGTH
+	db SUBMISSION
 	db -1 ; end
 
 HoppipEggMoves:
@@ -629,12 +648,16 @@ YanmaEggMoves:
 	db WHIRLWIND
 	db REVERSAL
 	db LEECH_LIFE
+	db MEGAHORN
+	db OUTRAGE
 	db -1 ; end
 
 WooperEggMoves:
 	db BODY_SLAM
 	db ANCIENTPOWER
 	db SAFEGUARD
+	db FISSURE
+	db SHEER_COLD
 	db -1 ; end
 
 MurkrowEggMoves:
@@ -648,6 +671,8 @@ MurkrowEggMoves:
 
 MisdreavusEggMoves:
 	db SCREECH
+	db BONE_RUSH
+	db SUBSTITUTE
 	db DESTINY_BOND
 	db -1 ; end
 
@@ -660,6 +685,7 @@ GirafarigEggMoves:
 	db -1 ; end
 
 PinecoEggMoves:
+	db SPIKES
 	db REFLECT
 	db PIN_MISSILE
 	db FLAIL
@@ -739,7 +765,8 @@ SwinubEggMoves:
 CorsolaEggMoves:
 	db SAFEGUARD
 	db SCREECH
-	db MIST
+	db ANCIENTPOWER
+	db SCALD
 	db AMNESIA
 	db -1 ; end
 
@@ -807,10 +834,17 @@ TyrogueEggMoves:
 
 SmoochumEggMoves:
 	db MEDITATE
+	db FUTURE_SIGHT
+	db FROSTBITE
+	db PSYWAVE
+	db MIST
 	db SHEER_COLD
 	db -1 ; end
 
 ElekidEggMoves:
+	db HI_JUMP_KICK
+	db MACH_PUNCH
+	db MIND_READER
 	db KARATE_CHOP
 	db BARRIER
 	db ROLLING_KICK
@@ -819,6 +853,9 @@ ElekidEggMoves:
 	db -1 ; end
 
 MagbyEggMoves:
+	db HI_JUMP_KICK
+	db MACH_PUNCH
+	db MIND_READER
 	db KARATE_CHOP
 	db MEGA_PUNCH
 	db BARRIER
@@ -842,6 +879,7 @@ EnteiEggMoves:
 	db PSYWAVE
 	db SACRED_FIRE
 	db MEAN_LOOK
+	db MIST
 	db -1 ; end
 
 SuicuneEggMoves:
@@ -859,6 +897,8 @@ LarvitarEggMoves:
 	db -1 ; end
 
 LugiaEggMoves:
+	db AEROBLAST
+	db FUTURE_SIGHT
 	db SKY_ATTACK
 	db PSYCHIC_M
 	db SURF
@@ -867,6 +907,7 @@ LugiaEggMoves:
 	db -1 ; end
 
 HoOhEggMoves:
+	db AEROBLAST
 	db SKY_ATTACK
 	db THUNDER
 	db WILL_O_WISP

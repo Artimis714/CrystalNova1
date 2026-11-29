@@ -478,12 +478,12 @@ FlamethrowerDescription:
 	line "inflict a burn.@"
 
 MistDescription:
-	db   "Prevents stat"
-	line "reduction.@"
+	db   "MIST obscures the"
+	line "battlefield.@"
 
 WaterGunDescription:
-	db   "Squirts water to"
-	line "May lower SPEED.@"
+	db   "Squirts water,"
+	line "may lower SPEED.@"
 
 HydroPumpDescription:
 	db   "Jets of water that"

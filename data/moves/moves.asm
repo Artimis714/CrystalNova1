@@ -67,7 +67,7 @@ Moves:
 	move ACID,         EFFECT_BURN_HIT,           70, POISON,       100, 30,  35
 	move EMBER,        EFFECT_BURN_HIT,           40, FIRE,         100, 25,  10
 	move FLAMETHROWER, EFFECT_BURN_HIT,           95, FIRE,          95, 15,  10
-	move MIST,         EFFECT_MIST,                0, ICE,          100, 30,   0
+	move MIST,         EFFECT_MIST,                0, PSYCHIC_TYPE, 100, 30,   0
 	move WATER_GUN,    EFFECT_SPEED_DOWN_HIT,     40, WATER,        100, 25,  30
 	move HYDRO_PUMP,   EFFECT_SPEED_DOWN_HIT,    120, WATER,         70,  5, 100
 	move SURF,         EFFECT_SPEED_DOWN_HIT,     70, WATER,        100, 15, 100
