@@ -232,4 +232,159 @@ KantoWaterWildMons:
 	db  1, DEWGONG, 	 25,  45
 	end_water_wildmons
 
+
+	def_water_wildmons CERULEAN_CAVE_1F
+	db 4 percent
+	;  %, species,		min, max
+	db 35, GOLDEEN,        15,  40
+	db 25, POLIWAG,        15,  40
+	db 25, PSYDUCK,        20,  45
+	db 14, SLOWPOKE,       20,  50
+	db  1, TENTACOOL,      25,  55
+	end_water_wildmons
+
+
+	def_water_wildmons CERULEAN_CAVE_3F
+	db 4 percent
+	;  %, species,		min, max
+	db 35, GYARADOS,       55,  90
+	db 25, KINGDRA,        55,  90
+	db 25, SLOWKING,       55,  90
+	db 14, LAPRAS,         55,  90
+	db  1, DRAGONITE,      60,  95
+	end_water_wildmons
+
+
+	def_water_wildmons SEAFOAM_CAVE_B2
+	db 4 percent
+	;  %, species,		min, max
+	db 40, SEEL,           20,  50
+	db 30, SHELLDER,       20,  50
+	db 15, STARYU,         20,  45
+	db 14, HORSEA,         20,  45
+	db  1, LAPRAS,         45,  75
+	end_water_wildmons
+
+
+	def_water_wildmons SEAFOAM_CAVE_B3
+	db 4 percent
+	;  %, species,		min, max
+	db 35, DEWGONG,        50,  85
+	db 30, CLOYSTER,       50,  85
+	db 20, STARMIE,        50,  85
+	db 14, KINGDRA,        50,  85
+	db  1, LAPRAS,         65,  99
+	end_water_wildmons
+
+	def_water_wildmons TEMPEST_ISLE
+	db 4 percent
+	;  %, species,		min, max
+	db 31, CHINCHOU,       20,  55
+	db 25, TENTACOOL,      20,  50
+	db 20, LANTURN,        35,  65
+	db 20, TENTACRUEL,     15,  70
+	db  4, TOTODILE,        1,  25
+	end_water_wildmons
+
+	def_water_wildmons TEMPEST_ISLE_CAVE2
+	db 4 percent
+	;  %, species,		min, max
+	db 24, SEEL,           20,  50
+	db 24, SHELLDER,       20,  50
+	db 24, CHINCHOU,       30,  60
+	db 24, LANTURN,        50,  75
+	db  4, CROCONAW,       35,  65
+	end_water_wildmons
+
+	def_water_wildmons THUNDER_SEA
+	db 4 percent
+	;  %, species,		min, max
+	db 30, CHINCHOU,       25,  55
+	db 25, TENTACOOL,      25,  50
+	db 20, QWILFISH,       30,  60
+	db 15, LANTURN,        45,  70
+	db 10, GYARADOS,       55,  80
+	end_water_wildmons
+
+
+	def_water_wildmons SOUTHERN_SEA
+	db 4 percent
+	;  %, species,		min, max
+	db 30, TENTACOOL,      20,  45
+	db 25, MAGIKARP,       10,  35
+	db 20, HORSEA,         20,  45
+	db 15, KRABBY,         25,  50
+	db 10, SEADRA,         45,  70
+	end_water_wildmons
+
+	def_water_wildmons CORAL_SEA
+	db 4 percent
+	;  %, species,		min, max
+	db 30, CORSOLA,        20,  50
+	db 25, STARYU,         25,  50
+	db 20, KRABBY,         20,  45
+	db 15, GOLDEEN,        15,  40
+	db 10, SEAKING,        35,  60
+	end_water_wildmons
+
+	def_water_wildmons GREEN_SEA
+	db 4 percent
+	;  %, species,		min, max
+	db 25, REMORAID,       25,  50
+	db 25, MANTINE,        35,  65
+	db 20, MAGIKARP,       15,  40
+	db 20, TENTACOOL,      25,  50
+	db 10, OCTILLERY,      45,  70
+	end_water_wildmons
+
+	def_water_wildmons WHISPER_SEA
+	db 4 percent
+	;  %, species,		min, max
+	db 25, MANTINE,        45,  75
+	db 20, QWILFISH,       40,  65
+	db 20, TENTACRUEL,     45,  75
+	db 20, SEADRA,         50,  80
+	db 15, GYARADOS,       60,  90
+	end_water_wildmons
+
+	def_water_wildmons BREAKWATER_ISLE
+	db 4 percent
+	;  %, species,		min, max
+	db 30, KRABBY,        10, 25
+	db 25, TENTACOOL,     10, 25
+	db 20, MAGIKARP,      5, 20
+	db 15, GOLDEEN,       10, 25
+	db 10, QWILFISH,      20, 35
+	end_water_wildmons
+
+	def_water_wildmons BREAKWATER_LIGHTHOUSEB1
+	db 4 percent
+	;  %, species,		min, max
+	db 30, WOOPER,        10, 25
+	db 25, GOLDEEN,       10, 25
+	db 20, QWILFISH,      15, 30
+	db 15, QUAGSIRE,      25, 40
+	db 10, SLOWPOKE,      15, 30
+	end_water_wildmons
+
+	def_water_wildmons BREAKWATER_CAVE_1
+	db 4 percent
+	;  %, species,		min, max
+	db 30, WOOPER,        5, 18
+	db 25, POLIWAG,       5, 18
+	db 20, GOLDEEN,       5, 18
+	db 15, MAGIKARP,      5, 15
+	db 10, QUAGSIRE,      15, 25
+	end_water_wildmons
+
+	def_water_wildmons MOSS_CAVE
+	db 4 percent
+	;  %, species,		min, max
+	db 30, WOOPER,        12, 28
+	db 25, POLIWAG,       10, 25
+	db 20, GOLDEEN,       12, 28
+	db 15, SLOWPOKE,      15, 30
+	db 10, QUAGSIRE,      25, 40
+	end_water_wildmons
+
 	db -1 ; end

@@ -1025,4 +1025,623 @@ KantoGrassWildMons:
 	db  1, MISDREAVUS, 	 40,  99
 	end_grass_wildmons
 
+
+	def_grass_wildmons CERULEAN_CAVE_1F
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 30, ZUBAT,          10,  35
+	db 25, GEODUDE,        15,  40
+	db 20, MACHOP,         15,  40
+	db 10, GASTLY,         20,  45
+	db  8, ONIX,           25,  50
+	db  5, KOFFING,        25,  50
+	db  2, DITTO,          30,  60
+
+	; day
+	db 30, ZUBAT,          10,  35
+	db 25, GEODUDE,        15,  40
+	db 20, MACHOP,         15,  40
+	db 10, KADABRA,        25,  50
+	db  8, ONIX,           25,  50
+	db  5, GRIMER,         25,  50
+	db  2, DITTO,          30,  60
+
+	; nite
+	db 30, ZUBAT,          10,  35
+	db 25, GASTLY,         15,  40
+	db 20, GEODUDE,        15,  40
+	db 10, HAUNTER,        25,  50
+	db  8, ONIX,           25,  50
+	db  5, KOFFING,        25,  50
+	db  2, MISDREAVUS,     30,  60
+	end_grass_wildmons
+
+
+	def_grass_wildmons CERULEAN_CAVE_2F
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 25, GOLBAT,         35,  65
+	db 20, GRAVELER,       35,  65
+	db 20, MACHOKE,        35,  65
+	db 15, HAUNTER,        35,  70
+	db 10, RHYHORN,        35,  70
+	db  8, ELECTRODE,      40,  75
+	db  2, ALAKAZAM,       50,  85
+
+	; day
+	db 25, GOLBAT,         35,  65
+	db 20, GRAVELER,       35,  65
+	db 20, MACHOKE,        35,  65
+	db 15, KADABRA,        35,  70
+	db 10, RHYHORN,        35,  70
+	db  8, MAROWAK,        40,  75
+	db  2, DITTO,          50,  85
+
+	; nite
+	db 25, GOLBAT,         35,  65
+	db 20, HAUNTER,        35,  65
+	db 20, GRAVELER,       35,  65
+	db 15, MACHOKE,        35,  70
+	db 10, RHYHORN,        35,  70
+	db  8, MAROWAK,        40,  75
+	db  2, MISDREAVUS,     50,  85
+	end_grass_wildmons
+
+
+	def_grass_wildmons CERULEAN_CAVE_3F
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 25, CROBAT,         55,  85
+	db 20, GENGAR,         55,  90
+	db 15, ALAKAZAM,       55,  90
+	db 15, MACHAMP,        55,  90
+	db 10, DRAGONITE,      60,  95
+	db 10, STEELIX,        55,  90
+	db  5, WOBBUFFET,      70,  99
+
+	; day
+	db 25, CROBAT,         55,  85
+	db 20, GENGAR,         55,  90
+	db 15, ALAKAZAM,       55,  90
+	db 15, MACHAMP,        55,  90
+	db 10, DRAGONITE,      60,  95
+	db 10, TYRANITAR,      60,  95
+	db  5, WOBBUFFET,      70,  99
+
+	; nite
+	db 25, CROBAT,         55,  85
+	db 20, GENGAR,         55,  90
+	db 15, MISDREAVUS,     50,  85
+	db 15, ALAKAZAM,       55,  90
+	db 10, DRAGONITE,      60,  95
+	db 10, WOBBUFFET,      55,  90
+	db  5, MISDREAVUS,     70,  99
+	end_grass_wildmons
+
+
+	def_grass_wildmons VIRIDIAN_FOREST
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 25, WEEDLE,          3,  15
+	db 20, KAKUNA,          8,  20
+	db 15, BEEDRILL,       20,  45
+	db 15, SPEAROW,         5,  20
+	db 10, FEAROW,         20,  40
+	db 10, PIDGEY,          3,  15
+	db  5, PIKACHU,        10,  30
+
+	; day
+	db 25, CATERPIE,        3,  15
+	db 20, METAPOD,         8,  20
+	db 15, BUTTERFREE,     20,  45
+	db 15, PIDGEY,          3,  15
+	db 10, PIDGEOTTO,       7,  30
+	db 10, PIKACHU,        10,  30
+	db  5, PINSIR,         25,  55
+
+	; nite
+	db 25, SPINARAK,        5,  20
+	db 20, ARIADOS,        20,  45
+	db 15, HOOTHOOT,        5,  20
+	db 15, NOCTOWL,        20,  45
+	db 10, LEDYBA,          5,  20
+	db 10, LEDIAN,         20,  45
+	db  5, PIKACHU,        10,  30
+	end_grass_wildmons
+
+
+	def_grass_wildmons SEAFOAM_CAVE_B1
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 25, SWINUB,          5,  25
+	db 20, SEEL,           10,  30
+	db 15, SHELLDER,       10,  30
+	db 15, SMOOCHUM,        5,  20
+	db 10, DELIBIRD,       15,  35
+	db 10, SLOWPOKE,       10,  30
+	db  5, SQUIRTLE,       25,  45
+
+	; day
+	db 25, SWINUB,          5,  25
+	db 20, SEEL,           10,  30
+	db 15, SHELLDER,       10,  30
+	db 15, SMOOCHUM,        5,  20
+	db 10, DELIBIRD,       15,  35
+	db 10, SLOWPOKE,       10,  30
+	db  5, SQUIRTLE,       25,  45
+
+	; nite
+	db 25, SWINUB,          5,  25
+	db 20, SNEASEL,        15,  35
+	db 15, SHELLDER,       10,  30
+	db 15, SMOOCHUM,        5,  20
+	db 10, DELIBIRD,       15,  35
+	db 10, SLOWPOKE,       10,  30
+	db  5, SQUIRTLE,       25,  45
+	end_grass_wildmons
+
+
+	def_grass_wildmons SEAFOAM_CAVE_B2
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 25, PILOSWINE,      35,  65
+	db 20, DEWGONG,        35,  65
+	db 15, CLOYSTER,       35,  65
+	db 15, JYNX,           35,  65
+	db 10, STEELIX,        40,  70
+	db 10, FORRETRESS,     40,  70
+	db  5, WARTORTLE,      30,  55
+
+	; day
+	db 25, PILOSWINE,      35,  65
+	db 20, DEWGONG,        35,  65
+	db 15, CLOYSTER,       35,  65
+	db 15, JYNX,           35,  65
+	db 10, STEELIX,        40,  70
+	db 10, FORRETRESS,     40,  70
+	db  5, WARTORTLE,      45,  75
+
+	; nite
+	db 25, PILOSWINE,      35,  65
+	db 20, SNEASEL,        30,  60
+	db 15, CLOYSTER,       35,  65
+	db 15, JYNX,           35,  65
+	db 10, STEELIX,        40,  70
+	db 10, FORRETRESS,     40,  70
+	db  5, WARTORTLE,      40,  70
+	end_grass_wildmons
+
+
+	def_grass_wildmons SEAFOAM_CAVE_B3
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 35, PILOSWINE,      50,  85
+	db 20, DEWGONG,        50,  85
+	db 15, CLOYSTER,       50,  85
+	db 15, JYNX,           50,  85
+	db 10, STEELIX,        50,  85
+	db  4, BLASTOISE,      50,  85
+	db  1, ARTICUNO,       45,  75
+
+	; day
+	db 35, DEWGONG,        50,  85
+	db 20, CLOYSTER,       50,  85
+	db 15, PILOSWINE,      50,  85
+	db 15, JYNX,           50,  85
+	db 10, FORRETRESS,     50,  85
+	db  4, BLASTOISE,      50,  85
+	db  1, ARTICUNO,       60,  95
+
+	; nite
+	db 35, CLOYSTER,       50,  85
+	db 20, SNEASEL,        45,  80
+	db 15, DEWGONG,        50,  85
+	db 15, JYNX,           50,  85
+	db 10, PILOSWINE,      50,  85
+	db  4, BLASTOISE,      50,  85
+	db  1, ARTICUNO,       50,  85
+	end_grass_wildmons
+
+
+	def_grass_wildmons CINNABAR_VOLCANO_1F
+	db 2 percent, 2 percent, 2 percent
+	; morn
+	db 39, SLUGMA,         15,  45
+	db 25, MAGCARGO,       25,  55
+	db 13, RHYHORN,        20,  45
+	db 10, ONIX,           20,  45
+	db  5, MAGBY,          15,  40
+	db  4, CYNDAQUIL,      10,  30
+	db  4, CHARMANDER,     10,  30
+
+	; day
+	db 39, SLUGMA,         15,  45
+	db 25, MAGCARGO,       25,  55
+	db 13, RHYHORN,        20,  45
+	db 10, ONIX,           20,  45
+	db  5, MAGBY,          15,  40
+	db  4, CYNDAQUIL,      10,  30
+	db  4, CHARMANDER,     10,  30
+
+	; nite
+	db 39, SLUGMA,         15,  45
+	db 25, MAGCARGO,       25,  55
+	db 13, RHYHORN,        20,  45
+	db 10, ONIX,           20,  45
+	db  5, MAGBY,          15,  40
+	db  4, CYNDAQUIL,      10,  30
+	db  4, CHARMANDER,     10,  30
+	end_grass_wildmons
+
+
+	def_grass_wildmons CINNABAR_VOLCANO_2F
+	db 2 percent, 2 percent, 2 percent
+	; morn
+	db 27, SLUGMA,         30,  60
+	db 25, MAGCARGO,       35,  70
+	db 15, MAGMAR,         35,  70
+	db 14, RHYDON,         40,  75
+	db 11, STEELIX,        40,  75
+	db  4, QUILAVA,        30,  55
+	db  4, CHARMELEON,     30,  55
+
+	; day
+	db 27, SLUGMA,         30,  60
+	db 25, MAGCARGO,       35,  70
+	db 15, MAGMAR,         35,  70
+	db 14, RHYDON,         40,  75
+	db 11, STEELIX,        40,  75
+	db  4, QUILAVA,        30,  55
+	db  4, CHARMELEON,     30,  55
+
+	; nite
+	db 27, SLUGMA,         30,  60
+	db 25, MAGCARGO,       35,  70
+	db 15, MAGMAR,         35,  70
+	db 14, RHYDON,         40,  75
+	db 11, STEELIX,        40,  75
+	db  4, QUILAVA,        30,  55
+	db  4, CHARMELEON,     30,  55
+	end_grass_wildmons
+
+
+	def_grass_wildmons CINNABAR_VOLCANO_3F
+	db 2 percent, 2 percent, 2 percent
+	; morn
+	db 20, SLUGMA,         45,  75
+	db 30, MAGCARGO,       50,  85
+	db 18, MAGMAR,         50,  85
+	db 15, STEELIX,        50,  85
+	db  4, TYPHLOSION,     60,  95
+	db  4, CHARIZARD,      60,  95
+	db  1, MOLTRES,        70,  95
+
+	; day
+	db 20, SLUGMA,         45,  75
+	db 30, MAGCARGO,       50,  85
+	db 18, MAGMAR,         50,  85
+	db 15, STEELIX,        50,  85
+	db  4, TYPHLOSION,     60,  95
+	db  4, CHARIZARD,      60,  95
+	db  1, MOLTRES,        70,  95
+
+	; nite
+	db 20, SLUGMA,         45,  75
+	db 30, MAGCARGO,       50,  85
+	db 18, MAGMAR,         50,  85
+	db 15, STEELIX,        50,  85
+	db  4, TYPHLOSION,     60,  95
+	db  4, CHARIZARD,      60,  95
+	db  1, MOLTRES,        70,  95
+	end_grass_wildmons
+
+	def_grass_wildmons TEMPEST_ISLE
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 37, TANGELA,        20,  55
+	db 25, MANKEY,         15,  40
+	db 25, AIPOM,          15,  45
+	db  4, BULBASAUR,       1,  25
+	db  4, IVYSAUR,        25,  55
+	db  4, PICHU,           1,  20
+	db  1, ZAPDOS,         75,  90
+
+	; day
+	db 31, TANGELA,        20,  55
+	db 25, EXEGGCUTE,      15,  45
+	db 20, MAREEP,         10,  35
+	db 15, FLAAFFY,        25,  50
+	db  4, BULBASAUR,       1,  25
+	db  4, IVYSAUR,        25,  55
+	db  1, ZAPDOS,         75,  90
+
+	; nite
+	db 36, EXEGGUTOR,      40,  65
+	db 25, PIKACHU,        25,  50
+	db 20, PRIMEAPE,       35,  60
+	db 10, RAICHU,         45,  70
+	db  4, BULBASAUR,       1,  25
+	db  4, IVYSAUR,        25,  55
+	db  1, ZAPDOS,         75,  90
+	end_grass_wildmons
+
+	def_grass_wildmons TEMPEST_ISLE_CAVE1
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 20, TANGELA,        20,  55
+	db 20, PARAS,          15,  40
+	db 16, HOPPIP,         10,  35
+	db 15, EXEGGCUTE,      15,  45
+	db 15, AIPOM,          15,  45
+	db 10, YANMA,          20,  50
+	db  4, CHIKORITA,       1,  25
+
+	; day
+	db 20, TANGELA,        20,  55
+	db 20, PARAS,          15,  40
+	db 16, HOPPIP,         10,  35
+	db 15, EXEGGCUTE,      15,  45
+	db 15, AIPOM,          15,  45
+	db 10, YANMA,          20,  50
+	db  4, CHIKORITA,       1,  25
+
+	; nite
+	db 20, TANGELA,        20,  55
+	db 20, PARAS,          15,  40
+	db 16, HOPPIP,         10,  35
+	db 15, EXEGGCUTE,      15,  45
+	db 15, AIPOM,          15,  45
+	db 10, YANMA,          20,  50
+	db  4, CHIKORITA,       1,  25
+	end_grass_wildmons
+
+	def_grass_wildmons TEMPEST_ISLE_CAVE2
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 20, ELEKID,         20,  50
+	db 18, TANGELA,        25,  60
+	db 16, AIPOM,          25,  55
+	db 14, PRIMEAPE,       35,  60
+	db 12, PARASECT,       30,  60
+	db 10, YANMA,          25,  55
+	db 10, EXEGGCUTE,      20,  50
+
+	; day
+	db 20, ELEKID,         20,  50
+	db 18, TANGELA,        25,  60
+	db 16, AIPOM,          25,  55
+	db 14, PRIMEAPE,       35,  60
+	db 12, PARASECT,       30,  60
+	db 10, YANMA,          25,  55
+	db 10, EXEGGCUTE,      20,  50
+
+	; nite
+	db 24, YANMA,          25,  55
+	db 18, ELEKID,         20,  50
+	db 17, TANGELA,        25,  60
+	db 15, AIPOM,          25,  55
+	db 14, PRIMEAPE,       35,  60
+	db 14, PARASECT,       30,  60
+	db  4, FERALIGATR,     70,  90
+	end_grass_wildmons
+
+	def_grass_wildmons TEMPEST_ISLE_CAVE3
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 20, YANMA,          35,  65
+	db 20, ELEKID,         35,  60
+	db 16, TANGELA,        35,  65
+	db 15, AIPOM,          35,  60
+	db 15, PRIMEAPE,       45,  70
+	db 10, ELECTABUZZ,     55,  80
+	db  4, BAYLEEF,        45,  70
+
+	; day
+	db 20, YANMA,          35,  65
+	db 20, ELEKID,         35,  60
+	db 16, TANGELA,        35,  65
+	db 15, AIPOM,          35,  60
+	db 15, PRIMEAPE,       45,  70
+	db 10, ELECTABUZZ,     55,  80
+	db  4, BAYLEEF,        45,  70
+
+	; nite
+	db 24, YANMA,          35,  65
+	db 18, ELEKID,         35,  60
+	db 18, PRIMEAPE,       45,  70
+	db 18, TANGELA,        35,  65
+	db 14, ELECTABUZZ,     55,  80
+	db  4, FERALIGATR,     70,  90
+	db  4, BAYLEEF,        45,  70
+	end_grass_wildmons
+
+	def_grass_wildmons TEMPEST_ISLE_CAVE4
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	db 22, PRIMEAPE,       55,  80
+	db 20, ELECTABUZZ,     55,  85
+	db 20, TANGELA,        40,  70
+	db 15, AMPHAROS,       65,  90
+	db 15, EXEGGUTOR,      55,  80
+	db  4, MEGANIUM,       70,  90
+	db  4, VENUSAUR,       75,  90
+
+	; day
+	db 22, PRIMEAPE,       55,  80
+	db 20, ELECTABUZZ,     55,  85
+	db 20, TANGELA,        40,  70
+	db 15, AMPHAROS,       65,  90
+	db 15, EXEGGUTOR,      55,  80
+	db  4, MEGANIUM,       70,  90
+	db  4, VENUSAUR,       75,  90
+
+	; nite
+	db 22, PRIMEAPE,       55,  80
+	db 20, ELECTABUZZ,     55,  85
+	db 20, TANGELA,        40,  70
+	db 15, AMPHAROS,       65,  90
+	db 15, EXEGGUTOR,      55,  80
+	db  4, MEGANIUM,       70,  90
+	db  4, VENUSAUR,       75,  90
+	end_grass_wildmons
+
+	def_grass_wildmons MOSS_FOREST
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 25, SPINARAK,      10, 25
+	db 20, PARAS,         10, 25
+	db 15, YANMA,         15, 30
+	db 12, HERACROSS,     20, 40
+	db 10, ZUBAT,         10, 25
+	db 12,  BUTTERFREE,    20, 35
+	db 6,  LEDYBA,        10, 25
+
+	; day
+	db 25, PARAS,         10, 25
+	db 20, SPINARAK,      10, 25
+	db 15, YANMA,         15, 30
+	db 12, SCYTHER,       25, 45
+	db 10, HERACROSS,     20, 40
+	db 12,  BUTTERFREE,    20, 35
+	db  6,  PINSIR,        25, 45
+
+	; nite
+	db 35, ARIADOS,       25, 45
+	db 22, PARASECT,      25, 45
+	db 15, GOLBAT,        25, 45
+	db 10, HERACROSS,     20, 40
+	db 8,  MISDREAVUS,    20, 40
+	db 6,  NOCTOWL,       25, 45
+	db 4,  CROBAT,        40, 60
+	end_grass_wildmons
+
+	def_grass_wildmons BREAKWATER_LIGHTHOUSEB1
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 27, DUNSPARCE,     15, 30
+	db 21, TEDDIURSA,     15, 30
+	db 16, GEODUDE,       15, 30
+	db 13, ZUBAT,         10, 25
+	db 11, ONIX,          20, 35
+	db 8,  MISDREAVUS,    20, 35
+	db 4,  GRAVELER,      25, 40
+
+	; day
+	db 27, TEDDIURSA,     15, 30
+	db 21, DUNSPARCE,     15, 30
+	db 16, GEODUDE,       15, 30
+	db 13, ONIX,          20, 35
+	db 11, ZUBAT,         10, 25
+	db 8,  GRAVELER,      25, 40
+	db 4,  MISDREAVUS,    20, 35
+
+	; nite
+	db 27, MISDREAVUS,    20, 35
+	db 21, DUNSPARCE,     15, 30
+	db 16, GOLBAT,        30, 45
+	db 13, TEDDIURSA,     15, 30
+	db 11, ZUBAT,         10, 25
+	db 8,  ONIX,          20, 35
+	db 4,  GRAVELER,      25, 40
+	end_grass_wildmons
+
+	def_grass_wildmons BREAKWATER_CAVE_1
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 27, GEODUDE,       5, 18
+	db 21, ZUBAT,         5, 18
+	db 16, DUNSPARCE,     8, 20
+	db 13, TEDDIURSA,     8, 20
+	db 11, ONIX,          10, 22
+	db 8,  DIGLETT,       5, 18
+	db 4,  WOOPER,        5, 18
+
+	; day
+	db 27, GEODUDE,       5, 18
+	db 21, TEDDIURSA,     8, 20
+	db 16, DUNSPARCE,     8, 20
+	db 13, DIGLETT,       5, 18
+	db 11, ZUBAT,         5, 18
+	db 8,  ONIX,          10, 22
+	db 4,  WOOPER,        5, 18
+
+	; nite
+	db 27, ZUBAT,         5, 18
+	db 21, DUNSPARCE,     8, 20
+	db 16, WOOPER,        5, 18
+	db 13, GEODUDE,       5, 18
+	db 11, TEDDIURSA,     8, 20
+	db 8,  DIGLETT,       5, 18
+	db 4,  ONIX,          10, 22
+	end_grass_wildmons
+
+	def_grass_wildmons MOSS_CAVE
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 25, GEODUDE,       12, 28
+	db 20, ZUBAT,         10, 25
+	db 16, PARAS,         12, 28
+	db 13, ONIX,          20, 35
+	db 11, DUNSPARCE,     15, 30
+	db 8,  GOLBAT,        25, 40
+	db 7,  TANGELA,       20, 35
+
+	; day
+	db 25, GEODUDE,       12, 28
+	db 20, PARAS,         12, 28
+	db 16, TANGELA,       20, 35
+	db 13, ONIX,          20, 35
+	db 11, ZUBAT,         10, 25
+	db 8,  GRAVELER,      25, 40
+	db 7,  DUNSPARCE,     15, 30
+
+	; nite
+	db 25, ZUBAT,         10, 25
+	db 20, GOLBAT,        25, 40
+	db 16, DUNSPARCE,     15, 30
+	db 13, GEODUDE,       12, 28
+	db 11, PARAS,         12, 28
+	db 8,  ONIX,          20, 35
+	db 7,  GRAVELER,      25, 40
+	end_grass_wildmons
+
+	def_grass_wildmons MANSION_RUINS_1
+	db 1 percent, 1 percent, 1 percent
+	; morn
+	;  %, species,		min, max
+	db 35, GRIMER,        35, 60
+	db 25, KOFFING,       35, 60
+	db 15, GRIMER,        40, 65
+	db 10, VOLTORB,       30, 55
+	db 8,  MAGNEMITE,     30, 55
+	db 6,  GASTLY,        35, 60
+	db 1,  DITTO,         40, 60
+
+	; day
+	db 35, KOFFING,       35, 60
+	db 25, GRIMER,        35, 60
+	db 15, KOFFING,       40, 65
+	db 10, MAGNEMITE,     30, 55
+	db 8,  VOLTORB,       30, 55
+	db 6,  MISDREAVUS,    35, 60
+	db 1,  DITTO,         40, 60
+
+	; nite
+	db 35, GRIMER,        35, 60
+	db 25, KOFFING,       35, 60
+	db 15, GRIMER,        40, 65
+	db 10, GASTLY,        35, 60
+	db 8,  MISDREAVUS,    35, 60
+	db 6,  HAUNTER,       45, 70
+	db 1,  UNOWN,         40, 65
+	end_grass_wildmons
+
 	db -1 ; end

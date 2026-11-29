@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 16035 bytes used / 349 free
-	ROMX: 1829351 bytes used / 251417 free in 127 banks
+	ROMX: 1831476 bytes used / 249292 free in 127 banks
 	SRAM: 48192 bytes used / 17344 free in 8 banks
 	WRAM0: 4043 bytes used / 53 free
 	WRAMX: 22988 bytes used / 5684 free in 7 banks
@@ -10480,7 +10480,7 @@ ROMX bank #17:
 	         $49d9 = MailboxPC.TopMenuData
 	         $49e9 = MailboxPC.SubMenuHeader
 	         $49f1 = MailboxPC.SubMenuData
-	SECTION: $4a1c-$76ab ($2c90 bytes) ["Overworld Wildmon Data"]
+	SECTION: $4a1c-$7ef8 ($34dd bytes) ["Overworld Wildmon Data"]
 	         $4a1c = LoadWildMonData
 	         $4a2a = LoadWildMonData.copy
 	         $4a35 = LoadWildMonData.done_copy
@@ -10726,34 +10726,69 @@ ROMX bank #17:
 	         $72da = KantoGrassWildMons._def_grass_wildmons_ROUTE_28
 	         $7333 = KantoGrassWildMons._def_grass_wildmons_SOUL_HOUSE
 	         $738c = KantoGrassWildMons._def_grass_wildmons_LAV_RADIO_TOWER_1F
-	         $73e6 = KantoWaterWildMons
-	         $73e6 = KantoWaterWildMons._def_water_wildmons_TOHJO_FALLS
-	         $73fd = KantoWaterWildMons._def_water_wildmons_VERMILION_PORT
-	         $7414 = KantoWaterWildMons._def_water_wildmons_ROUTE_4
-	         $742b = KantoWaterWildMons._def_water_wildmons_ROUTE_6
-	         $7442 = KantoWaterWildMons._def_water_wildmons_ROUTE_9
-	         $7459 = KantoWaterWildMons._def_water_wildmons_ROUTE_10_NORTH
-	         $7470 = KantoWaterWildMons._def_water_wildmons_ROUTE_12
-	         $7487 = KantoWaterWildMons._def_water_wildmons_ROUTE_13
-	         $749e = KantoWaterWildMons._def_water_wildmons_ROUTE_19
-	         $74b5 = KantoWaterWildMons._def_water_wildmons_ROUTE_20
-	         $74cc = KantoWaterWildMons._def_water_wildmons_ROUTE_21
-	         $74e3 = KantoWaterWildMons._def_water_wildmons_ROUTE_22
-	         $74fa = KantoWaterWildMons._def_water_wildmons_ROUTE_24
-	         $7511 = KantoWaterWildMons._def_water_wildmons_ROUTE_26
-	         $7528 = KantoWaterWildMons._def_water_wildmons_ROUTE_27
-	         $753f = KantoWaterWildMons._def_water_wildmons_ROUTE_28
-	         $7556 = KantoWaterWildMons._def_water_wildmons_PALLET_TOWN
-	         $756d = KantoWaterWildMons._def_water_wildmons_VIRIDIAN_CITY
-	         $7584 = KantoWaterWildMons._def_water_wildmons_CERULEAN_CITY
-	         $759b = KantoWaterWildMons._def_water_wildmons_VERMILION_CITY
-	         $75b2 = KantoWaterWildMons._def_water_wildmons_CELADON_CITY
-	         $75c9 = KantoWaterWildMons._def_water_wildmons_FUCHSIA_CITY
-	         $75e0 = KantoWaterWildMons._def_water_wildmons_CINNABAR_ISLAND
-	         $75f8 = SwarmGrassWildMons
-	         $76ab = SwarmWaterWildMons
-	EMPTY: $76ac-$7fff ($0954 bytes)
-	TOTAL EMPTY: $0954 bytes
+	         $73e5 = KantoGrassWildMons._def_grass_wildmons_CERULEAN_CAVE_1F
+	         $743e = KantoGrassWildMons._def_grass_wildmons_CERULEAN_CAVE_2F
+	         $7497 = KantoGrassWildMons._def_grass_wildmons_CERULEAN_CAVE_3F
+	         $74f0 = KantoGrassWildMons._def_grass_wildmons_VIRIDIAN_FOREST
+	         $7549 = KantoGrassWildMons._def_grass_wildmons_SEAFOAM_CAVE_B1
+	         $75a2 = KantoGrassWildMons._def_grass_wildmons_SEAFOAM_CAVE_B2
+	         $75fb = KantoGrassWildMons._def_grass_wildmons_SEAFOAM_CAVE_B3
+	         $7654 = KantoGrassWildMons._def_grass_wildmons_CINNABAR_VOLCANO_1F
+	         $76ad = KantoGrassWildMons._def_grass_wildmons_CINNABAR_VOLCANO_2F
+	         $7706 = KantoGrassWildMons._def_grass_wildmons_CINNABAR_VOLCANO_3F
+	         $775f = KantoGrassWildMons._def_grass_wildmons_TEMPEST_ISLE
+	         $77b8 = KantoGrassWildMons._def_grass_wildmons_TEMPEST_ISLE_CAVE1
+	         $7811 = KantoGrassWildMons._def_grass_wildmons_TEMPEST_ISLE_CAVE2
+	         $786a = KantoGrassWildMons._def_grass_wildmons_TEMPEST_ISLE_CAVE3
+	         $78c3 = KantoGrassWildMons._def_grass_wildmons_TEMPEST_ISLE_CAVE4
+	         $791c = KantoGrassWildMons._def_grass_wildmons_MOSS_FOREST
+	         $7975 = KantoGrassWildMons._def_grass_wildmons_BREAKWATER_LIGHTHOUSEB1
+	         $79ce = KantoGrassWildMons._def_grass_wildmons_BREAKWATER_CAVE_1
+	         $7a27 = KantoGrassWildMons._def_grass_wildmons_MOSS_CAVE
+	         $7a80 = KantoGrassWildMons._def_grass_wildmons_MANSION_RUINS_1
+	         $7ada = KantoWaterWildMons
+	         $7ada = KantoWaterWildMons._def_water_wildmons_TOHJO_FALLS
+	         $7af1 = KantoWaterWildMons._def_water_wildmons_VERMILION_PORT
+	         $7b08 = KantoWaterWildMons._def_water_wildmons_ROUTE_4
+	         $7b1f = KantoWaterWildMons._def_water_wildmons_ROUTE_6
+	         $7b36 = KantoWaterWildMons._def_water_wildmons_ROUTE_9
+	         $7b4d = KantoWaterWildMons._def_water_wildmons_ROUTE_10_NORTH
+	         $7b64 = KantoWaterWildMons._def_water_wildmons_ROUTE_12
+	         $7b7b = KantoWaterWildMons._def_water_wildmons_ROUTE_13
+	         $7b92 = KantoWaterWildMons._def_water_wildmons_ROUTE_19
+	         $7ba9 = KantoWaterWildMons._def_water_wildmons_ROUTE_20
+	         $7bc0 = KantoWaterWildMons._def_water_wildmons_ROUTE_21
+	         $7bd7 = KantoWaterWildMons._def_water_wildmons_ROUTE_22
+	         $7bee = KantoWaterWildMons._def_water_wildmons_ROUTE_24
+	         $7c05 = KantoWaterWildMons._def_water_wildmons_ROUTE_26
+	         $7c1c = KantoWaterWildMons._def_water_wildmons_ROUTE_27
+	         $7c33 = KantoWaterWildMons._def_water_wildmons_ROUTE_28
+	         $7c4a = KantoWaterWildMons._def_water_wildmons_PALLET_TOWN
+	         $7c61 = KantoWaterWildMons._def_water_wildmons_VIRIDIAN_CITY
+	         $7c78 = KantoWaterWildMons._def_water_wildmons_CERULEAN_CITY
+	         $7c8f = KantoWaterWildMons._def_water_wildmons_VERMILION_CITY
+	         $7ca6 = KantoWaterWildMons._def_water_wildmons_CELADON_CITY
+	         $7cbd = KantoWaterWildMons._def_water_wildmons_FUCHSIA_CITY
+	         $7cd4 = KantoWaterWildMons._def_water_wildmons_CINNABAR_ISLAND
+	         $7ceb = KantoWaterWildMons._def_water_wildmons_CERULEAN_CAVE_1F
+	         $7d02 = KantoWaterWildMons._def_water_wildmons_CERULEAN_CAVE_3F
+	         $7d19 = KantoWaterWildMons._def_water_wildmons_SEAFOAM_CAVE_B2
+	         $7d30 = KantoWaterWildMons._def_water_wildmons_SEAFOAM_CAVE_B3
+	         $7d47 = KantoWaterWildMons._def_water_wildmons_TEMPEST_ISLE
+	         $7d5e = KantoWaterWildMons._def_water_wildmons_TEMPEST_ISLE_CAVE2
+	         $7d75 = KantoWaterWildMons._def_water_wildmons_THUNDER_SEA
+	         $7d8c = KantoWaterWildMons._def_water_wildmons_SOUTHERN_SEA
+	         $7da3 = KantoWaterWildMons._def_water_wildmons_CORAL_SEA
+	         $7dba = KantoWaterWildMons._def_water_wildmons_GREEN_SEA
+	         $7dd1 = KantoWaterWildMons._def_water_wildmons_WHISPER_SEA
+	         $7de8 = KantoWaterWildMons._def_water_wildmons_BREAKWATER_ISLE
+	         $7dff = KantoWaterWildMons._def_water_wildmons_BREAKWATER_LIGHTHOUSEB1
+	         $7e16 = KantoWaterWildMons._def_water_wildmons_BREAKWATER_CAVE_1
+	         $7e2d = KantoWaterWildMons._def_water_wildmons_MOSS_CAVE
+	         $7e45 = SwarmGrassWildMons
+	         $7ef8 = SwarmWaterWildMons
+	EMPTY: $7ef9-$7fff ($0107 bytes)
+	TOTAL EMPTY: $0107 bytes
 
 ROMX bank #18:
 	SECTION: $4000-$6f47 ($2f48 bytes) ["Crystal Features 1"]
