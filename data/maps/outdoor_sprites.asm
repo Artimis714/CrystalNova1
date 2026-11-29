@@ -321,7 +321,8 @@ SilverGroupSprites:
 	db SPRITE_POKEFAN_M
 	db SPRITE_COOLTRAINER_F
 	db SPRITE_BEAUTY
-	; 5 of max 9 walking sprites
+	db SPRITE_VET_M
+	; 6 of max 9 walking sprites
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 	db SPRITE_ZAPDOS

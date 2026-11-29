@@ -110,7 +110,7 @@ StandingYoungsterSpriteGFX::   INCBIN "gfx/sprites/standing_youngster.2bpp"
 
 SECTION "Sprites 3", ROMX
 
-GhostFloatingSpriteGFX::       INCBIN "gfx/icons/ghost.2bpp"
+GhostFloatingSpriteGFX::       INCBIN "gfx/sprites/ghost_walking.2bpp"
 JessieSpriteGFX::              INCBIN "gfx/sprites/jessie.2bpp"
 JamesSpriteGFX::               INCBIN "gfx/sprites/james.2bpp"
 AgathatSpriteGFX::             INCBIN "gfx/sprites/agatha.2bpp"
@@ -125,3 +125,10 @@ FeatherSpriteGFX:: 	       INCBIN "gfx/sprites/Feather.2bpp"
 OfficerJennySpriteGFX::        INCBIN "gfx/sprites/officer_jenny.2bpp"
 GreenSpriteGFX::               INCBIN "gfx/sprites/green.2bpp"
 
+SECTION "Sprites 4", ROMX
+
+AceTrainerFSpriteGFX::         INCBIN "gfx/sprites/ace_trainer_f.2bpp"
+AromaLadySpriteGFX::           INCBIN "gfx/sprites/aroma_lady.2bpp"
+VeteranFSpriteGFX::            INCBIN "gfx/sprites/veteran_f.2bpp"
+VeteranMSpriteGFX::            INCBIN "gfx/sprites/veteran_m.2bpp"
+FirebreatherGFX::              INCBIN "gfx/sprites/firebreather.2bpp"

@@ -109,7 +109,7 @@ OverworldSprites:
 	overworld_sprite EnteiSpriteGFX, 4, STILL_SPRITE, PAL_OW_RED
 	overworld_sprite RaikouSpriteGFX, 4, STILL_SPRITE, PAL_OW_YELLOW
 	overworld_sprite StandingYoungsterSpriteGFX, 12, STANDING_SPRITE, PAL_OW_BLUE
-	overworld_sprite GhostFloatingSpriteGFX, 12, STANDING_SPRITE, PAL_OW_PURPLE
+	overworld_sprite GhostFloatingSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PURPLE
 	overworld_sprite JessieSpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	overworld_sprite JamesSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite AgathatSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PURPLE
@@ -123,4 +123,9 @@ OverworldSprites:
 	overworld_sprite FeatherSpriteGFX, 4, STILL_SPRITE, PAL_OW_YELLOW
 	overworld_sprite OfficerJennySpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
 	overworld_sprite GreenSpriteGFX, 12, WALKING_SPRITE, PAL_OW_GREEN
+	overworld_sprite AceTrainerFSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BLUE
+	overworld_sprite AromaLadySpriteGFX, 12, WALKING_SPRITE, PAL_OW_RED
+	overworld_sprite VeteranFSpriteGFX, 12, WALKING_SPRITE, PAL_OW_PURPLE
+	overworld_sprite VeteranMSpriteGFX, 12, WALKING_SPRITE, PAL_OW_BROWN
+	overworld_sprite FirebreatherGFX, 12, WALKING_SPRITE, PAL_OW_RED
 	assert_table_length NUM_OVERWORLD_SPRITES

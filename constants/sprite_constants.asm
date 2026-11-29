@@ -118,6 +118,11 @@
 	const SPRITE_FEATHER ; 73
 	const SPRITE_OFFICER_JENNY ; 74
 	const SPRITE_GREEN_T ; 75
+	const SPRITE_ACE_TRAINERF ; 76
+	const SPRITE_AROMA_LADY ; 77
+	const SPRITE_VET_F ; 78
+	const SPRITE_VET_M ; 79
+	const SPRITE_FIREBREATHER ; 7a
 DEF NUM_OVERWORLD_SPRITES EQU const_value - 1
 
 ; SpriteMons indexes (see data/sprites/sprite_mons.asm)
