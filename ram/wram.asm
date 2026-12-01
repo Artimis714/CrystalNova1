@@ -3139,8 +3139,9 @@ wMobileTradeRoomSceneID::                         db
 wMobileBattleRoomSceneID::                        db
 wMossCaveSceneID::                                db
 wVermilionCitySceneID::                           db
+wGoldenrodArchivesBF2SceneID::                    db
 
-	ds 47
+	ds 46
 
 ; fight counts
 wJackFightCount::    db

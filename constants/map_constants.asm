@@ -156,7 +156,7 @@ ENDM
 	map_const VICTORY_ROAD,                                10, 36 ; 91
 	map_const GOLDENROD_ARCHIVES,                          10,  9 ; 92
 	map_const SOUL_HOUSE,                                   6,  5 ; 93
-	map_const LAV_RADIO_TOWER_1F,                          10,  4 ; 94
+	map_const LAV_RADIO_TOWER_1F,                          10,  5 ; 94
 	map_const CERULEAN_CAVE_1F,                            20, 15 ; 95
 	map_const CERULEAN_CAVE_2F,                            20, 15 ; 96
 	map_const CERULEAN_CAVE_3F,                            20, 15 ; 97
@@ -174,6 +174,8 @@ ENDM
 	map_const MANSION_RUINS_2,                              7,  5 ; 108
 	map_const BREAKWATER_CAVE_1,                           14, 14 ; 109
 	map_const MOSS_CAVE_RUINS,                              5,  4 ; 110
+	map_const UNION_RIVER,                                 33,  7 ; 111
+	map_const GOLDENROD_ARCHIVES_BF2,                      12, 12 ; 112
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4

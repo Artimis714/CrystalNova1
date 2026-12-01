@@ -1157,3 +1157,9 @@ CitrineMayorF1_Blocks:
 
 CitrineMayorF2_Blocks:
 	INCBIN "maps/CitrineMayorF2.blk"
+
+UnionRiver_Blocks:
+	INCBIN "maps/UnionRiver.blk"
+
+GoldenrodArchivesBF2_Blocks:
+	INCBIN "maps/GoldenrodArchivesBF2.blk"

@@ -25,7 +25,6 @@ Landmarks:
 	landmark  52, 112, Route34Name
 	landmark  52,  92, GoldenrodCityName
 	landmark  50,  92, RadioTowerName
-	landmark  51,  92, GoldenrodArchName
 	landmark  52,  76, Route35Name
 	landmark  52,  60, NationalParkName
 	landmark  64,  60, Route36Name
@@ -55,6 +54,8 @@ Landmarks:
 	landmark 112,  72, DarkCaveName
 	landmark 124,  88, Route46Name
 	landmark 148,  68, SilverCaveName
+	landmark  60,  92, GoldenrodArchName
+	landmark  68, 108, UnionRiverName
 	assert_table_length KANTO_LANDMARK
 	landmark  52,  92, PalletTownName
 	landmark  52,  76, Route1Name
@@ -235,3 +236,4 @@ MossForestName:      db "MOSS¯FOREST@"
 MossCaveName:        db "MOSS¯CAVE@"
 BreakwaterIsleName:  db "BREAKWATER¯ISLE@"
 BreakwaterCaveName:  db "BREAKWATER¯CAVE@"
+UnionRiverName:      db "UNION¯RIVER@"

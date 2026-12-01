@@ -571,3 +571,11 @@ INCLUDE "maps/CinnabarVolcano2F.asm"
 
 SECTION "Map CinabarVolcano3", ROMX
 INCLUDE "maps/CinnabarVolcano3F.asm"
+
+
+SECTION "Union River Map", ROMX
+INCLUDE "maps/UnionRiver.asm"
+
+SECTION "ArchivesBF2 Map", ROMX
+INCLUDE "maps/GoldenrodArchivesBF2.asm"
+

@@ -89,3 +89,12 @@
 	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 58
 	tilecoll WALL, WALL, WALL, WALL ; 59
 	tilecoll WALL, WALL, FLOOR, WALL ; 5a
+	tilecoll HOP_RIGHT, WALL, WALL, WALL ; 5b
+	tilecoll HOP_DOWN, WALL, WALL, WALL ; 5c
+	tilecoll WALL, HOP_LEFT, WALL, WALL ; 5d
+	tilecoll WALL, HOP_DOWN, WALL, WALL ; 5e
+	tilecoll WALL, HOP_DOWN_LEFT, WALL, WALL ; 5f
+	tilecoll FLOOR, FLOOR, WALL, WALL ; 60
+	tilecoll WALL, WALL, FLOOR, FLOOR ; 61
+	tilecoll LADDER, FLOOR, FLOOR, FLOOR ; 62
+	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 63

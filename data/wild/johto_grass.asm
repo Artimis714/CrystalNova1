@@ -2048,4 +2048,70 @@ JohtoGrassWildMons:
 	db  1, MISDREAVUS, 	 40,  50
 	end_grass_wildmons
 
+	def_grass_wildmons GOLDENROD_ARCHIVES_BF2
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	;  %, species,		min, max
+	db 30, PARASECT, 	 40,  50
+	db 30, WEEZING, 	 40,  50
+	db 20, HAUNTER, 	 40,  50
+	db 10, HYPNO, 	         40,  50
+	db  5, MAROWAK, 	 40,  50
+	db  4, WOBBUFFET, 	 40,  50
+	db  1, GENGAR, 	         40,  50
+
+	; day
+	;  %, species,		min, max
+	db 30, PARASECT, 	 40,  50
+	db 30, WEEZING, 	 40,  50
+	db 20, NINETALES, 	 40,  50
+	db 10, HYPNO, 	         40,  50
+	db  5, MAROWAK, 	 40,  50
+	db  4, WOBBUFFET, 	 40,  50
+	db  1, MISDREAVUS, 	 40,  50
+
+	; nite
+	;  %, species,		min, max
+	db 30, PARASECT, 	 40,  50
+	db 30, WEEZING, 	 40,  50
+	db 20, STANTLER, 	 40,  50
+	db 10, HYPNO, 	         40,  50
+	db  5, MAROWAK, 	 40,  50
+	db  4, WOBBUFFET, 	 40,  50
+	db  1, MISDREAVUS, 	 40,  50
+	end_grass_wildmons
+
+	def_grass_wildmons UNION_RIVER
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	;  %, species,		min, max
+	db 20, RHYHORN, 	 20,  75
+	db 20, STEELIX, 	 20,  75
+	db 15, POLITOED,         20,  75
+	db 14, SHUCKLE, 	 20,  75
+	db 11, URSARING, 	 20,  75
+	db 10, MAGCARGO, 	 20,  75
+	db 10, HITMONCHAN, 	 20,  75
+
+	; day
+	;  %, species,		min, max
+	db 20, RHYHORN, 	 20,  75
+	db 20, STEELIX, 	 20,  75
+	db 15, SLOWKING, 	 20,  75
+	db 14, SHUCKLE, 	 20,  75
+	db 11, URSARING, 	 20,  75
+	db 10, MAGCARGO, 	 20,  75
+	db 10, HITMONLEE, 	 20,  75
+
+	; nite
+	;  %, species,		min, max
+	db 20, RHYHORN, 	 20,  75
+	db 20, STEELIX, 	 20,  75
+	db 15, SLOWBRO, 	 20,  75
+	db 14, MISDREAVUS, 	 20,  75
+	db 11, URSARING, 	 20,  75
+	db 10, DELIBIRD, 	 20,  75
+	db 10, HITMONTOP, 	 20,  75
+	end_grass_wildmons
+
 	db -1 ; end

@@ -75,4 +75,5 @@ MapScenes::
 	scene_var MOUNT_MOON_SQUARE,                           wMountMoonSquareSceneID
 	scene_var MOSS_CAVE,                                   wMossCaveSceneID
 	scene_var VERMILION_CITY,                              wVermilionCitySceneID
+	scene_var GOLDENROD_ARCHIVES_BF2,                      wGoldenrodArchivesBF2SceneID
 	db -1 ; end

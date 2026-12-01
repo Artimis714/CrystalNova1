@@ -235,15 +235,15 @@ LavRadioTower1F_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 14,  0, SOUL_HOUSE, 1
-	warp_event  2,  7, LAVENDER_TOWN, 7
-	warp_event  3,  7, LAVENDER_TOWN, 7
+	warp_event 14,  2, SOUL_HOUSE, 1
+	warp_event  2,  9, LAVENDER_TOWN, 7
+	warp_event  3,  9, LAVENDER_TOWN, 7
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event 17,  3, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_STILL, 1, 1, -1, -1, 0, OBJECTTYPE_TRAINER, 4, LavRadioTower1FSuperNerd1Script, EVENT_MRPOKEMON_MASTER_BALL
-	object_event  3,  1, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, LavRadioTower1FGentlemanScript, EVENT_GOT_SMERGLE_FROM_DADDY
-	object_event  4,  5, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, LavRadioTower1FSuperNerd2Script, EVENT_HORTON_HAPPY_ENDING
+	object_event 11,  1, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, LavRadioTower1FSuperNerd1Script, EVENT_MRPOKEMON_MASTER_BALL
+	object_event  3,  4, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_TRAINER, 1, LavRadioTower1FGentlemanScript, EVENT_GOT_SMERGLE_FROM_DADDY
+	object_event 10,  9, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 4, LavRadioTower1FSuperNerd2Script, EVENT_HORTON_HAPPY_ENDING

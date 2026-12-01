@@ -742,3 +742,5 @@ ENDM
 	map_attributes BreakwaterSchoolhouse, BREAKWATER_SCHOOLHOUSE, $00, 0
 	map_attributes CitrineMayorF1, CITRINE_MAYOR_1F, $00, 0
 	map_attributes CitrineMayorF2, CITRINE_MAYOR_2F, $00, 0
+	map_attributes UnionRiver, UNION_RIVER, $09, 0
+	map_attributes GoldenrodArchivesBF2, GOLDENROD_ARCHIVES_BF2, $09, 0

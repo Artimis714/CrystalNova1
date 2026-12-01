@@ -220,6 +220,11 @@ TilesetDarkCaveAnim:
 	dw NULL, StandingTileFrame8
 	dw NULL, DoneTileAnimation
 
+	; Current tile $4A (adapted from Ice Path tile $35)
+	dw vTiles2 tile $4A, ReadTileToAnimBuffer
+	dw wTileAnimBuffer, ScrollTileRightLeft
+	dw vTiles2 tile $4A, WriteTileFromAnimBuffer
+
 	dw NULL,  DoneTileAnimation
 
 TilesetIcePathAnim:

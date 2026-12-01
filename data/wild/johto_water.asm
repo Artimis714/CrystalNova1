@@ -382,7 +382,17 @@ JohtoWaterWildMons:
 	db  1, FERALIGATR, 	 40,  99
 	end_water_wildmons
 
-	def_water_wildmons GOLDENROD_ARCHIVES
+	def_water_wildmons GOLDENROD_ARCHIVES_BF2
+	db 2 percent ; encounter rate
+	;  %, species,		min, max
+	db 35, SHELLDER, 	 20,  30
+	db 25, CLOYSTER, 	 40,  50
+	db 25, SLOWBRO, 	 40,  50
+	db 14, WOBBUFFET, 	 40,  50
+	db  1, MISSINGNO, 	 40,  50
+	end_water_wildmons
+
+	def_water_wildmons UNION_RIVER
 	db 2 percent ; encounter rate
 	;  %, species,		min, max
 	db 35, SHELLDER, 	 20,  30

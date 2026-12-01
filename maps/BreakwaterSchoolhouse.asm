@@ -643,7 +643,6 @@ BreakwaterTeacherAfterBattleText:
 	line "be shared."
 	done
 
-
 BreakwaterSchoolhouse_MapEvents:
 	db 0, 0 ; filler
 

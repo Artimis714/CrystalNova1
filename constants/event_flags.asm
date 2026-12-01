@@ -1206,6 +1206,7 @@
 	const EVENT_BEAT_VETF_ZELDA
 	const EVENT_BEAT_VETF_YVETT
 	const EVENT_BEAT_VETF_LEONA
+	const EVENT_GOLDENROD_ARCHIVES_PIT
 ; Unused: next 115 events
 
 	const_next 1600

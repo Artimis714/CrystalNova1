@@ -275,5 +275,5 @@ EcruteakItemfinderHouse_MapEvents:
 
 	def_object_events
 	object_event  3,  3, SPRITE_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakHistoryBook, -1
-	object_event  2,  2, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, KimonoGirlMiraGhost, EVENT_BURNEDTOWER_GHOST3
+	object_event  2,  2, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, KimonoGirlMiraGhost, EVENT_BURNEDTOWER_GHOST3
 
