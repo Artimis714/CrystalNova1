@@ -490,7 +490,6 @@ INCLUDE "maps/GoldenrodHappinessRater.asm"
 
 SECTION "Map Scripts 33", ROMX
 
-INCLUDE "maps/CoralSea.asm"
 INCLUDE "maps/ThunderSea.asm"
 INCLUDE "maps/CitrineCity.asm"
 INCLUDE "maps/CitrinePokecenter.asm"
@@ -578,4 +577,7 @@ INCLUDE "maps/UnionRiver.asm"
 
 SECTION "ArchivesBF2 Map", ROMX
 INCLUDE "maps/GoldenrodArchivesBF2.asm"
+
+SECTION "Coral Map", ROMX
+INCLUDE "maps/CoralSea.asm"
 
