@@ -418,6 +418,9 @@ DEF KRIS EQU __trainer_class__
 	const CAMERON
 	const SETH
 	const PARKER
+	const DARIUS
+	const MASON
+	const ADAM
 
 	trainerclass SWIMMERF ; 27
 	const ELAINE
@@ -435,6 +438,9 @@ DEF KRIS EQU __trainer_class__
 	const BRIANA
 	const LOLITA ; GHOST
 	const KIKI ; GHOST
+	const BRIAR
+	const LYDIA
+	const MARGOT
 
 	trainerclass SAILOR ; 28
 	const EUGENE
