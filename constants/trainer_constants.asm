@@ -403,6 +403,7 @@ DEF KRIS EQU __trainer_class__
 	const RALPH4
 	const RALPH5
 	const TULLY4
+	const DECLAN
 
 	trainerclass SWIMMERM ; 26
 	const HAROLD
@@ -778,6 +779,8 @@ DEF KRIS EQU __trainer_class__
 	trainerclass ARCHAEOLOGIST ; 4b
 	const GEOFF
 	const LEWIS
+	const EVAN
+	const CLIVE
 
 	trainerclass OFFICER_JENNY ; 4c
 	const JENNY1

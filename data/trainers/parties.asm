@@ -2255,5 +2255,20 @@ ArchaeologistGroup:
 	db 78, GENGAR
 	db 81, KINGDRA
 	db -1 ; end
-	
 
+	; ARCHAEOLOGIST (EVAN)
+	db "EVAN@", TRAINERTYPE_NORMAL
+	db 82, CROBAT
+	db 81, MAROWAK
+	db 80, XATU
+	db 80, HERACROSS
+	db -1 ; end
+
+	; ARCHAEOLOGIST (CLIVE)
+	db "CLIVE@", TRAINERTYPE_NORMAL
+	db 82, GENGAR
+	db 81, HYPNO
+	db 81, WOBBUFFET
+	db 80, DRAGONITE
+	db 80, GIRAFARIG
+	db -1 ; end

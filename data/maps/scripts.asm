@@ -503,7 +503,6 @@ INCLUDE "maps/MossCave.asm"
 INCLUDE "maps/AgathasHouse.asm"
 INCLUDE "maps/GreenSea.asm"
 INCLUDE "maps/MossPokecenter.asm"
-INCLUDE "maps/WhisperSea.asm"
 INCLUDE "maps/MossGreenGate.asm"
 INCLUDE "maps/MossWhisperGate.asm"
 INCLUDE "maps/TanobyRuinsF1.asm"
@@ -581,3 +580,5 @@ INCLUDE "maps/GoldenrodArchivesBF2.asm"
 SECTION "Coral Map", ROMX
 INCLUDE "maps/CoralSea.asm"
 
+SECTION "Whisper Map", ROMX
+INCLUDE "maps/WhisperSea.asm"
