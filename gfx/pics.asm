@@ -739,3 +739,8 @@ SECTION "Pics 22", ROMX
 SECTION "Pics 23", ROMX
 
 SECTION "Pics 24", ROMX
+
+SECTION "Kepi Trainers", ROMX
+MainoPic:           INCBIN "gfx/trainers/Maino.2bpp.lz"
+KepiMPic:           INCBIN "gfx/trainers/KepiM.2bpp.lz"
+KepiFPic:           INCBIN "gfx/trainers/KepiF.2bpp.lz"

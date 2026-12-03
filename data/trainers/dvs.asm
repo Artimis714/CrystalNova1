@@ -78,4 +78,7 @@ TrainerClassDVs:
 	dn 13, 13, 13, 13 ; VET_F
 	dn 10, 10, 10, 10 ; ARCHAEOLOGIST
 	dn 14, 14, 14, 14 ; OFFICER_JENNY
+	dn 15, 15, 15, 15 ; MAINO
+	dn 14, 13, 14, 13 ; KEPIM
+	dn 13, 14, 13, 14 ; KEPIF
 	assert_table_length NUM_TRAINER_CLASSES

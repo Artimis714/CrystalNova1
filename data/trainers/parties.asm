@@ -2272,3 +2272,21 @@ ArchaeologistGroup:
 	db 80, DRAGONITE
 	db 80, GIRAFARIG
 	db -1 ; end
+
+MainoGroup:
+	; MAINO (1)
+	db "PASAPI@", TRAINERTYPE_NORMAL
+	db 10, MEW
+	db -1 ; end
+
+KepiMGroup:
+	; KEPIM (1)
+	db "AKARU@", TRAINERTYPE_NORMAL
+	db 10, OMASTAR
+	db -1 ; end
+
+KepiFGroup:
+	; KEPIF (1)
+	db "KASA@", TRAINERTYPE_NORMAL
+	db 10, CELEBI
+	db -1 ; end

@@ -28,6 +28,7 @@ MaleTrainers:
 	db SCIENTIST
 	db VET_M
 	db ARCHAEOLOGIST
+	db KEPIM
 .End
 
 FemaleTrainers:
@@ -43,4 +44,6 @@ FemaleTrainers:
 	db COOLTRAINERF
 	db VET_F
 	db OFFICER_JENNY
+	db MAINO
+	db KEPIF
 .End

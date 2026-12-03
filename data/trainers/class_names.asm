@@ -77,4 +77,7 @@ TrainerClassNames::
 	li "VETERAN"
 	li "ARCHEOLOGIST"
 	li "OFFICER"
+	li "MAINO"
+	li "KEPI"
+	li "KEPI"
 	assert_list_length NUM_TRAINER_CLASSES

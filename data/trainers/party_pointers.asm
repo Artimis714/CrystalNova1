@@ -79,4 +79,7 @@ TrainerGroups:
 	dba VeteranFGroup
 	dba ArchaeologistGroup
 	dba OfficerJennyGroup
+	dba MainoGroup
+	dba KepiMGroup
+	dba KepiFGroup
 	assert_table_length NUM_TRAINER_CLASSES

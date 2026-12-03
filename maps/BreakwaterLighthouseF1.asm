@@ -5,7 +5,7 @@ BreakwaterLighthouseF1_MapScripts:
 
 	def_callbacks
 
-; Map Scripts
+; map scripts
 
 BreakwaterLighthouseF1_MapEvents:
 	db 0, 0 ; filler

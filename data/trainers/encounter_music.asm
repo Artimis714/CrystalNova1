@@ -80,4 +80,7 @@ TrainerEncounterMusic::
 	db MUSIC_HIKER_ENCOUNTER       ; VetF
 	db MUSIC_HIKER_ENCOUNTER       ; Archaeologist
 	db MUSIC_OFFICER_ENCOUNTER     ; OfficerJenny
+	db MUSIC_KIMONO_ENCOUNTER      ; Maíno 
+	db MUSIC_KIMONO_ENCOUNTER      ; KepiM
+	db MUSIC_KIMONO_ENCOUNTER      ; KepiF
 	assert_table_length NUM_TRAINER_CLASSES + 1

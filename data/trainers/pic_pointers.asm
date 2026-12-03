@@ -79,4 +79,7 @@ TrainerPicPointers::
 	dba VetFPic
 	dba ArchaeologistPic
 	dba OfficerJennyPic
+	dba MainoPic
+	dba KepiMPic
+	dba KepiFPic
 	assert_table_length NUM_TRAINER_CLASSES

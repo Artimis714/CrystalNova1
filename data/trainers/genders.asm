@@ -79,4 +79,7 @@ BTTrainerClassGenders:
 	db FEMALE ; VET_F
 	db MALE   ; ARCHAEOLOGIST
 	db FEMALE ; OFFICER_JENNY
-	assert_table_length NUM_TRAINER_CLASSES - 1 ; exclude MYSTICALMAN
+	db FEMALE ; MAINO
+	db MALE   ; KEPIM
+	db FEMALE ; KEPIF
+	assert_table_length NUM_TRAINER_CLASSES 

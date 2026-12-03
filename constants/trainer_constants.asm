@@ -785,4 +785,13 @@ DEF KRIS EQU __trainer_class__
 	trainerclass OFFICER_JENNY ; 4c
 	const JENNY1
 
+	trainerclass MAINO
+	const PASAPI
+
+	trainerclass KEPIM
+	const AKARU
+
+	trainerclass KEPIF
+	const KASA
+
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
