@@ -1,11 +1,12 @@
 	object_const_def
 
+
 BreakwaterLighthouseF1_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-; map scripts
+; Map Scripts
 
 BreakwaterLighthouseF1_MapEvents:
 	db 0, 0 ; filler
@@ -23,4 +24,3 @@ BreakwaterLighthouseF1_MapEvents:
 	def_bg_events
 
 	def_object_events
-

@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 16035 bytes used / 349 free
-	ROMX: 1838302 bytes used / 242466 free in 127 banks
+	ROMX: 1838193 bytes used / 242575 free in 127 banks
 	SRAM: 48192 bytes used / 17344 free in 8 banks
 	WRAM0: 4043 bytes used / 53 free
 	WRAMX: 22988 bytes used / 5684 free in 7 banks
@@ -7793,35 +7793,35 @@ ROMX bank #12:
 	         $68e0 = TilesetDarkCaveGFX
 	         $6cb0 = UnusedTilesetJohtoMeta
 	         $74b0 = UnusedTilesetJohtoColl
-	SECTION: $76b0-$7ba8 ($04f9 bytes) ["Auto Weather"]
+	SECTION: $76b0-$7bb9 ($050a bytes) ["Auto Weather"]
 	         $76b0 = GetAutomaticBattleWeather
-	         $76c8 = GetAutomaticBattleWeather.day
-	         $76cc = GetAutomaticBattleWeather.nite
-	         $76ce = GetAutomaticBattleWeather.time_ready
-	         $76d9 = GetAutomaticBattleWeather.loop
-	         $76ed = GetAutomaticBattleWeather.get_weather
-	         $76f2 = GetAutomaticBattleWeather.wrong_group
-	         $76f8 = GetAutomaticBattleWeather.wrong_map
-	         $76fd = AutomaticWeatherMaps
-	         $7906 = RainWeatherTypeModifier
-	         $7916 = RainWeatherTypeModifier.gotmon
-	         $791f = RainWeatherTypeModifier.CheckRainType
-	         $7940 = RainWeatherTypeModifier.AddModifier
-	         $7948 = RainWeatherTypeModifier.SubtractModifier
-	         $7950 = SunWeatherTypeModifier
-	         $7960 = SunWeatherTypeModifier.gotmon
-	         $7969 = SunWeatherTypeModifier.CheckSunType
-	         $798a = SunWeatherTypeModifier.AddModifier
-	         $7992 = SunWeatherTypeModifier.SubtractModifier
-	         $799a = GetSquareRoot
-	         $799f = GetSquareRoot.loop
-	         $79ab = GetSquareRoot.Squares
-	SECTION: $7ba9-$7fa9 ($0401 bytes) ["Kepi Trainers"]
-	         $7ba9 = MainoPic
-	         $7cd6 = KepiMPic
-	         $7e4b = KepiFPic
-	EMPTY: $7faa-$7fff ($0056 bytes)
-	TOTAL EMPTY: $0056 bytes
+	         $76d4 = GetAutomaticBattleWeather.day
+	         $76d8 = GetAutomaticBattleWeather.nite
+	         $76da = GetAutomaticBattleWeather.time_ready
+	         $76e5 = GetAutomaticBattleWeather.loop
+	         $76f9 = GetAutomaticBattleWeather.get_weather
+	         $76fe = GetAutomaticBattleWeather.wrong_group
+	         $7704 = GetAutomaticBattleWeather.wrong_map
+	         $7709 = AutomaticWeatherMaps
+	         $7917 = RainWeatherTypeModifier
+	         $7927 = RainWeatherTypeModifier.gotmon
+	         $7930 = RainWeatherTypeModifier.CheckRainType
+	         $7951 = RainWeatherTypeModifier.AddModifier
+	         $7959 = RainWeatherTypeModifier.SubtractModifier
+	         $7961 = SunWeatherTypeModifier
+	         $7971 = SunWeatherTypeModifier.gotmon
+	         $797a = SunWeatherTypeModifier.CheckSunType
+	         $799b = SunWeatherTypeModifier.AddModifier
+	         $79a3 = SunWeatherTypeModifier.SubtractModifier
+	         $79ab = GetSquareRoot
+	         $79b0 = GetSquareRoot.loop
+	         $79bc = GetSquareRoot.Squares
+	SECTION: $7bba-$7fba ($0401 bytes) ["Kepi Trainers"]
+	         $7bba = MainoPic
+	         $7ce7 = KepiMPic
+	         $7e5c = KepiFPic
+	EMPTY: $7fbb-$7fff ($0045 bytes)
+	TOTAL EMPTY: $0045 bytes
 
 ROMX bank #13:
 	SECTION: $4000-$7d7e ($3d7f bytes) ["Effect Commands"]
@@ -34814,7 +34814,7 @@ ROMX bank #70:
 	TOTAL EMPTY: $0362 bytes
 
 ROMX bank #71:
-	SECTION: $4000-$7596 ($3597 bytes) ["Map Scripts 36"]
+	SECTION: $4000-$7518 ($3519 bytes) ["Map Scripts 36"]
 	         $4000 = CeruleanCave1F_MapScripts
 	         $4002 = CeruleanCave1F_MapEvents
 	         $402b = CeruleanCave2F_MapScripts
@@ -34947,140 +34947,131 @@ ROMX bank #71:
 	         $52a1 = BreakwaterLighthouseB1_MapScripts
 	         $52a3 = BreakwaterLighthouseB1_MapEvents
 	         $52ae = BreakwaterLighthouseF1_MapScripts
-	         $52b0 = TrainerMainoTest
-	         $52bc = TrainerMainoTest.Script
-	         $52c4 = TrainerKepiMTest
-	         $52d0 = TrainerKepiMTest.Script
-	         $52d8 = TrainerKepiFTest
-	         $52e4 = TrainerKepiFTest.Script
-	         $52ec = TestSeenText
-	         $52f6 = TestDefeatText
-	         $52fd = TestAfterBattleText
-	         $530b = BreakwaterLighthouseF1_MapEvents
-	         $5356 = BreakwaterLighthouseF2_MapScripts
-	         $5358 = BreakwaterLighthouseF2_MapEvents
-	         $537c = BreakwaterLighthouseF3_MapScripts
-	         $537e = BreakwaterLighthouseF3_MapEvents
-	         $53a2 = BreakwaterLighthouseF4_MapScripts
-	         $53a4 = BreakwaterLighthouseF4_MapEvents
-	         $53be = BreakwaterLighthouseObservationDeck_MapScripts
-	         $53c0 = BreakwaterLighthouseObservationDeck_MapEvents
-	         $53cb = BreakwaterGym_MapScripts
-	         $53d0 = GymMapTilesCallback
-	         $53fa = GymMapTilesCallback.FloorTiles
-	         $5403 = GymMapTilesCallback.LavaTiles
-	         $540c = SeafoamGymBlaineScript
-	         $5425 = SeafoamGymBlaineScript.ReturnAfterBattle
-	         $543e = SeafoamGymBlaineScript.FightDone
-	         $5444 = SeafoamGymGuideScript
-	         $5455 = SeafoamGymGuideScript.TalkedToSeafoamGymGuideScript
-	         $545b = TrainerHugo
-	         $547a = TrainerHugo.ReturnAfterBattle
-	         $5481 = TrainerHugo.FightDone
-	         $5487 = TrainerZane
-	         $54a6 = TrainerZane.ReturnAfterBattle
-	         $54ad = TrainerZane.FightDone
-	         $54b3 = TrainerXavier
-	         $54d2 = TrainerXavier.ReturnAfterBattle
-	         $54d9 = TrainerXavier.FightDone
-	         $54df = TrainerRonan
-	         $54fe = TrainerRonan.ReturnAfterBattle
-	         $5505 = TrainerRonan.FightDone
-	         $550b = TrainerSue
-	         $552a = TrainerSue.ReturnAfterBattle
-	         $5531 = TrainerSue.FightDone
-	         $5537 = TrainerImogen
-	         $5556 = TrainerImogen.ReturnAfterBattle
-	         $555d = TrainerImogen.FightDone
-	         $5563 = MapBlocksCheckScript
-	         $55a1 = MapBlocksCheckScript.Done
-	         $55a2 = BlaineIntroText
-	         $577b = BlaineWinLossText
-	         $57d4 = ReceivedVolcanoBadgeText
-	         $57ee = BlaineAfterBattleText
-	         $59bd = BlaineFightDoneText
-	         $5a0e = BreakwaterGymGuideWinText
-	         $5aa8 = BreakwaterGymGuideWinText2
-	         $5b23 = HugoSeenText
-	         $5b53 = HugoBeatenText
-	         $5b75 = HugoAfterBattleText
-	         $5c1b = ZaneSeenText
-	         $5c71 = ZaneBeatenText
-	         $5c93 = ZaneAfterBattleText
-	         $5d1f = XavierSeenText
-	         $5d7d = XavierBeatenText
-	         $5d9b = XavierAfterBattleText
-	         $5e53 = RonanSeenText
-	         $5eac = RonanBeatenText
-	         $5ec7 = RonanAfterBattleText
-	         $5f68 = SueSeenText
-	         $5fae = SueBeatenText
-	         $5fcb = SueAfterBattleText
-	         $609b = ImogenSeenText
-	         $6101 = ImogenBeatenText
-	         $611e = ImogenAfterBattleText
-	         $61ff = BreakwaterGymGuideText
-	         $638b = BreakwaterGym_MapEvents
-	         $6403 = CitrineLab_MapScripts
-	         $6405 = CitrineLabTankScript
-	         $6408 = CitrineLabServerScript
-	         $640b = CitrineLabBookshelfScript
-	         $640e = CitrineLabComputerScript
-	         $6411 = CitrineLabComputerText
-	         $6454 = CitrineLabBookshelfText
-	         $64bb = CitrineLabTankText
-	         $6509 = CitrineLabServerText
-	         $655e = CitrineLab_MapEvents
-	         $65be = BreakwaterSchoolhouse_MapScripts
-	         $65c0 = BreakSchoolYoungster1Script
-	         $65c3 = BreakSchoolGameboyKid1Script
-	         $65ce = BreakSchoolGameboyKid2Script
-	         $65d9 = BreakSchoolYoungster2Script
-	         $65ed = BreakSchoolYoungster2Script.Angry
-	         $65f3 = BreakSchoolYoungster2Script.FoundParents
-	         $65f9 = BreakSchoolNotebook
-	         $6622 = BreakSchoolNotebook.Done
-	         $6624 = BreakSchoolNotebook.BookShut
-	         $662a = BreakSchoolNotebook.AfterGhost
-	         $6630 = BreakSchoolPikachu
-	         $663f = BreakwaterSchoolhouseTeacher
-	         $664b = BreakwaterSchoolhouseTeacher.Script
-	         $6656 = BreakSchoolBlackboard
-	         $665a = BreakSchoolBlackboard.Loop
-	         $6675 = BreakSchoolBlackboard.Poison
-	         $667c = BreakSchoolBlackboard.Paralysis
-	         $6683 = BreakSchoolBlackboard.Sleep
-	         $668a = BreakSchoolBlackboard.Burn
-	         $6691 = BreakSchoolBlackboard.Freeze
-	         $6698 = BreakSchoolBlackboard.BlackboardMenuHeader
-	         $66a0 = BreakSchoolBlackboard.MenuData
-	         $66a9 = BreakSchoolBlackboard.Text
-	         $66c6 = BreakSchoolBookshelf
-	         $66c9 = BreakSchoolYoungster1Text
-	         $6778 = BreakSchoolGameboyKid1Text
-	         $67d4 = BreakSchoolGameboyKid2Text
-	         $684f = BreakSchoolYoungster2Text
-	         $68e1 = BreakSchoolYoungster2AngryText
-	         $694c = BreakSchoolYoungster2ParentsText
-	         $6a1f = BreakSchoolNotebookText
-	         $6a95 = BreakSchoolNotebookText1
-	         $6b35 = BreakSchoolNotebookText2
-	         $6bc9 = BreakSchoolNotebookText3
-	         $6c5b = BreakSchoolNotebookShutText
-	         $6cc0 = BreakSchoolNotebookAfterGhostText
-	         $6d82 = BreakSchoolPikachuText
-	         $6dc4 = BreakSchoolBlackboardText
-	         $6e06 = BreakSchoolPoisonText
-	         $6e9e = BreakSchoolParalysisText
-	         $6f85 = BreakSchoolSleepText
-	         $7078 = BreakSchoolBurnText
-	         $71b3 = BreakSchoolFreezeText
-	         $72f3 = BreakwaterTeacherSeenText
-	         $73b3 = BreakwaterTeacherBeatenText
-	         $73e6 = BreakwaterTeacherAfterBattleText
-	         $7518 = BreakwaterSchoolhouse_MapEvents
-	EMPTY: $7597-$7fff ($0a69 bytes)
-	TOTAL EMPTY: $0a69 bytes
+	         $52b0 = BreakwaterLighthouseF1_MapEvents
+	         $52d4 = BreakwaterLighthouseF2_MapScripts
+	         $52d6 = BreakwaterLighthouseF2_MapEvents
+	         $52fa = BreakwaterLighthouseF3_MapScripts
+	         $52fc = BreakwaterLighthouseF3_MapEvents
+	         $5320 = BreakwaterLighthouseF4_MapScripts
+	         $5322 = BreakwaterLighthouseF4_MapEvents
+	         $533c = BreakwaterLighthouseObservationDeck_MapScripts
+	         $533e = BreakwaterLighthouseObservationDeck_MapEvents
+	         $5349 = BreakwaterGym_MapScripts
+	         $534e = GymMapTilesCallback
+	         $5378 = GymMapTilesCallback.FloorTiles
+	         $5381 = GymMapTilesCallback.LavaTiles
+	         $538a = SeafoamGymBlaineScript
+	         $53a3 = SeafoamGymBlaineScript.ReturnAfterBattle
+	         $53bc = SeafoamGymBlaineScript.FightDone
+	         $53c2 = SeafoamGymGuideScript
+	         $53d3 = SeafoamGymGuideScript.TalkedToSeafoamGymGuideScript
+	         $53d9 = TrainerHugo
+	         $53f8 = TrainerHugo.ReturnAfterBattle
+	         $53ff = TrainerHugo.FightDone
+	         $5405 = TrainerZane
+	         $5424 = TrainerZane.ReturnAfterBattle
+	         $542b = TrainerZane.FightDone
+	         $5431 = TrainerXavier
+	         $5454 = TrainerXavier.ReturnAfterBattle
+	         $545b = TrainerXavier.FightDone
+	         $5461 = TrainerRonan
+	         $5480 = TrainerRonan.ReturnAfterBattle
+	         $5487 = TrainerRonan.FightDone
+	         $548d = TrainerSue
+	         $54ac = TrainerSue.ReturnAfterBattle
+	         $54b3 = TrainerSue.FightDone
+	         $54b9 = TrainerImogen
+	         $54d8 = TrainerImogen.ReturnAfterBattle
+	         $54df = TrainerImogen.FightDone
+	         $54e5 = MapBlocksCheckScript
+	         $5523 = MapBlocksCheckScript.Done
+	         $5524 = BlaineIntroText
+	         $56fd = BlaineWinLossText
+	         $5756 = ReceivedVolcanoBadgeText
+	         $5770 = BlaineAfterBattleText
+	         $593f = BlaineFightDoneText
+	         $5990 = BreakwaterGymGuideWinText
+	         $5a2a = BreakwaterGymGuideWinText2
+	         $5aa5 = HugoSeenText
+	         $5ad5 = HugoBeatenText
+	         $5af7 = HugoAfterBattleText
+	         $5b9d = ZaneSeenText
+	         $5bf3 = ZaneBeatenText
+	         $5c15 = ZaneAfterBattleText
+	         $5ca1 = XavierSeenText
+	         $5cff = XavierBeatenText
+	         $5d1d = XavierAfterBattleText
+	         $5dd5 = RonanSeenText
+	         $5e2e = RonanBeatenText
+	         $5e49 = RonanAfterBattleText
+	         $5eea = SueSeenText
+	         $5f30 = SueBeatenText
+	         $5f4d = SueAfterBattleText
+	         $601d = ImogenSeenText
+	         $6083 = ImogenBeatenText
+	         $60a0 = ImogenAfterBattleText
+	         $6181 = BreakwaterGymGuideText
+	         $630d = BreakwaterGym_MapEvents
+	         $6385 = CitrineLab_MapScripts
+	         $6387 = CitrineLabTankScript
+	         $638a = CitrineLabServerScript
+	         $638d = CitrineLabBookshelfScript
+	         $6390 = CitrineLabComputerScript
+	         $6393 = CitrineLabComputerText
+	         $63d6 = CitrineLabBookshelfText
+	         $643d = CitrineLabTankText
+	         $648b = CitrineLabServerText
+	         $64e0 = CitrineLab_MapEvents
+	         $6540 = BreakwaterSchoolhouse_MapScripts
+	         $6542 = BreakSchoolYoungster1Script
+	         $6545 = BreakSchoolGameboyKid1Script
+	         $6550 = BreakSchoolGameboyKid2Script
+	         $655b = BreakSchoolYoungster2Script
+	         $656f = BreakSchoolYoungster2Script.Angry
+	         $6575 = BreakSchoolYoungster2Script.FoundParents
+	         $657b = BreakSchoolNotebook
+	         $65a4 = BreakSchoolNotebook.Done
+	         $65a6 = BreakSchoolNotebook.BookShut
+	         $65ac = BreakSchoolNotebook.AfterGhost
+	         $65b2 = BreakSchoolPikachu
+	         $65c1 = BreakwaterSchoolhouseTeacher
+	         $65cd = BreakwaterSchoolhouseTeacher.Script
+	         $65d8 = BreakSchoolBlackboard
+	         $65dc = BreakSchoolBlackboard.Loop
+	         $65f7 = BreakSchoolBlackboard.Poison
+	         $65fe = BreakSchoolBlackboard.Paralysis
+	         $6605 = BreakSchoolBlackboard.Sleep
+	         $660c = BreakSchoolBlackboard.Burn
+	         $6613 = BreakSchoolBlackboard.Freeze
+	         $661a = BreakSchoolBlackboard.BlackboardMenuHeader
+	         $6622 = BreakSchoolBlackboard.MenuData
+	         $662b = BreakSchoolBlackboard.Text
+	         $6648 = BreakSchoolBookshelf
+	         $664b = BreakSchoolYoungster1Text
+	         $66fa = BreakSchoolGameboyKid1Text
+	         $6756 = BreakSchoolGameboyKid2Text
+	         $67d1 = BreakSchoolYoungster2Text
+	         $6863 = BreakSchoolYoungster2AngryText
+	         $68ce = BreakSchoolYoungster2ParentsText
+	         $69a1 = BreakSchoolNotebookText
+	         $6a17 = BreakSchoolNotebookText1
+	         $6ab7 = BreakSchoolNotebookText2
+	         $6b4b = BreakSchoolNotebookText3
+	         $6bdd = BreakSchoolNotebookShutText
+	         $6c42 = BreakSchoolNotebookAfterGhostText
+	         $6d04 = BreakSchoolPikachuText
+	         $6d46 = BreakSchoolBlackboardText
+	         $6d88 = BreakSchoolPoisonText
+	         $6e20 = BreakSchoolParalysisText
+	         $6f07 = BreakSchoolSleepText
+	         $6ffa = BreakSchoolBurnText
+	         $7135 = BreakSchoolFreezeText
+	         $7275 = BreakwaterTeacherSeenText
+	         $7335 = BreakwaterTeacherBeatenText
+	         $7368 = BreakwaterTeacherAfterBattleText
+	         $749a = BreakwaterSchoolhouse_MapEvents
+	EMPTY: $7519-$7fff ($0ae7 bytes)
+	TOTAL EMPTY: $0ae7 bytes
 
 ROMX bank #72:
 	SECTION: $4000-$45ed ($05ee bytes) ["Pic Pointers"]
@@ -58269,6 +58260,7 @@ WRAMX bank #1:
 	         $d26f = wNumFleeAttempts
 	         $d270 = wMonTriedToEvolve
 	         $d271 = wTimeOfDay
+	         $d272 = wForcedBattleWeather
 	SECTION: $d273-$dce0 ($0a6e bytes) ["Enemy Party"]
 	         $d273 = wOTPlayerName
 	         $d273 = wOTPartyData

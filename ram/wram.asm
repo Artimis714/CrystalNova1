@@ -2749,7 +2749,7 @@ wMonTriedToEvolve:: db
 
 wTimeOfDay:: db
 
-	ds 1
+wForcedBattleWeather:: db
 
 
 SECTION "Enemy Party", WRAMX

@@ -1,7 +1,15 @@
 GetAutomaticBattleWeather:
-	; Default to no automatic weather.
-	ld a, WEATHER_NONE
+	; Apply forced battle weather, then clear the pending value.
+	ld a, [wForcedBattleWeather]
 	ld [wBattleWeather], a
+
+	ld a, WEATHER_NONE
+	ld [wForcedBattleWeather], a
+
+	; If forced weather was set, preserve it.
+	ld a, [wBattleWeather]
+	cp WEATHER_NONE
+	ret nz
 
 	; Determine which weather slot to use.
 	ld a, [wTimeOfDay]
