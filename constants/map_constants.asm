@@ -231,6 +231,7 @@ ENDM
 	map_const BREAKWATER_GYM,                               7,  9 ; 27
 	map_const BILLS_HOUSE,                                  4,  4 ; 28
 	map_const BREAKWATER_SCHOOLHOUSE,                       4,  8 ; 29 
+	map_const BREAKWATER_RUINS,                            22,  7 ; 30
 	endgroup
 
 	newgroup CERULEAN                                             ;  7

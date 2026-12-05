@@ -1163,3 +1163,6 @@ UnionRiver_Blocks:
 
 GoldenrodArchivesBF2_Blocks:
 	INCBIN "maps/GoldenrodArchivesBF2.blk"
+
+BreakwaterRuins_Blocks:
+	INCBIN "maps/BreakwaterRuins.blk"

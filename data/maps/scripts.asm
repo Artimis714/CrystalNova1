@@ -582,3 +582,6 @@ INCLUDE "maps/CoralSea.asm"
 
 SECTION "Whisper Map", ROMX
 INCLUDE "maps/WhisperSea.asm"
+
+SECTION "Breakwater Ruins Map", ROMX
+INCLUDE "maps/BreakwaterRuins.asm"

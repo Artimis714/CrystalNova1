@@ -76,4 +76,5 @@ MapScenes::
 	scene_var MOSS_CAVE,                                   wMossCaveSceneID
 	scene_var VERMILION_CITY,                              wVermilionCitySceneID
 	scene_var GOLDENROD_ARCHIVES_BF2,                      wGoldenrodArchivesBF2SceneID
+	scene_var BREAKWATER_CAVE_1,                           wBreakWaterCaveSceneID
 	db -1 ; end
