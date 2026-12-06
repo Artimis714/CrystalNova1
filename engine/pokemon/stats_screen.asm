@@ -711,28 +711,225 @@ LoadPinkPage:
 .PkrsStr:
 	db "#RUS@"
 
+
+
 LoadGreenPage:
-	ld de, .Item
+	; Print held item name
+	call .GetItemName
 	hlcoord 0, 8
 	call PlaceString
-	call .GetItemName
-	hlcoord 8, 8
+
+	; Print ATK heading
+	ld de, .Atk
+	hlcoord 13, 9
 	call PlaceString
-	ld de, .Move
-	hlcoord 0, 10
+
+	; Print ACC heading
+	ld de, .Acc
+	hlcoord 17, 9
 	call PlaceString
+
+	; Copy move IDs
 	ld hl, wTempMonMoves
 	ld de, wListMoves_MoveIndicesBuffer
 	ld bc, NUM_MOVES
 	call CopyBytes
-	hlcoord 8, 10
+
+	; Print move names
+	hlcoord 0, 10
 	ld a, SCREEN_WIDTH * 2
 	ld [wListMovesLineSpacing], a
 	predef ListMoves
-	hlcoord 12, 11
+
+	; Print PP information
+	hlcoord 2, 11
 	ld a, SCREEN_WIDTH * 2
 	ld [wListMovesLineSpacing], a
 	predef ListMovePP
+
+	; Print attack power alongside move names
+	call .PlaceMoveStats
+	ret
+
+
+.PlaceMoveStats:
+	ld de, wTempMonMoves
+	hlcoord 13, 10
+	ld b, NUM_MOVES
+
+.loop
+	ld a, [de]
+	and a
+	jp z, .empty_move
+
+	push bc
+
+	; Get move power
+	push hl
+	ld a, [de]
+	ld hl, (Moves + MOVE_POWER) - MOVE_LENGTH
+	call .GetMoveData
+	cp 2
+	jr c, .no_power
+
+	ld [wBuffer1], a
+	pop hl
+
+	push hl
+	push de
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	pop de
+	pop hl
+	jr .power_done
+
+.no_power
+	pop hl
+	push hl
+	push de
+	ld de, .ThreeDashes
+	call PlaceString
+	pop de
+	pop hl
+
+.power_done
+	; Move to ACC column
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+
+	; Get move accuracy and convert to percentage
+	push hl
+	ld a, [de]
+	ld hl, (Moves + MOVE_ACC) - MOVE_LENGTH
+	call .GetMoveData
+
+	; Calculate (accuracy * 100) / 255
+	ld b, a
+	ld c, 100
+	call .CalculateAccuracy
+
+	ld [wBuffer1], a
+	pop hl
+
+	push hl
+	push de
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	pop de
+	pop hl
+
+	; Move to next move's row
+	ld bc, SCREEN_WIDTH * 2 - 4
+	add hl, bc
+
+	pop bc
+	inc de
+	dec b
+	jp nz, .loop
+	ret
+
+.empty_move
+	push bc
+
+	; Print dashes in the ATK column
+	push hl
+	push de
+	ld de, .ThreeDashes
+	call PlaceString
+	pop de
+	pop hl
+
+	; Move to ACC column
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+
+	; Print dashes in the ACC column
+	push hl
+	push de
+	ld de, .ThreeDashes
+	call PlaceString
+	pop de
+	pop hl
+
+	; Move to next move's row
+	ld bc, SCREEN_WIDTH * 2 - 4
+	add hl, bc
+
+	pop bc
+	inc de
+	dec b
+	jp nz, .loop
+	ret
+
+
+; Retrieve a move's data.
+; A = move ID
+; HL = address of move data field minus MOVE_LENGTH
+.GetMoveData:
+	push bc
+	push de
+	ld bc, MOVE_LENGTH
+	call AddNTimes
+	ld a, BANK(Moves)
+	call GetFarByte
+	pop de
+	pop bc
+	ret
+
+; A = raw accuracy (0-255)
+; Returns A = accuracy percentage (0-100)
+.CalculateAccuracy:
+	push bc
+	push de
+
+	; Multiply accuracy by 100
+	ld e, a
+	ld d, 0
+	ld hl, 0
+	ld b, 100
+
+.multiply
+	add hl, de
+	dec b
+	jr nz, .multiply
+
+	; Add 127 to round to nearest percentage
+	ld de, 127
+	add hl, de
+
+	; Divide by 255
+	ld de, 255
+	ld b, 0
+
+.divide
+	ld a, h
+	or a
+	jr nz, .subtract
+
+	ld a, l
+	cp 255
+	jr c, .done
+
+.subtract
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	inc b
+	jr .divide
+
+.done
+	ld a, b
+	pop de
+	pop bc
 	ret
 
 .GetItemName:
@@ -747,14 +944,15 @@ LoadGreenPage:
 	call GetItemName
 	ret
 
-.Item:
-	db "ITEM@"
+.Atk:
+	db "ATK@"
 
 .ThreeDashes:
 	db "---@"
 
-.Move:
-	db "MOVE@"
+.Acc:
+	db "ACC@"
+
 
 LoadBluePage:
 	call .PlaceOTInfo
