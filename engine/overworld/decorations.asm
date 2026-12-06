@@ -1058,6 +1058,11 @@ DecorationDesc_Console:
 	jr DecorationDesc_OrnamentOrConsole
 
 DecorationDesc_OrnamentOrConsole:
+	cp DECO_GOLD_TROPHY_DOLL
+	jr z, .GoldTrophy
+	cp DECO_SILVER_TROPHY_DOLL
+	jr z, .SilverTrophy
+
 	ld c, a
 	ld de, wStringBuffer3
 	call GetDecorationName_c_de
@@ -1065,11 +1070,35 @@ DecorationDesc_OrnamentOrConsole:
 	ld de, .OrnamentConsoleScript
 	ret
 
+.GoldTrophy:
+	ld b, BANK(.GoldTrophyScript)
+	ld de, .GoldTrophyScript
+	ret
+
+.SilverTrophy:
+	ld b, BANK(.SilverTrophyScript)
+	ld de, .SilverTrophyScript
+	ret
+
 .OrnamentConsoleScript:
 	jumptext .LookAdorableDecoText
 
 .LookAdorableDecoText:
 	text_far _LookAdorableDecoText
+	text_end
+
+.GoldTrophyScript:
+	jumptext .GoldTrophyText
+
+.GoldTrophyText:
+	text_far _GoldTrophyText
+	text_end
+
+.SilverTrophyScript:
+	jumptext .SilverTrophyText
+
+.SilverTrophyText:
+	text_far _SilverTrophyText
 	text_end
 
 DecorationDesc_GiantOrnament:

@@ -73,6 +73,18 @@ _RecoveredSomeHPText::
 	text "HP!"
 	done
 
+_GoldTrophyText::
+	text "CHAMPION <PLAYER>"
+	line "  Indigo Gold"
+	cont "Conference 2001"
+	done
+
+_SilverTrophyText::
+	text "CHAMPION <PLAYER>"
+	line " Indigo Silver"
+	cont "Conference 2001"
+	done
+
 _CuredOfPoisonText::
 	text_ram wStringBuffer1
 	text "'s"
@@ -239,60 +251,6 @@ _OakTimeWhatDayIsItText::
 
 _OakTimeIsItText::
 	text ", is it?"
-	done
-
-; Mobile Adapter
-
-_ThereIsNothingConnectedText:: ; unreferenced
-	text "There is nothing"
-	line "connected."
-	done
-
-_CheckCellPhoneAdapterText:: ; unreferenced
-	text "Check cell phone"
-	line "adapter."
-	done
-
-_CheckCDMAAdapterText:: ; unreferenced
-	text "Check CDMA"
-	line "adapter."
-	done
-
-_CheckDOCOMOPHSAdapterText:: ; unreferenced
-	text "Check DOCOMO PHS"
-	line "adapter."
-	done
-
-_CheckDDIPHSAdapterText:: ; unreferenced
-	text "Check DDI PHS"
-	line "adapter."
-	done
-
-_CheckMobileAdapterText:: ; unreferenced
-	text "Check unlimited"
-	line "battle mobile"
-	cont "adapter."
-	done
-
-; Mobile Adapter End
-
-_ThePasswordIsText:: ; unreferenced
-	text "The password is:"
-	line ""
-	done
-
-_IsThisOKText:: ; unreferenced
-	text "Is this OK?"
-	done
-
-_EnterTheIDNoText:: ; unreferenced
-	text "Enter the"
-	line "ID no."
-	done
-
-_EnterTheAmountText:: ; unreferenced
-	text "Enter the"
-	line "amount."
 	done
 
 _NothingToChooseText::
