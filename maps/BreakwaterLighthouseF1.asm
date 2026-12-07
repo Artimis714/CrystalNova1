@@ -1,4 +1,5 @@
 	object_const_def
+	const BWLH1_TEST
 
 
 BreakwaterLighthouseF1_MapScripts:
@@ -6,7 +7,28 @@ BreakwaterLighthouseF1_MapScripts:
 
 	def_callbacks
 
-; Map Scripts
+TestRocket:
+	trainer JESSIEJAMES, JESSIEJAMES1, EVENT_BEAT_ARCHAEOLOGIST_CYRUS, TestSeen, TestBeaten, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext TestAfter
+	waitbutton
+	closetext
+	end
+
+TestSeen: 
+	text "Prepare for trouble!"
+	done
+
+TestBeaten: 
+	text "Blasting off again!"
+	done
+
+TestAfter: 
+	text "Devastation!"
+	done
 
 BreakwaterLighthouseF1_MapEvents:
 	db 0, 0 ; filler
@@ -24,3 +46,4 @@ BreakwaterLighthouseF1_MapEvents:
 	def_bg_events
 
 	def_object_events
+	object_event  9, 15, SPRITE_JESSIE, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TestRocket, -1
