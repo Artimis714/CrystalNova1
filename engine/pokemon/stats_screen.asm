@@ -1016,229 +1016,222 @@ OTString:
 
 
 LoadOrangePage:
-    call StatsScreen_PrintCaughtLocation
+	call StatsScreen_PrintCaughtLocation
 
-    ; Hidden Power
-    ld de, HiddenPowerTypeString
-    hlcoord 1, 10
-    call PlaceString
+	; Hidden Power
+	ld de, HiddenPowerTypeString
+	hlcoord 0, 10
+	call PlaceString
 
-    ld hl, wTempMonDVs
+	ld hl, wTempMonDVs
 
-    ; Type:
-    ; Def & 3
-    ld a, [hl]
-    and %0011
-    ld b, a
+	; Type:
+	; Def & 3
+	ld a, [hl]
+	and %0011
+	ld b, a
 
-    ; + (Atk & 3) << 2
-    ld a, [hl]
-    and %0011 << 4
-    swap a
-    add a
-    add a
-    or b
+	; + (Atk & 3) << 2
+	ld a, [hl]
+	and %0011 << 4
+	swap a
+	add a
+	add a
+	or b
 
-    ; Skip Normal
-    inc a
+	; Skip Normal
+	inc a
 
-    ; Skip Bird
-    cp BIRD
-    jr c, .done
-    inc a
+	; Skip Bird
+	cp BIRD
+	jr c, .done
+	inc a
 
-    ; Skip unused types
-    cp UNUSED_TYPES
-    jr c, .done
-    add UNUSED_TYPES_END - UNUSED_TYPES
+	; Skip unused types
+	cp UNUSED_TYPES
+	jr c, .done
+	add UNUSED_TYPES_END - UNUSED_TYPES
 
 .done
-    ld [wNamedObjectIndex], a
-    farcall GetTypeName
-    ld de, wStringBuffer1
-    hlcoord 2, 11
-    call PlaceString
+	ld [wNamedObjectIndex], a
+	farcall GetTypeName
+	ld de, wStringBuffer1
+	hlcoord 9, 10
+	call PlaceString
 
-    call StatsScreen_PrintDVs
-    call StatsScreen_PrintHappiness
-    ret
+	call StatsScreen_PrintDVs
+	call StatsScreen_PrintHappiness
+	ret
 
 
 StatsScreen_PrintCaughtLocation:
-    ld de, .CaughtAtString
-    hlcoord 1, 8
-    call PlaceString
+	ld a, [wTempMonCaughtLocation]
+	and CAUGHT_LOCATION_MASK
 
-    ld a, [wTempMonCaughtLocation]
-    and CAUGHT_LOCATION_MASK
+	; Unknown location
+	jr z, .unknown_location
 
-    ; Unknown location
-    jr z, .unknown_location
+	; Event Pokémon
+	cp LANDMARK_EVENT
+	jr z, .unknown_location
 
-    ; Event Pokémon
-    cp LANDMARK_EVENT
-    jr z, .unknown_location
+	; Gift Pokémon
+	cp LANDMARK_GIFT
+	jr z, .unknown_location
 
-    ; Gift Pokémon
-    cp LANDMARK_GIFT
-    jr z, .unknown_location
+	; Convert landmark ID into its name
+	ld e, a
+	farcall GetLandmarkName
 
-    ; Convert landmark ID into its name
-    ld e, a
-    farcall GetLandmarkName
-
-    ld de, wStringBuffer1
-    hlcoord 2, 9
-    call PlaceString
-    ret
+	ld de, wStringBuffer1
+	hlcoord 0, 8
+	call PlaceString
+	ret
 
 .unknown_location
-    ld de, .UnknownLocationString
-    hlcoord 2, 9
-    call PlaceString
-    ret
-
-.CaughtAtString:
-    db "CAUGHT AT:@"
+	ld de, .UnknownLocationString
+	hlcoord 0, 8
+	call PlaceString
+	ret
 
 .UnknownLocationString:
-    db "UNKNOWN@"
+	db "UNKNOWN@"
 
 
 StatsScreen_PrintHappiness:
-    ld de, .PokeJoyString
-    hlcoord 1, 16
-    call PlaceString
+	ld de, .PokeJoyString
+	hlcoord 1, 16
+	call PlaceString
 
-    hlcoord 6, 16
-    lb bc, 1, 3
-    ld de, wTempMonHappiness
-    call PrintNum
+	hlcoord 6, 16
+	lb bc, 1, 3
+	ld de, wTempMonHappiness
+	call PrintNum
 
-    ld de, .outofMaxLoveString
-    hlcoord 7, 17
-    call PlaceString
-    ret
+	ld de, .outofMaxLoveString
+	hlcoord 7, 17
+	call PlaceString
+	ret
 
 .PokeJoyString:
-    db "Bond@"
+	db "Bond@"
 
 .outofMaxLoveString:
-    db "/255@"
+	db "/255@"
 
 
 StatsScreen_PrintDVs:
-    hlcoord 1, 13
-    ld de, .DVstring1
-    call PlaceString
+	hlcoord 1, 13
+	ld de, .DVstring1
+	call PlaceString
 
-    hlcoord 1, 14
-    ld de, .DVstring2
-    call PlaceString
+	hlcoord 1, 14
+	ld de, .DVstring2
+	call PlaceString
 
-    ; ATK DV
-    ld a, [wTempMonDVs]
-    and %11110000
-    swap a
-    ld [wPokedexStatus], a
+	; ATK DV
+	ld a, [wTempMonDVs]
+	and %11110000
+	swap a
+	ld [wPokedexStatus], a
 
-    ; Calculate HP stat contribution
-    and 1
-    ld c, 0
-    jr z, .atk_not_odd
-    ld a, 0
-    add 8
-    ld b, 0
-    ld c, a
+	; Calculate HP stat contribution
+	and 1
+	ld c, 0
+	jr z, .atk_not_odd
+	ld a, 0
+	add 8
+	ld b, 0
+	ld c, a
 
 .atk_not_odd
-    push bc
-    ld de, wPokedexStatus
-    lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-    hlcoord 10, 13
-    call PrintNum
+	push bc
+	ld de, wPokedexStatus
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	hlcoord 10, 13
+	call PrintNum
 
-    ; DEF DV
-    ld a, [wTempMonDVs]
-    and %00001111
-    ld [wPokedexStatus], a
+	; DEF DV
+	ld a, [wTempMonDVs]
+	and %00001111
+	ld [wPokedexStatus], a
 
-    pop bc
-    and 1
-    jr z, .def_not_odd
-    ld a, c
-    add 4
-    ld b, 0
-    ld c, a
+	pop bc
+	and 1
+	jr z, .def_not_odd
+	ld a, c
+	add 4
+	ld b, 0
+	ld c, a
 
 .def_not_odd
-    push bc
-    ld de, wPokedexStatus
-    lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-    hlcoord 17, 13
-    call PrintNum
+	push bc
+	ld de, wPokedexStatus
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	hlcoord 17, 13
+	call PrintNum
 
-    ; SPE DV
-    ld a, [wTempMonDVs + 1]
-    and %11110000
-    swap a
-    ld [wPokedexStatus], a
+	; SPE DV
+	ld a, [wTempMonDVs + 1]
+	and %11110000
+	swap a
+	ld [wPokedexStatus], a
 
-    pop bc
-    and 1
-    jr z, .speed_not_odd
-    ld a, c
-    add 2
-    ld b, 0
-    ld c, a
+	pop bc
+	and 1
+	jr z, .speed_not_odd
+	ld a, c
+	add 2
+	ld b, 0
+	ld c, a
 
 .speed_not_odd
-    push bc
-    ld de, wPokedexStatus
-    lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-    hlcoord 17, 14
-    call PrintNum
+	push bc
+	ld de, wPokedexStatus
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	hlcoord 17, 14
+	call PrintNum
 
-    ; SPC DV
-    ld a, [wTempMonDVs + 1]
-    and %00001111
-    ld [wPokedexStatus], a
+	; SPC DV
+	ld a, [wTempMonDVs + 1]
+	and %00001111
+	ld [wPokedexStatus], a
 
-    pop bc
-    and 1
-    jr z, .spc_not_odd
-    ld a, c
-    add 1
-    ld b, 0
-    ld c, a
+	pop bc
+	and 1
+	jr z, .spc_not_odd
+	ld a, c
+	add 1
+	ld b, 0
+	ld c, a
 
 .spc_not_odd
-    push bc
-    ld de, wPokedexStatus
-    lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-    hlcoord 10, 14
-    call PrintNum
+	push bc
+	ld de, wPokedexStatus
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	hlcoord 10, 14
+	call PrintNum
 
-    ; HP DV
-    pop bc
-    ld a, c
-    ld [wPokedexStatus], a
+	; HP DV
+	pop bc
+	ld a, c
+	ld [wPokedexStatus], a
 
-    ld de, wPokedexStatus
-    lb bc, PRINTNUM_LEADINGZEROS | 1, 2
-    hlcoord 3, 14
-    call PrintNum
-    ret
+	ld de, wPokedexStatus
+	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
+	hlcoord 3, 14
+	call PrintNum
+	ret
 
 .DVstring1:
-    db "DVS: ATK    DEF   @"
+	db "DVS: ATK    DEF   @"
 
 .DVstring2:
-    db "HP   SPC    SPE   @"
+	db "HP   SPC    SPE   @"
 
 
 HiddenPowerTypeString:
-    db "HIDDEN POWER:@"
+	db "HP Type:@"
 
 StatsScreen_PlaceFrontpic:
 	ld hl, wTempMonDVs

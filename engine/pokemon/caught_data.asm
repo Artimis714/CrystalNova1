@@ -175,6 +175,10 @@ SetBoxmonOrEggmonCaughtData:
 	ld a, [wCurPartyLevel]
 	or b
 	ld [hli], a
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
 	call GetWorldMapLocation
 	ld b, a
 	ld a, [wPlayerGender]
