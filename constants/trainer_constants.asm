@@ -193,6 +193,7 @@ DEF KRIS EQU __trainer_class__
 	const JOSE3
 	const VANCE2
 	const VANCE3
+	const MILO
 
 	trainerclass LASS ; 19
 	const CARRIE
@@ -237,6 +238,7 @@ DEF KRIS EQU __trainer_class__
 	const KEVIN
 	const ALLEN
 	const DARIN
+	const REMY
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
@@ -265,6 +267,8 @@ DEF KRIS EQU __trainer_class__
 	const CLARA
 	const BIANCA
 	const ABBY
+	const PHOEBE
+	const NAOMI
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -280,6 +284,8 @@ DEF KRIS EQU __trainer_class__
 	const JOLENE
 	const NATALIE
 	const PEARL1
+	const SIENNA
+	const HAZEL
 
 	trainerclass POKEMANIAC ; 1e
 	const LARRY
@@ -297,6 +303,7 @@ DEF KRIS EQU __trainer_class__
 	const ZACH
 	const BRENT4
 	const MILLER
+	const OSCAR
 
 	trainerclass GRUNTM ; 1f
 	const GRUNTM_1
@@ -332,6 +339,7 @@ DEF KRIS EQU __trainer_class__
 	const GREGORY
 	const VIRGIL ; Ghost
 	const ALFRED
+	const WYATT
 
 	trainerclass SKIER ; 21
 	const ROXANNE
@@ -351,6 +359,7 @@ DEF KRIS EQU __trainer_class__
 	const QUINLEY
 	const QUINLEY2
 	const DOROTHY
+	const IMELDA
 
 	trainerclass SABRINA ; 23
 	const SABRINA1
@@ -488,6 +497,7 @@ DEF KRIS EQU __trainer_class__
 	const SEBASTIAN
 	const NEIL
 	const WOLFGANG
+	const FELIX1
 
 	trainerclass HIKER ; 2c
 	const ANTHONY1
@@ -515,6 +525,8 @@ DEF KRIS EQU __trainer_class__
 	const NIGEL
 	const GRAHAM
 	const CEDERIC
+	const DECLAN1
+	const FELIPE
 
 	trainerclass BIKER ; 2d
 	const DWAYNE
@@ -618,6 +630,7 @@ DEF KRIS EQU __trainer_class__
 	const GINA5
 	const TIFFANY4
 	const JADE
+	const POPPY
 
 	trainerclass CAMPER ; 36
 	const ROLAND
@@ -663,6 +676,7 @@ DEF KRIS EQU __trainer_class__
 	const AGATHA ; Unused
 	const REBECCA
 	const DORIS
+	const SASHA
 
 	trainerclass BOARDER ; 3a
 	const RONALD
@@ -720,6 +734,7 @@ DEF KRIS EQU __trainer_class__
 	const BEVERLY3 ; unused
 	const GEORGIA
 	const JAIME
+	const CHLOE
 
 	trainerclass RED ; 3f
 	const RED1
@@ -775,23 +790,25 @@ DEF KRIS EQU __trainer_class__
 	const ZELDA
 	const YVETT
 	const LEONA
+	const ANIKA
 	
 	trainerclass ARCHAEOLOGIST ; 4b
 	const GEOFF
 	const LEWIS
 	const EVAN
 	const CLIVE
+	const CYRUS
 
 	trainerclass OFFICER_JENNY ; 4c
 	const JENNY1
 
-	trainerclass MAINO
+	trainerclass MAINO ; 4d
 	const PASAPI
 
-	trainerclass KEPIM
+	trainerclass KEPIM ; 4e
 	const AKARU
 
-	trainerclass KEPIF
+	trainerclass KEPIF ; 4f
 	const KASA
 
 DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1

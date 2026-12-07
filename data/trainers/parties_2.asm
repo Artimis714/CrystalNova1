@@ -289,6 +289,15 @@ CooltrainerMGroup:
 	db 55, DRAGONITE,  RAZOR_WIND, DRAGONBREATH, ROAR, THUNDER_WAVE
 	db -1 ; end
 
+	; COOLTRAINERM (21) - REMY
+	db "REMY@", TRAINERTYPE_NORMAL
+	db 79, SCIZOR
+	db 81, ESPEON
+	db 83, GYARADOS
+	db 85, HOUNDOOM
+	db 87, KINGDRA
+	db -1 ; end
+
 CooltrainerFGroup:
 	; COOLTRAINERF (1)
 	db "GWEN@", TRAINERTYPE_ITEM
@@ -471,6 +480,25 @@ CooltrainerFGroup:
 	db 82, NINETALES
 	db -1 ; end
 
+	; COOLTRAINERF (26) - PHOEBE
+	db "PHOEBE@", TRAINERTYPE_NORMAL
+	db 81, ESPEON
+	db 83, NINETALES
+	db 84, LAPRAS
+	db 85, CROBAT
+	db 87, KINGDRA
+	db 88, ALAKAZAM
+	db -1 ; end
+
+	; COOLTRAINERF (27) - NAOMI
+	db "NAOMI@", TRAINERTYPE_NORMAL
+	db 80, SCIZOR
+	db 82, AMPHAROS
+	db 84, SLOWBRO
+	db 85, HOUNDOOM
+	db 87, HERACROSS
+	db 88, TYRANITAR
+	db -1 ; end
 
 GruntMGroup:
 	; GRUNTM (1)
@@ -1117,6 +1145,15 @@ GuitaristGroup:
 	db 37, ZAPDOS
 	db -1 ; end
 
+	; GUITARIST (1) - FELIX
+	db "FELIX@", TRAINERTYPE_NORMAL
+	db 79, ELECTABUZZ
+	db 81, HERACROSS
+	db 83, MAGMAR
+	db 85, JOLTEON
+	db 87, MACHAMP
+	db -1 ; end
+
 BikerGroup:
 	; BIKER (1)
 	db "DWAYNE@", TRAINERTYPE_NORMAL
@@ -1603,6 +1640,15 @@ PicnickerGroup:
 	db 40, TAUROS
 	db -1 ; end
 
+	; PICNICKER (28) - POPPY
+	db "POPPY@", TRAINERTYPE_NORMAL
+	db 77, JUMPLUFF
+	db 79, QUAGSIRE
+	db 81, BELLOSSOM
+	db 83, RAPIDASH
+	db 85, HERACROSS
+	db -1 ; end
+
 CamperGroup:
 	; CAMPER (1)
 	db "ROLAND@", TRAINERTYPE_NORMAL
@@ -1755,6 +1801,15 @@ MediumGroup:
 	db 85, SLOWKING
 	db -1 ; end
 
+	; MEDIUM (7) - SASHA
+	db "SASHA@", TRAINERTYPE_NORMAL
+	db 80, GENGAR
+	db 82, MISDREAVUS
+	db 84, HYPNO
+	db 85, MAROWAK
+	db 87, WOBBUFFET
+	db 88, NINETALES
+	db -1 ; end
 
 PokefanMGroup:
 	; POKEFANM (1)

@@ -552,9 +552,6 @@ INCLUDE "maps/MossCaveRuins.asm"
 INCLUDE "maps/CitrineGameCorner.asm"
 INCLUDE "maps/BreakwaterLighthouseB1.asm"
 INCLUDE "maps/BreakwaterLighthouseF1.asm"
-INCLUDE "maps/BreakwaterLighthouseF2.asm"
-INCLUDE "maps/BreakwaterLighthouseF3.asm"
-INCLUDE "maps/BreakwaterLighthouseF4.asm"
 INCLUDE "maps/BreakwaterLighthouseObservationDeck.asm"
 INCLUDE "maps/BreakwaterGym.asm"
 INCLUDE "maps/CitrineLab.asm"
@@ -585,3 +582,12 @@ INCLUDE "maps/WhisperSea.asm"
 
 SECTION "Breakwater Ruins Map", ROMX
 INCLUDE "maps/BreakwaterRuins.asm"
+
+SECTION "BreakwaterLighthouse 2 Map", ROMX
+INCLUDE "maps/BreakwaterLighthouseF2.asm"
+
+SECTION "BreakwaterLighthouse 3 Map", ROMX
+INCLUDE "maps/BreakwaterLighthouseF3.asm"
+
+SECTION "BreakwaterLighthouse 4 Map", ROMX
+INCLUDE "maps/BreakwaterLighthouseF4.asm"

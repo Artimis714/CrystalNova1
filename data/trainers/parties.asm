@@ -819,6 +819,15 @@ BirdKeeperGroup:
 	db 91, MOLTRES,    FLAMETHROWER, RAZOR_WIND, SKY_ATTACK, WILL_O_WISP
 	db -1 ; end
 
+	; BIRD_KEEPER (20) - MILO
+	db "MILO@", TRAINERTYPE_NORMAL
+	db 77, CROBAT
+	db 79, SKARMORY
+	db 81, NOCTOWL
+	db 83, AERODACTYL
+	db 85, DRAGONITE
+	db -1 ; end
+
 LassGroup:
 	; LASS (1)
 	db "CARRIE@", TRAINERTYPE_MOVES
@@ -1029,6 +1038,26 @@ BeautyGroup:
 	db 82, CROBAT
 	db -1 ; end
 
+	; BEAUTY (23) - SIENNA
+	db "SIENNA@", TRAINERTYPE_NORMAL
+	db 81, JOLTEON
+	db 83, CLEFABLE
+	db 84, STARMIE
+	db 85, NINETALES
+	db 87, GYARADOS
+	db 88, GENGAR
+	db -1 ; end
+
+	; BEAUTY (24) - HAZEL
+	db "HAZEL@", TRAINERTYPE_NORMAL
+	db 65, VILEPLUME
+	db 67, NINETALES
+	db 69, AZUMARILL
+	db 71, ESPEON
+	db 73, GRANBULL
+	db 75, LAPRAS
+	db -1 ; end
+
 PokemaniacGroup:
 	; POKEMANIAC (1)
 	db "LARRY@", TRAINERTYPE_NORMAL
@@ -1120,6 +1149,15 @@ PokemaniacGroup:
 	db 28, NIDOQUEEN
 	db -1 ; end
 
+	; POKEMANIAC (16) - OSCAR
+	db "OSCAR@", TRAINERTYPE_NORMAL
+	db 78, SNORLAX
+	db 80, KANGASKHAN
+	db 82, SLOWBRO
+	db 84, RHYDON
+	db 86, TYRANITAR
+	db -1 ; end
+
 GentlemanGroup:
 	; GENTLEMAN (1)
 	db "PRESTON@", TRAINERTYPE_NORMAL
@@ -1151,6 +1189,15 @@ GentlemanGroup:
 	; GENTLEMAN (5)
 	db "ALFRED@", TRAINERTYPE_NORMAL
 	db 37, NOCTOWL
+	db -1 ; end
+
+	; GENTLEMAN (6) - WYATT
+	db "WYATT@", TRAINERTYPE_NORMAL
+	db 78, ARCANINE
+	db 80, TAUROS
+	db 82, SLOWKING
+	db 84, MILTANK
+	db 86, NINETALES
 	db -1 ; end
 
 SkierGroup:
@@ -1254,6 +1301,16 @@ TeacherGroup:
 	db 12, DODUO,  SANDSTORM, GUST, ROCK_TOMB, WHIRLWIND
 	db 12, SMOOCHUM, HAIL, POWDER_SNOW, CONFUSION, HAZE
 	db 12, GASTLY, SMOG, LICK, POISON_GAS, SPITE
+	db -1 ; end
+
+	; TEACHER (1) - IMELDA
+	db "IMELDA@", TRAINERTYPE_NORMAL
+	db 80, ALAKAZAM
+	db 82, MAGNETON
+	db 84, EXEGGUTOR
+	db 85, POLITOED
+	db 87, STEELIX
+	db 88, TYRANITAR
 	db -1 ; end
 
 BugCatcherGroup:
@@ -1785,6 +1842,26 @@ HikerGroup:
 	db 82, STEELIX
 	db -1 ; end
 
+	; HIKER (26) - DECLAN
+	db "DECLAN@", TRAINERTYPE_NORMAL
+	db 80, STEELIX
+	db 82, DONPHAN
+	db 84, MAGCARGO
+	db 85, RHYDON
+	db 87, AERODACTYL
+	db 88, TYRANITAR
+	db -1 ; end
+
+	; HIKER (27) - FELIPE
+	db "FELIPE@", TRAINERTYPE_NORMAL
+	db 65, GRAVELER
+	db 67, QUAGSIRE
+	db 69, MAGCARGO
+	db 71, GLIGAR
+	db 73, DONPHAN
+	db 75, RHYDON
+	db -1 ; end
+
 BurglarGroup:
 	; BURGLAR (1)
 	db "DUNCAN@", TRAINERTYPE_NORMAL
@@ -2150,6 +2227,15 @@ PokefanFGroup:
 	db 36, PONYTA,     GOLD_BERRY 
 	db -1 ; end
 
+	; POKEFANF (1) - CHLOE
+	db "CHLOE@", TRAINERTYPE_NORMAL
+	db 77, CLEFABLE
+	db 79, GRANBULL
+	db 81, WIGGLYTUFF
+	db 83, LAPRAS
+	db 85, NIDOQUEEN
+	db -1 ; end
+
 RedGroup:
 	; RED (1)
 	db "RED@", TRAINERTYPE_ITEM_MOVES
@@ -2236,6 +2322,16 @@ VeteranFGroup:
 	db 82, SNORLAX
 	db -1 ; end
 
+	; VET_F (7) - ANIKA
+	db "ANIKA@", TRAINERTYPE_NORMAL
+	db 80, BLISSEY
+	db 81, AMPHAROS
+	db 83, CROBAT
+	db 85, ARCANINE
+	db 86, SLOWBRO
+	db 88, DONPHAN
+	db -1 ; end
+
 ArchaeologistGroup:
 	; ARCHEOLOGIST (1) - GEOFF
 	db "GEOFF@", TRAINERTYPE_NORMAL
@@ -2271,6 +2367,16 @@ ArchaeologistGroup:
 	db 81, WOBBUFFET
 	db 80, DRAGONITE
 	db 80, GIRAFARIG
+	db -1 ; end
+
+	; ARCHAEOLOGIST (1) - CYRUS
+	db "CYRUS@", TRAINERTYPE_NORMAL
+	db 77, KABUTOPS
+	db 79, OMASTAR
+	db 81, XATU
+	db 83, SLOWKING
+	db 85, AERODACTYL
+	db 87, GOLEM
 	db -1 ; end
 
 MainoGroup:
