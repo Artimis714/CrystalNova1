@@ -142,6 +142,9 @@ BlackthornCityPokecenterSign:
 BlackthornCityMartSign:
 	jumpstd MartSignScript
 
+BlackthornRuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 Text_ClairIsOut:
 	text "I am sorry."
 
@@ -369,6 +372,12 @@ BlackthornCity_MapEvents:
 	bg_event  5, 25, BGEVENT_READ, BlackthornCityTrainerTips
 	bg_event 16, 27, BGEVENT_READ, BlackthornCityMartSign
 	bg_event 22, 29, BGEVENT_READ, BlackthornCityPokecenterSign
+	bg_event  6, 30, BGEVENT_READ, BlackthornRuinedBuildingScript
+	bg_event  6, 31, BGEVENT_READ, BlackthornRuinedBuildingScript
+	bg_event  7, 31, BGEVENT_READ, BlackthornRuinedBuildingScript
+	bg_event  8, 31, BGEVENT_READ, BlackthornRuinedBuildingScript
+	bg_event  9, 31, BGEVENT_READ, BlackthornRuinedBuildingScript
+	bg_event  9, 30, BGEVENT_READ, BlackthornRuinedBuildingScript
 
 	def_object_events
 	object_event 18, 12, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BlackthornSuperNerdScript, EVENT_BLACKTHORN_CITY_SUPER_NERD_BLOCKS_GYM

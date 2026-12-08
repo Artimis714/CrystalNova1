@@ -121,6 +121,9 @@ MahoganyGymSign:
 MahoganyTownPokecenterSign:
 	jumpstd PokecenterSignScript
 
+MahoganyRuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 MahoganyTownPlayerStepLeftMovement:
 	step LEFT
 	step_end
@@ -280,6 +283,12 @@ MahoganyTown_MapEvents:
 	bg_event  9,  7, BGEVENT_READ, MahoganyTownRagecandybarSign
 	bg_event  3, 13, BGEVENT_READ, MahoganyGymSign
 	bg_event 16, 13, BGEVENT_READ, MahoganyTownPokecenterSign
+	bg_event  2,  4, BGEVENT_READ, MahoganyRuinedBuildingScript
+	bg_event  2,  5, BGEVENT_READ, MahoganyRuinedBuildingScript
+	bg_event  3,  5, BGEVENT_READ, MahoganyRuinedBuildingScript
+	bg_event  4,  5, BGEVENT_READ, MahoganyRuinedBuildingScript
+	bg_event  5,  5, BGEVENT_READ, MahoganyRuinedBuildingScript
+	bg_event  5,  4, BGEVENT_READ, MahoganyRuinedBuildingScript
 
 	def_object_events
 	object_event 19,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownPokefanMScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST

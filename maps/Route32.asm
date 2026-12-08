@@ -503,6 +503,9 @@ Route32HiddenGreatBall:
 Route32HiddenSuperPotion:
 	hiddenitem SUPER_POTION, EVENT_ROUTE_32_HIDDEN_SUPER_POTION
 
+Route32RuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 Movement_Route32CooltrainerMPushesYouBackToViolet:
 	step UP
 	step UP
@@ -915,6 +918,12 @@ Route32_MapEvents:
 	bg_event 12, 73, BGEVENT_READ, Route32PokecenterSign
 	bg_event 12, 67, BGEVENT_ITEM, Route32HiddenGreatBall
 	bg_event 11, 40, BGEVENT_ITEM, Route32HiddenSuperPotion
+	bg_event  6, 28, BGEVENT_READ, Route32RuinedBuildingScript
+	bg_event  6, 29, BGEVENT_READ, Route32RuinedBuildingScript
+	bg_event  7, 29, BGEVENT_READ, Route32RuinedBuildingScript
+	bg_event  8, 29, BGEVENT_READ, Route32RuinedBuildingScript
+	bg_event  9, 29, BGEVENT_READ, Route32RuinedBuildingScript
+	bg_event  9, 28, BGEVENT_READ, Route32RuinedBuildingScript
 
 	def_object_events
 	object_event  8, 49, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerFisherJustin, -1

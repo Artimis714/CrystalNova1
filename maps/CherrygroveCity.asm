@@ -235,6 +235,9 @@ CherrygroveCityPokecenterSign:
 CherrygroveCityMartSign:
 	jumpstd MartSignScript
 
+CherrygroveRuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 GuideGentMovement1:
 	step LEFT
 	step LEFT
@@ -640,6 +643,11 @@ CherrygroveCity_MapEvents:
 	bg_event 23,  9, BGEVENT_READ, GuideGentsHouseSign
 	bg_event 24,  3, BGEVENT_READ, CherrygroveCityMartSign
 	bg_event 30,  3, BGEVENT_READ, CherrygroveCityPokecenterSign
+	bg_event  6,  4, BGEVENT_READ, CherrygroveRuinedBuildingScript
+	bg_event  6,  5, BGEVENT_READ, CherrygroveRuinedBuildingScript
+	bg_event  7,  5, BGEVENT_READ, CherrygroveRuinedBuildingScript
+	bg_event  8,  5, BGEVENT_READ, CherrygroveRuinedBuildingScript
+	bg_event  9,  5, BGEVENT_READ, CherrygroveRuinedBuildingScript
 
 	def_object_events
 	object_event 32,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveCityGuideGent, EVENT_GUIDE_GENT_IN_HIS_HOUSE

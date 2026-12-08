@@ -59,6 +59,9 @@ VioletCityFruitTree1:
 VioletCityHiddenHyperPotion:
 	hiddenitem HYPER_POTION, EVENT_VIOLET_CITY_HIDDEN_HYPER_POTION
 
+VioletRuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 VioletCityLassText:
 	text "Ghosts are rumored"
 	line "to appear in"
@@ -169,6 +172,11 @@ VioletCity_MapEvents:
 	bg_event 32, 25, BGEVENT_READ, VioletCityPokecenterSign
 	bg_event 10, 17, BGEVENT_READ, VioletCityMartSign
 	bg_event 37, 14, BGEVENT_ITEM, VioletCityHiddenHyperPotion
+	bg_event 32,  5, BGEVENT_READ, VioletRuinedBuildingScript
+	bg_event 33,  5, BGEVENT_READ, VioletRuinedBuildingScript
+	bg_event 34,  5, BGEVENT_READ, VioletRuinedBuildingScript
+	bg_event 35,  5, BGEVENT_READ, VioletRuinedBuildingScript
+	bg_event 35,  4, BGEVENT_READ, VioletRuinedBuildingScript
 
 	def_object_events
 	object_event 28, 28, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VioletCityLassScript, -1

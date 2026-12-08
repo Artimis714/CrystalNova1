@@ -272,6 +272,9 @@ Route27TMSolarbeam:
 Route27RareCandy:
 	itemball RARE_CANDY, 2
 
+Route27RuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 CooltrainermBlakeSeenText:
 	text "You look pretty"
 	line "strong."
@@ -468,6 +471,11 @@ Route27_MapEvents:
 
 	def_bg_events
 	bg_event 25,  7, BGEVENT_READ, TohjoFallsSign
+	bg_event 32,  7, BGEVENT_READ, Route27RuinedBuildingScript
+	bg_event 33,  7, BGEVENT_READ, Route27RuinedBuildingScript
+	bg_event 34,  7, BGEVENT_READ, Route27RuinedBuildingScript
+	bg_event 35,  7, BGEVENT_READ, Route27RuinedBuildingScript
+	bg_event 35,  6, BGEVENT_READ, Route27RuinedBuildingScript
 
 	def_object_events
 	object_event 48,  7, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermBlake, -1

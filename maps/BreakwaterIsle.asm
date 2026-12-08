@@ -66,7 +66,7 @@ BreakwaterBlackBelt:
 	jumptextfaceplayer BreakwaterBlackBeltText
 
 BreakwaterRuinedBuildingScript:
-	jumptext RuinedBuildingText
+	jumpstd RuinedBuildingScript
 
 BreakwaterBillsHouseScript: 
 	jumptext BillshouseText
@@ -83,15 +83,6 @@ BreakwaterSchoolText:
 	text "BREAKWATER"
 	line "SCHOOLHOUSE."
 	done
-
-RuinedBuildingText:
-	text "This building was"
-	line "bombed during the"
-	cont "war."
-
-	para "The rubble hasn't"
-	line "been cleared yet."
-	done 
 
 BreakwaterFisherText:
 	text "The harbour used"

@@ -113,6 +113,9 @@ OlivineCityPokecenterSign:
 OlivineCityMartSign:
 	jumpstd MartSignScript
 
+OlivineRuinedBuildingScript:
+	jumpstd RuinedBuildingScript
+
 OlivineCityRivalApproachesTopMovement:
 	step DOWN
 	step RIGHT
@@ -365,6 +368,9 @@ OlivineCity_MapEvents:
 	bg_event  3, 23, BGEVENT_READ, OlivineCityBattleTowerSign
 	bg_event 14, 21, BGEVENT_READ, OlivineCityPokecenterSign
 	bg_event 20, 17, BGEVENT_READ, OlivineCityMartSign
+	bg_event 30, 10, BGEVENT_READ, OlivineRuinedBuildingScript
+	bg_event 30, 11, BGEVENT_READ, OlivineRuinedBuildingScript
+	bg_event 31, 11, BGEVENT_READ, OlivineRuinedBuildingScript
 
 	def_object_events
 	object_event 26, 27, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCitySailor1Script, -1

@@ -14,7 +14,7 @@ StdScripts::
 	add_stdscript TownMapScript
 	add_stdscript WindowScript
 	add_stdscript TVScript
-	add_stdscript HomepageScript ; unused
+	add_stdscript RuinedBuildingScript
 	add_stdscript Radio1Script
 	add_stdscript Radio2Script
 	add_stdscript TrashCanScript
@@ -203,9 +203,6 @@ TVScript:
 	closetext
 	end
 
-HomepageScript:
-	farjumptext HomepageText
-
 Radio1Script:
 	opentext
 	setval MAPRADIO_POKEMON_CHANNEL
@@ -247,6 +244,9 @@ PokecenterSignScript:
 
 MartSignScript:
 	farjumptext MartSignText
+
+RuinedBuildingScript:
+	farjumptext RuinedBuildingText
 
 DayToTextScript:
 	readvar VAR_WEEKDAY

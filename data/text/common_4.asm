@@ -1071,3 +1071,12 @@ _KeyChainAllText::
 	cont "Prison Key"
 	cont "Laboratory Key"
 	done
+
+RuinedBuildingText::
+	text "This building was"
+	line "bombed during the"
+	cont "war."
+
+	para "The rubble hasn't"
+	line "been cleared yet."
+	done 
