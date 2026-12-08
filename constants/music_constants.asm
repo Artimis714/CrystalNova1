@@ -105,6 +105,21 @@
 	const MUSIC_SUICUNE_BATTLE               ; 64
 	const MUSIC_BATTLE_TOWER_LOBBY           ; 65
 	const MUSIC_MOBILE_CENTER                ; 66
+	const MUSIC_ALTO_MARE                    ; 67
+	const MUSIC_CINNABAR_ISLAND              ; 68
+	const MUSIC_NUMEA_TOWN                   ; 69
+	const MUSIC_ICE_PATH                     ; 6a
+	const MUSIC_MIRROR_B                     ; 6b
+	const MUSIC_CERULEAN_CAVE                ; 6c
+	const MUSIC_PYRITE_TOWN                  ; 6d
+	const MUSIC_ROUTE_110                    ; 6e
+	const MUSIC_ROUTE_113                    ; 6f
+	const MUSIC_DUNGEON_1                    ; 70
+	const MUSIC_DUNGEON_2                    ; 71
+	const MUSIC_DUNGEON_3                    ; 72
+	const MUSIC_VASTPONI_CANYON              ; 73
+	const MUSIC_CINNABAR_MANSION             ; 74
+	const MUSIC_INDIGO_PLATEAU_RBY           ; 75
 DEF NUM_MUSIC_SONGS EQU const_value
 
 ; GetMapMusic picks music for these values (see home/map.asm)

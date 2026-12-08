@@ -165,3 +165,38 @@ SECTION "Cries", ROMX
 INCLUDE "data/pokemon/cries.asm"
 
 INCLUDE "audio/cries.asm"
+
+
+SECTION "New New Music 1", ROMX
+
+INCLUDE "audio/music/altoMare.asm"
+INCLUDE "audio/music/cinnabarislandFRLG.asm"
+INCLUDE "audio/music/indigoplateauRBY.asm"
+
+
+SECTION "New New Music 2", ROMX
+
+INCLUDE "audio/music/nuvemaTown.asm"
+INCLUDE "audio/music/icepathHGSS.asm"
+INCLUDE "audio/music/mirorbbattle.asm"
+
+
+SECTION "New New Music 3", ROMX
+
+INCLUDE "audio/music/ceruleancave.asm"
+INCLUDE "audio/music/pyriteTown.asm"
+INCLUDE "audio/music/route110.asm"
+
+SECTION "New New Music 4", ROMX
+
+INCLUDE "audio/music/route113.asm"
+INCLUDE "audio/music/dungeon1.asm"
+INCLUDE "audio/music/cinnabarmansion.asm"
+
+
+SECTION "New New Music 5", ROMX
+
+INCLUDE "audio/music/dungeon2.asm"
+INCLUDE "audio/music/dungeon3.asm"
+INCLUDE "audio/music/vastponicanyon.asm"
+

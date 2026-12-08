@@ -76,6 +76,7 @@ CinnabarGroupSprites:
 	db SPRITE_YOUNGSTER
 	db SPRITE_TEACHER
 	db SPRITE_GRANNY
+	db SPRITE_VET_F
 	db 0 ; end
 
 

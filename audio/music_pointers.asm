@@ -107,4 +107,19 @@ Music:
 	dba Music_SuicuneBattle
 	dba Music_BattleTowerLobby
 	dba Music_MobileCenter
+	dba Music_AltoMare
+	dba Music_CinnabarIslandFRLG
+	dba Music_NuvemaTown
+	dba Music_IcePathHGSS
+	dba Music_MirorBBattle
+	dba Music_CeruleanCaveRBY
+	dba Music_PyriteTown
+	dba Music_Route110
+	dba Music_Route113
+	dba Music_Dungeon1
+	dba Music_Dungeon2
+	dba Music_Dungeon3
+	dba Music_VastPoniCanyon
+	dba Music_CinnabarMansionRBY
+	dba Music_RBYIndigoPlateau
 	assert_table_length NUM_MUSIC_SONGS

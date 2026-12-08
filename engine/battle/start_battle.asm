@@ -78,9 +78,9 @@ PlayBattleMusic:
 	ld de, MUSIC_JOHTO_WILD_BATTLE
 	ld a, [wTimeOfDay]
 	cp NITE_F
-	jr nz, .done
+	jp nz, .done
 	ld de, MUSIC_JOHTO_WILD_BATTLE_NIGHT
-	jr .done
+	jp .done
 
 .kantowild
 	ld de, MUSIC_KANTO_WILD_BATTLE
@@ -99,8 +99,24 @@ PlayBattleMusic:
 	jr z, .done
 	cp GRUNTF
 	jr z, .done
+	cp JESSIEJAMES
+	jr z, .done
+	cp GIOVANNI
+	jr z, .done
+	cp EXECUTIVEM
+	jr z, .done
+	cp EXECUTIVEF
+	jr z, .done
+
+	ld de, MUSIC_MIRROR_B
+	cp GREEN
+	jr z, .done
 
 	ld de, MUSIC_KANTO_GYM_LEADER_BATTLE
+	cp E4AGATHA
+	jr z, .done
+	cp LORELEI
+	jr z, .done
 	farcall IsKantoGymLeader
 	jr c, .done
 
