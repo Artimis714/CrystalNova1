@@ -85,6 +85,7 @@ RedGyarados:
 	pause 15
 	cry GYARADOS
 	closetext
+	loadmem wForcedBattleWeather, WEATHER_MIST
 	loadwildmon GYARADOS, 37
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle

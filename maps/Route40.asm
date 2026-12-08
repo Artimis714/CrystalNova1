@@ -87,6 +87,7 @@ ShinyKrabby:
 	cry KRABBY
 	closetext
 	setevent EVENT_SHINY_KRABBY
+	loadmem wForcedBattleWeather, WEATHER_RAIN
 	loadwildmon KRABBY, 9
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle

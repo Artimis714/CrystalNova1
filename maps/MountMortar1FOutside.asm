@@ -21,6 +21,7 @@ ShinyGolbat:
 	cry GOLBAT
 	closetext
 	setevent EVENT_BATTLED_GOLBAT
+	loadmem wForcedBattleWeather, WEATHER_MIST
 	loadwildmon GOLBAT, 14
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle

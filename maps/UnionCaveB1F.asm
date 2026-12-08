@@ -64,6 +64,7 @@ ShinyOnix:
 	cry ONIX
 	closetext
 	setevent EVENT_SHINY_ONIX
+	loadmem wForcedBattleWeather, WEATHER_SANDSTORM
 	loadwildmon ONIX, 12
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle
