@@ -1878,6 +1878,16 @@ HikerGroup:
 	db 75, RHYDON
 	db -1 ; end
 
+	; HIKER
+	db "LANDON@", TRAINERTYPE_NORMAL
+	db 87, RHYDON
+	db 85, MACHAMP
+	db 83, CROBAT
+	db 81, URSARING
+	db 79, QUAGSIRE
+	db 75, MAGCARGO
+	db -1 ; end
+
 BurglarGroup:
 	; BURGLAR (1)
 	db "DUNCAN@", TRAINERTYPE_NORMAL
@@ -2417,6 +2427,16 @@ ArchaeologistGroup:
 	db 83, SLOWKING
 	db 85, AERODACTYL
 	db 87, GOLEM
+	db -1 ; end
+
+	; ARCHAEOLOGIST
+	db "IVOR@", TRAINERTYPE_NORMAL
+	db 88, AERODACTYL
+	db 86, TYRANITAR
+	db 84, OMASTAR
+	db 82, STEELIX
+	db 80, GOLEM
+	db 78, PILOSWINE
 	db -1 ; end
 
 MainoGroup:

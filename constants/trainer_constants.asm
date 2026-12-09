@@ -532,6 +532,7 @@ DEF KRIS EQU __trainer_class__
 	const CEDERIC
 	const DECLAN1
 	const FELIPE
+	const LANDON
 
 	trainerclass BIKER ; 2d
 	const DWAYNE
@@ -808,6 +809,7 @@ DEF KRIS EQU __trainer_class__
 	const EVAN
 	const CLIVE
 	const CYRUS
+	const IVOR
 
 	trainerclass OFFICER_JENNY ; 4c
 	const JENNY1

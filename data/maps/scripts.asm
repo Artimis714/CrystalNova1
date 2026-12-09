@@ -499,7 +499,6 @@ INCLUDE "maps/CitrineFlorist.asm"
 INCLUDE "maps/CitrineMart.asm"
 INCLUDE "maps/MossIsle.asm"
 INCLUDE "maps/MossForest.asm"
-INCLUDE "maps/MossCave.asm"
 INCLUDE "maps/AgathasHouse.asm"
 INCLUDE "maps/GreenSea.asm"
 INCLUDE "maps/MossPokecenter.asm"
@@ -595,3 +594,6 @@ INCLUDE "maps/CeruleanCave1F.asm"
 
 SECTION "Cerulean Cave Map2", ROMX
 INCLUDE "maps/CeruleanCave2F.asm"
+
+SECTION "Moss Cave Map", ROMX
+INCLUDE "maps/MossCave.asm"

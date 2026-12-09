@@ -104,3 +104,7 @@
 	tilecoll WATER, WATER, WALL, WALL ; 67
 	tilecoll WATER, WATER, WALL, WALL ; 68
 	tilecoll WATER, WATER, WALL, WALL ; 69
+	tilecoll WATER, WATER, FLOOR, WATER ; 6a
+	tilecoll WATER, WATER, WATER, FLOOR ; 6b
+	tilecoll FLOOR, WATER, WATER, WATER ; 6c
+	tilecoll WATER, FLOOR, WATER, WATER ; 6d

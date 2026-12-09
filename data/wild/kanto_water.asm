@@ -286,6 +286,16 @@ KantoWaterWildMons:
 	db  4, TOTODILE,        1,  25
 	end_water_wildmons
 
+	def_water_wildmons TEMPEST_ISLE_CAVE1
+	db 4 percent
+	;  %, species,		min, max
+	db 24, SEEL,           20,  50
+	db 24, SHELLDER,       20,  50
+	db 24, CHINCHOU,       30,  60
+	db 24, LANTURN,        50,  75
+	db  4, CROCONAW,       35,  65
+	end_water_wildmons
+
 	def_water_wildmons TEMPEST_ISLE_CAVE2
 	db 4 percent
 	;  %, species,		min, max
