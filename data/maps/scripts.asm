@@ -542,8 +542,6 @@ INCLUDE "maps/ViridianCityGate.asm"
 
 SECTION "Map Scripts 36", ROMX
 
-INCLUDE "maps/CeruleanCave1F.asm"
-INCLUDE "maps/CeruleanCave2F.asm"
 INCLUDE "maps/CeruleanCave3F.asm"
 INCLUDE "maps/SeafoamCaveB1.asm"
 INCLUDE "maps/SeafoamCaveB2.asm"
@@ -591,3 +589,9 @@ INCLUDE "maps/BreakwaterLighthouseF3.asm"
 
 SECTION "BreakwaterLighthouse 4 Map", ROMX
 INCLUDE "maps/BreakwaterLighthouseF4.asm"
+
+SECTION "Cerulean Cave Map1", ROMX
+INCLUDE "maps/CeruleanCave1F.asm"
+
+SECTION "Cerulean Cave Map2", ROMX
+INCLUDE "maps/CeruleanCave2F.asm"

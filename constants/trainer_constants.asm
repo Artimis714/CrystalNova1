@@ -126,6 +126,7 @@ DEF KRIS EQU __trainer_class__
 	const JED
 	const MARC
 	const RICH
+	const EDWIN
 
 	trainerclass ERIKA ; 15
 	const ERIKA1
@@ -239,6 +240,7 @@ DEF KRIS EQU __trainer_class__
 	const ALLEN
 	const DARIN
 	const REMY
+	const ADRIAN
 
 	trainerclass COOLTRAINERF ; 1c
 	const GWEN
@@ -269,6 +271,7 @@ DEF KRIS EQU __trainer_class__
 	const ABBY
 	const PHOEBE
 	const NAOMI
+	const DAPHNE
 
 	trainerclass BEAUTY ; 1d
 	const VICTORIA
@@ -286,6 +289,7 @@ DEF KRIS EQU __trainer_class__
 	const PEARL1
 	const SIENNA
 	const HAZEL
+	const JOCELYN
 
 	trainerclass POKEMANIAC ; 1e
 	const LARRY
@@ -304,6 +308,7 @@ DEF KRIS EQU __trainer_class__
 	const BRENT4
 	const MILLER
 	const OSCAR
+	const MALCOM
 
 	trainerclass GRUNTM ; 1f
 	const GRUNTM_1
@@ -631,6 +636,7 @@ DEF KRIS EQU __trainer_class__
 	const TIFFANY4
 	const JADE
 	const POPPY
+	const FIONA
 
 	trainerclass CAMPER ; 36
 	const ROLAND
@@ -677,6 +683,7 @@ DEF KRIS EQU __trainer_class__
 	const REBECCA
 	const DORIS
 	const SASHA
+	const SYLVIA
 
 	trainerclass BOARDER ; 3a
 	const RONALD
@@ -782,6 +789,8 @@ DEF KRIS EQU __trainer_class__
 	trainerclass VET_M ; 49
 	const RONAN
 	const XAVIER
+	const GARETH
+	const TOBIAS
 
 	trainerclass VET_F ; 4a
 	const SUE
@@ -791,6 +800,7 @@ DEF KRIS EQU __trainer_class__
 	const YVETT
 	const LEONA
 	const ANIKA
+	const CELESTE
 	
 	trainerclass ARCHAEOLOGIST ; 4b
 	const GEOFF
