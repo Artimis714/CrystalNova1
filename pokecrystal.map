@@ -1,6 +1,6 @@
 SUMMARY:
 	ROM0: 16035 bytes used / 349 free
-	ROMX: 1861389 bytes used / 219379 free in 127 banks
+	ROMX: 1865958 bytes used / 214810 free in 127 banks
 	SRAM: 48192 bytes used / 17344 free in 8 banks
 	WRAM0: 4043 bytes used / 53 free
 	WRAMX: 22988 bytes used / 5684 free in 7 banks
@@ -3792,26 +3792,26 @@ ROMX bank #3:
 	         $7cc1 = KnowsMove.loop
 	         $7cca = KnowsMove.knows_move
 	         $7cd2 = KnowsMove.KnowsMoveText
-	SECTION: $7cd7-$7fd1 ($02fb bytes) ["Moss Cave Map"]
-	         $7cd7 = MossCave_MapScripts
-	         $7ce4 = MossCavePitScene
-	         $7ce5 = MossCaveNoopScene
-	         $7ce6 = MossCavePitCallback
-	         $7cf0 = MossCavePitCallback.Done
-	         $7cf1 = MossCavePitScript
-	         $7d09 = TrainerArchaeologistIvor
-	         $7d15 = TrainerArchaeologistIvor.Script
-	         $7d1d = TrainerHikerLandon
-	         $7d29 = TrainerHikerLandon.Script
-	         $7d31 = ArchaeologistIvorSeenText
-	         $7d69 = ArchaeologistIvorBeatenText
-	         $7d83 = ArchaeologistIvorAfterBattleText
-	         $7e73 = HikerLandonSeenText
-	         $7eb4 = HikerLandonBeatenText
-	         $7ed4 = HikerLandonAfterBattleText
-	         $7f96 = MossCave_MapEvents
-	EMPTY: $7fd2-$7fff ($002e bytes)
-	TOTAL EMPTY: $002e bytes
+	SECTION: $7cd7-$7fea ($0314 bytes) ["Tempest Cave Maps 2"]
+	         $7cd7 = TempestIsleCave2_MapScripts
+	         $7cd9 = TrainerBugCatcherKit
+	         $7ce5 = TrainerBugCatcherKit.Script
+	         $7ced = TrainerCooltrainerFTalia
+	         $7cf9 = TrainerCooltrainerFTalia.Script
+	         $7d01 = TrainerBlackbeltTaro
+	         $7d0d = TrainerBlackbeltTaro.Script
+	         $7d15 = BlackbeltTaroSeenText
+	         $7d52 = BlackbeltTaroBeatenText
+	         $7d69 = BlackbeltTaroAfterBattleText
+	         $7df8 = CooltrainerFTaliaSeenText
+	         $7e37 = CooltrainerFTaliaBeatenText
+	         $7e45 = CooltrainerFTaliaAfterBattleText
+	         $7ed5 = BugCatcherKitSeenText
+	         $7f17 = BugCatcherKitBeatenText
+	         $7f26 = BugCatcherKitAfterBattleText
+	         $7fa5 = TempestIsleCave2_MapEvents
+	EMPTY: $7feb-$7fff ($0015 bytes)
+	TOTAL EMPTY: $0015 bytes
 
 ROMX bank #4:
 	SECTION: $4000-$7ecc ($3ecd bytes) ["bank4"]
@@ -5724,16 +5724,22 @@ ROMX bank #6:
 	         $73a6 = TilesetPlayersRoomGFX
 	         $7866 = TilesetPlayersRoomMeta
 	         $7c66 = TilesetPlayersRoomColl
-	SECTION: $7d66-$7ee5 ($0180 bytes) ["Battle Weather Images"]
-	         $7d66 = RainWeatherImage
-	         $7d66 = WeatherImages
-	         $7da6 = SunWeatherImage
-	         $7de6 = SandstormWeatherImage
-	         $7e26 = HailWeatherImage
-	         $7e66 = SmogWeatherImage
-	         $7ea6 = MistWeatherImage
-	EMPTY: $7ee6-$7fff ($011a bytes)
-	TOTAL EMPTY: $011a bytes
+	SECTION: $7d66-$7f40 ($01db bytes) ["Tempest Cave Maps 1"]
+	         $7d66 = TempestIsleCave1_MapScripts
+	         $7d6b = TempestFlypointCallback
+	         $7d6f = TrainerHikerBram
+	         $7d7b = TrainerHikerBram.Script
+	         $7d83 = TrainerPicnickerFern
+	         $7d8f = TrainerPicnickerFern.Script
+	         $7d97 = PicnickerFernSeenText
+	         $7dd5 = PicnickerFernBeatenText
+	         $7de8 = PicnickerFernAfterBattleText
+	         $7e59 = HikerBramSeenText
+	         $7e8f = HikerBramBeatenText
+	         $7e9e = HikerBramAfterBattleText
+	         $7f08 = TempestIsleCave1_MapEvents
+	EMPTY: $7f41-$7fff ($00bf bytes)
+	TOTAL EMPTY: $00bf bytes
 
 ROMX bank #7:
 	SECTION: $4000-$430c ($030d bytes) ["Roofs"]
@@ -6771,50 +6777,26 @@ ROMX bank #9:
 	         $7c9a = Octazooka
 	         $7caf = Endure
 	         $7cb0 = Kurt_SelectQuantity_InterpretJoypad
-	SECTION: $7cb5-$7f97 ($02e3 bytes) ["Battle Core Extras"]
-	         $7cb5 = BattleSubtractHP
-	         $7cc0 = BattleSubtractHP.ok
-	         $7ce6 = BattleGetSixteenthMaxHP
-	         $7cf2 = BattleGetSixteenthMaxHP.ok
-	         $7cf3 = BattleGetEighthMaxHP
-	         $7cfd = BattleGetEighthMaxHP.end
-	         $7cfe = BattleGetQuarterMaxHP
-	         $7d0e = BattleGetQuarterMaxHP.end
-	         $7d0f = BattleGetHalfMaxHP
-	         $7d1b = BattleGetHalfMaxHP.end
-	         $7d1c = BattleGetMaxHP
-	         $7d27 = BattleGetMaxHP.ok
-	         $7d32 = GetHalfHP
-	         $7d3d = GetHalfHP.ok
-	         $7d4e = BattleCheckUserHasEnoughHP
-	         $7d59 = BattleCheckUserHasEnoughHP.ok
-	         $7d5f = ExtShowLinkBattleParticipantsAfterEnd
-	         $7d82 = ExtDisplayLinkBattleResult
-	         $7d9d = ExtDisplayLinkBattleResult.proceed
-	         $7db3 = ExtDisplayLinkBattleResult.win
-	         $7dbe = ExtDisplayLinkBattleResult.lose
-	         $7dc9 = ExtDisplayLinkBattleResult.store_result
-	         $7df4 = ExtDisplayLinkBattleResult.mobile
-	         $7dfd = ExtDisplayLinkBattleResult.YouWin
-	         $7e05 = ExtDisplayLinkBattleResult.YouLose
-	         $7e0e = ExtDisplayLinkBattleResult.Draw
-	         $7e15 = ExtDisplayLinkBattleResult.Mobile_InvalidBattle
-	         $7e27 = ExtDisplayLinkBattleResult.InvalidBattle
-	         $7e36 = Ext_DisplayLinkRecord
-	         $7e5f = ExtReadAndPrintLinkBattleRecord
-	         $7e70 = ExtReadAndPrintLinkBattleRecord.loop
-	         $7ec9 = ExtReadAndPrintLinkBattleRecord.PrintFormatString
-	         $7ecf = ExtReadAndPrintLinkBattleRecord.next
-	         $7ee0 = ExtReadAndPrintLinkBattleRecord.PrintBattleRecord
-	         $7f2a = ExtReadAndPrintLinkBattleRecord.quit
-	         $7f2b = ExtReadAndPrintLinkBattleRecord.PrintZerosIfNoSaveFileExists
-	         $7f38 = ExtReadAndPrintLinkBattleRecord.Scores
-	         $7f47 = ExtReadAndPrintLinkBattleRecord.Format
-	         $7f64 = ExtReadAndPrintLinkBattleRecord.Record
-	         $7f6e = ExtReadAndPrintLinkBattleRecord.Result
-	         $7f83 = ExtReadAndPrintLinkBattleRecord.Total
-	EMPTY: $7f98-$7fff ($0068 bytes)
-	TOTAL EMPTY: $0068 bytes
+	SECTION: $7cb5-$7faf ($02fb bytes) ["Moss Cave Map"]
+	         $7cb5 = MossCave_MapScripts
+	         $7cc2 = MossCavePitScene
+	         $7cc3 = MossCaveNoopScene
+	         $7cc4 = MossCavePitCallback
+	         $7cce = MossCavePitCallback.Done
+	         $7ccf = MossCavePitScript
+	         $7ce7 = TrainerArchaeologistIvor
+	         $7cf3 = TrainerArchaeologistIvor.Script
+	         $7cfb = TrainerHikerLandon
+	         $7d07 = TrainerHikerLandon.Script
+	         $7d0f = ArchaeologistIvorSeenText
+	         $7d47 = ArchaeologistIvorBeatenText
+	         $7d61 = ArchaeologistIvorAfterBattleText
+	         $7e51 = HikerLandonSeenText
+	         $7e92 = HikerLandonBeatenText
+	         $7eb2 = HikerLandonAfterBattleText
+	         $7f74 = MossCave_MapEvents
+	EMPTY: $7fb0-$7fff ($0050 bytes)
+	TOTAL EMPTY: $0050 bytes
 
 ROMX bank #10:
 	SECTION: $4000-$6026 ($2027 bytes) ["bankA"]
@@ -7359,8 +7341,16 @@ ROMX bank #10:
 	         $7d0b = GoldenrodHappinessRaterPokefanMText
 	         $7d8f = GoldenrodHappinessRaterTwinText
 	         $7df8 = GoldenrodHappinessRater_MapEvents
-	EMPTY: $7e3e-$7fff ($01c2 bytes)
-	TOTAL EMPTY: $01c2 bytes
+	SECTION: $7e3e-$7fbd ($0180 bytes) ["Battle Weather Images"]
+	         $7e3e = RainWeatherImage
+	         $7e3e = WeatherImages
+	         $7e7e = SunWeatherImage
+	         $7ebe = SandstormWeatherImage
+	         $7efe = HailWeatherImage
+	         $7f3e = SmogWeatherImage
+	         $7f7e = MistWeatherImage
+	EMPTY: $7fbe-$7fff ($0042 bytes)
+	TOTAL EMPTY: $0042 bytes
 
 ROMX bank #11:
 	SECTION: $4000-$7594 ($3595 bytes) ["bankB"]
@@ -10643,37 +10633,41 @@ ROMX bank #16:
 	         $7749 = CamperDaleGhostGhostBeatenText
 	         $775b = CamperDaleGhostGhostAfterBattleText
 	         $77f9 = GoldenrodArchivesBF2_MapEvents
-	SECTION: $7845-$7e08 ($05c4 bytes) ["Map CinabarVolcano1"]
-	         $7845 = CinnabarVolcano1F_MapScripts
-	         $7847 = TrainerVolcanoMartin
-	         $7853 = TrainerVolcanoMartin.Script
-	         $785b = TrainerVolcanoLucas
-	         $7867 = TrainerVolcanoLucas.Script
-	         $786f = TrainerVolcanoAl
-	         $787b = TrainerVolcanoAl.Script
-	         $7883 = TrainerVolcanoClara
-	         $788f = TrainerVolcanoClara.Script
-	         $7897 = TrainerVolcanoZelda
-	         $78a3 = TrainerVolcanoZelda.Script
-	         $78ab = VolcanoHiddenRock
-	         $78ae = VolcanoMartinSeenText
-	         $78ef = VolcanoMartinBeatenText
-	         $790b = VolcanoMartinAfterBattleText
-	         $79a4 = VolcanoLucasSeenText
-	         $7a01 = VolcanoLucasBeatenText
-	         $7a1c = VolcanoLucasAfterBattleText
-	         $7a9f = VolcanoAlSeenText
-	         $7af5 = VolcanoAlBeatenText
-	         $7b11 = VolcanoAlAfterBattleText
-	         $7b8f = VolcanoClaraSeenText
-	         $7be6 = VolcanoClaraBeatenText
-	         $7c03 = VolcanoClaraAfterBattleText
-	         $7c8e = VolcanoZeldaSeenText
-	         $7ce8 = VolcanoZeldaBeatenText
-	         $7d06 = VolcanoZeldaAfterBattleText
-	         $7d9c = CinnabarVolcano1F_MapEvents
-	EMPTY: $7e09-$7fff ($01f7 bytes)
-	TOTAL EMPTY: $01f7 bytes
+	SECTION: $7845-$7f94 ($0750 bytes) ["Tempest Cave Maps 3"]
+	         $7845 = TempestIsleCave3_MapScripts
+	         $7847 = TrainerArchaeologistPetra
+	         $7853 = TrainerArchaeologistPetra.Script
+	         $785b = TrainerMediumIone
+	         $7867 = TrainerMediumIone.Script
+	         $786f = TrainerVetfMara
+	         $787b = TrainerVetfMara.Script
+	         $7883 = TrainerCooltrainerFElara
+	         $788f = TrainerCooltrainerFElara.Script
+	         $7897 = TrainerGuitaristJett
+	         $78a3 = TrainerGuitaristJett.Script
+	         $78ab = TrainerScientistOrin
+	         $78b7 = TrainerScientistOrin.Script
+	         $78bf = ScientistOrinSeenText
+	         $7916 = ScientistOrinBeatenText
+	         $7924 = ScientistOrinAfterBattleText
+	         $79da = GuitaristJettSeenText
+	         $7a0e = GuitaristJettBeatenText
+	         $7a24 = GuitaristJettAfterBattleText
+	         $7abe = CooltrainerFElaraSeenText
+	         $7b1a = CooltrainerFElaraBeatenText
+	         $7b29 = CooltrainerFElaraAfterBattleText
+	         $7bc3 = VetfMaraSeenText
+	         $7c09 = VetfMaraBeatenText
+	         $7c19 = VetfMaraAfterBattleText
+	         $7cde = MediumIoneSeenText
+	         $7d1e = MediumIoneBeatenText
+	         $7d28 = MediumIoneAfterBattleText
+	         $7dcf = ArchaeologistPetraSeenText
+	         $7e21 = ArchaeologistPetraBeatenText
+	         $7e2f = ArchaeologistPetraAfterBattleText
+	         $7f00 = TempestIsleCave3_MapEvents
+	EMPTY: $7f95-$7fff ($006b bytes)
+	TOTAL EMPTY: $006b bytes
 
 ROMX bank #17:
 	SECTION: $4000-$4a1b ($0a1c bytes) ["bank11"]
@@ -11744,36 +11738,37 @@ ROMX bank #18:
 	         $77ae = Music_VastPoniCanyon_Ch4_Bar27_28
 	         $77ff = Music_VastPoniCanyon_Ch4_Bar2
 	         $7810 = Music_VastPoniCanyon_Ch4_Bar27
-	SECTION: $7821-$7dca ($05aa bytes) ["BreakwaterLighthouse 3 Map"]
-	         $7821 = BreakwaterLighthouseF3_MapScripts
-	         $7823 = TrainerVetFAnika
-	         $782f = TrainerVetFAnika.Script
-	         $7837 = TrainerPokefanFChloe
-	         $7843 = TrainerPokefanFChloe.Script
-	         $784b = TrainerMediumSasha
-	         $7857 = TrainerMediumSasha.Script
-	         $785f = TrainerPicnickerPoppy
-	         $786b = TrainerPicnickerPoppy.Script
-	         $7873 = TrainerTeacherImelda
-	         $787f = TrainerTeacherImelda.Script
-	         $7887 = TeacherImeldaSeenText
-	         $78cd = TeacherImeldaBeatenText
-	         $78f8 = TeacherImeldaAfterBattleText
-	         $7970 = PicnickerPoppySeenText
-	         $79ca = PicnickerPoppyBeatenText
-	         $79ed = PicnickerPoppyAfterBattleText
-	         $7a6b = MediumSashaSeenText
-	         $7abf = MediumSashaBeatenText
-	         $7ae2 = MediumSashaAfterBattleText
-	         $7b82 = PokefanFChloeSeenText
-	         $7bca = PokefanFChloeBeatenText
-	         $7be8 = PokefanFChloeAfterBattleText
-	         $7c74 = VetFAnikaSeenText
-	         $7cc1 = VetFAnikaBeatenText
-	         $7ce4 = VetFAnikaAfterBattleText
-	         $7d66 = BreakwaterLighthouseF3_MapEvents
-	EMPTY: $7dcb-$7fff ($0235 bytes)
-	TOTAL EMPTY: $0235 bytes
+	SECTION: $7821-$7de4 ($05c4 bytes) ["Map CinabarVolcano1"]
+	         $7821 = CinnabarVolcano1F_MapScripts
+	         $7823 = TrainerVolcanoMartin
+	         $782f = TrainerVolcanoMartin.Script
+	         $7837 = TrainerVolcanoLucas
+	         $7843 = TrainerVolcanoLucas.Script
+	         $784b = TrainerVolcanoAl
+	         $7857 = TrainerVolcanoAl.Script
+	         $785f = TrainerVolcanoClara
+	         $786b = TrainerVolcanoClara.Script
+	         $7873 = TrainerVolcanoZelda
+	         $787f = TrainerVolcanoZelda.Script
+	         $7887 = VolcanoHiddenRock
+	         $788a = VolcanoMartinSeenText
+	         $78cb = VolcanoMartinBeatenText
+	         $78e7 = VolcanoMartinAfterBattleText
+	         $7980 = VolcanoLucasSeenText
+	         $79dd = VolcanoLucasBeatenText
+	         $79f8 = VolcanoLucasAfterBattleText
+	         $7a7b = VolcanoAlSeenText
+	         $7ad1 = VolcanoAlBeatenText
+	         $7aed = VolcanoAlAfterBattleText
+	         $7b6b = VolcanoClaraSeenText
+	         $7bc2 = VolcanoClaraBeatenText
+	         $7bdf = VolcanoClaraAfterBattleText
+	         $7c6a = VolcanoZeldaSeenText
+	         $7cc4 = VolcanoZeldaBeatenText
+	         $7ce2 = VolcanoZeldaAfterBattleText
+	         $7d78 = CinnabarVolcano1F_MapEvents
+	EMPTY: $7de5-$7fff ($021b bytes)
+	TOTAL EMPTY: $021b bytes
 
 ROMX bank #19:
 	SECTION: $4000-$51ca ($11cb bytes) ["bank13"]
@@ -12269,43 +12264,41 @@ ROMX bank #19:
 	         $7497 = GetCaughtGender
 	         $74ac = GetCaughtGender.male
 	         $74af = GetCaughtGender.genderless
-	SECTION: $74b2-$7a4c ($059b bytes) ["Additional Trainers"]
-	         $74b2 = VetMPic
-	         $7609 = VetFPic
-	         $7768 = ArchaeologistPic
-	         $78fa = OfficerJennyPic
-	SECTION: $7a4d-$7fb0 ($0564 bytes) ["BreakwaterLighthouse 2 Map"]
-	         $7a4d = BreakwaterLighthouseF2_MapScripts
-	         $7a4f = Route25HiddenPotion
-	         $7a52 = Route25Protein
-	         $7a54 = TrainerBirdKeeperMilo
-	         $7a60 = TrainerBirdKeeperMilo.Script
-	         $7a68 = TrainerPokemaniacOscar
-	         $7a74 = TrainerPokemaniacOscar.Script
-	         $7a7c = TrainerCooltrainermRemy
-	         $7a88 = TrainerCooltrainermRemy.Script
-	         $7a90 = TrainerGentlemanWyatt
-	         $7a9c = TrainerGentlemanWyatt.Script
-	         $7aa4 = TrainerGuitaristFelix
-	         $7ab0 = TrainerGuitaristFelix.Script
-	         $7ab8 = GuitaristFelixSeenText
-	         $7afb = GuitaristFelixBeatenText
-	         $7b1e = GuitaristFelixAfterBattleText
-	         $7b91 = GentlemanWyattSeenText
-	         $7bd6 = GentlemanWyattBeatenText
-	         $7bf6 = GentlemanWyattAfterBattleText
-	         $7c78 = CooltrainermRemySeenText
-	         $7cce = CooltrainermRemyBeatenText
-	         $7cf0 = CooltrainermRemyAfterBattleText
-	         $7d73 = PokemaniacOscarSeenText
-	         $7db4 = PokemaniacOscarBeatenText
-	         $7dd8 = PokemaniacOscarAfterBattleText
-	         $7e51 = BirdKeeperMiloSeenText
-	         $7ea1 = BirdKeeperMiloBeatenText
-	         $7ec3 = BirdKeeperMiloAfterBattleText
-	         $7f3a = BreakwaterLighthouseF2_MapEvents
-	EMPTY: $7fb1-$7fff ($004f bytes)
-	TOTAL EMPTY: $004f bytes
+	SECTION: $74b2-$7a5b ($05aa bytes) ["BreakwaterLighthouse 3 Map"]
+	         $74b2 = BreakwaterLighthouseF3_MapScripts
+	         $74b4 = TrainerVetFAnika
+	         $74c0 = TrainerVetFAnika.Script
+	         $74c8 = TrainerPokefanFChloe
+	         $74d4 = TrainerPokefanFChloe.Script
+	         $74dc = TrainerMediumSasha
+	         $74e8 = TrainerMediumSasha.Script
+	         $74f0 = TrainerPicnickerPoppy
+	         $74fc = TrainerPicnickerPoppy.Script
+	         $7504 = TrainerTeacherImelda
+	         $7510 = TrainerTeacherImelda.Script
+	         $7518 = TeacherImeldaSeenText
+	         $755e = TeacherImeldaBeatenText
+	         $7589 = TeacherImeldaAfterBattleText
+	         $7601 = PicnickerPoppySeenText
+	         $765b = PicnickerPoppyBeatenText
+	         $767e = PicnickerPoppyAfterBattleText
+	         $76fc = MediumSashaSeenText
+	         $7750 = MediumSashaBeatenText
+	         $7773 = MediumSashaAfterBattleText
+	         $7813 = PokefanFChloeSeenText
+	         $785b = PokefanFChloeBeatenText
+	         $7879 = PokefanFChloeAfterBattleText
+	         $7905 = VetFAnikaSeenText
+	         $7952 = VetFAnikaBeatenText
+	         $7975 = VetFAnikaAfterBattleText
+	         $79f7 = BreakwaterLighthouseF3_MapEvents
+	SECTION: $7a5c-$7ff6 ($059b bytes) ["Additional Trainers"]
+	         $7a5c = VetMPic
+	         $7bb3 = VetFPic
+	         $7d12 = ArchaeologistPic
+	         $7ea4 = OfficerJennyPic
+	EMPTY: $7ff7-$7fff ($0009 bytes)
+	TOTAL EMPTY: $0009 bytes
 
 ROMX bank #20:
 	SECTION: $4000-$7f35 ($3f36 bytes) ["bank14"]
@@ -13017,8 +13010,50 @@ ROMX bank #21:
 	         $7ad9 = GoldenrodGameCornerPokefanM2Text
 	         $7b56 = GoldenrodGameCornerLeftTheirDrinkText
 	         $7b82 = GoldenrodGameCorner_MapEvents
-	EMPTY: $7cbc-$7fff ($0344 bytes)
-	TOTAL EMPTY: $0344 bytes
+	SECTION: $7cbc-$7f9e ($02e3 bytes) ["Battle Core Extras"]
+	         $7cbc = BattleSubtractHP
+	         $7cc7 = BattleSubtractHP.ok
+	         $7ced = BattleGetSixteenthMaxHP
+	         $7cf9 = BattleGetSixteenthMaxHP.ok
+	         $7cfa = BattleGetEighthMaxHP
+	         $7d04 = BattleGetEighthMaxHP.end
+	         $7d05 = BattleGetQuarterMaxHP
+	         $7d15 = BattleGetQuarterMaxHP.end
+	         $7d16 = BattleGetHalfMaxHP
+	         $7d22 = BattleGetHalfMaxHP.end
+	         $7d23 = BattleGetMaxHP
+	         $7d2e = BattleGetMaxHP.ok
+	         $7d39 = GetHalfHP
+	         $7d44 = GetHalfHP.ok
+	         $7d55 = BattleCheckUserHasEnoughHP
+	         $7d60 = BattleCheckUserHasEnoughHP.ok
+	         $7d66 = ExtShowLinkBattleParticipantsAfterEnd
+	         $7d89 = ExtDisplayLinkBattleResult
+	         $7da4 = ExtDisplayLinkBattleResult.proceed
+	         $7dba = ExtDisplayLinkBattleResult.win
+	         $7dc5 = ExtDisplayLinkBattleResult.lose
+	         $7dd0 = ExtDisplayLinkBattleResult.store_result
+	         $7dfb = ExtDisplayLinkBattleResult.mobile
+	         $7e04 = ExtDisplayLinkBattleResult.YouWin
+	         $7e0c = ExtDisplayLinkBattleResult.YouLose
+	         $7e15 = ExtDisplayLinkBattleResult.Draw
+	         $7e1c = ExtDisplayLinkBattleResult.Mobile_InvalidBattle
+	         $7e2e = ExtDisplayLinkBattleResult.InvalidBattle
+	         $7e3d = Ext_DisplayLinkRecord
+	         $7e66 = ExtReadAndPrintLinkBattleRecord
+	         $7e77 = ExtReadAndPrintLinkBattleRecord.loop
+	         $7ed0 = ExtReadAndPrintLinkBattleRecord.PrintFormatString
+	         $7ed6 = ExtReadAndPrintLinkBattleRecord.next
+	         $7ee7 = ExtReadAndPrintLinkBattleRecord.PrintBattleRecord
+	         $7f31 = ExtReadAndPrintLinkBattleRecord.quit
+	         $7f32 = ExtReadAndPrintLinkBattleRecord.PrintZerosIfNoSaveFileExists
+	         $7f3f = ExtReadAndPrintLinkBattleRecord.Scores
+	         $7f4e = ExtReadAndPrintLinkBattleRecord.Format
+	         $7f6b = ExtReadAndPrintLinkBattleRecord.Record
+	         $7f75 = ExtReadAndPrintLinkBattleRecord.Result
+	         $7f8a = ExtReadAndPrintLinkBattleRecord.Total
+	EMPTY: $7f9f-$7fff ($0061 bytes)
+	TOTAL EMPTY: $0061 bytes
 
 ROMX bank #22:
 	SECTION: $4000-$7f76 ($3f77 bytes) ["Map Scripts 2"]
@@ -14081,31 +14116,31 @@ ROMX bank #24:
 	         $7782 = BugCatcherWayneBeatenText
 	         $77a2 = BugCatcherWayneAfterBattleText
 	         $7818 = IlexForest_MapEvents
-	SECTION: $78e2-$7dfa ($0519 bytes) ["Auto Weather"]
-	         $78e2 = GetAutomaticBattleWeather
-	         $7906 = GetAutomaticBattleWeather.day
-	         $790a = GetAutomaticBattleWeather.nite
-	         $790c = GetAutomaticBattleWeather.time_ready
-	         $7917 = GetAutomaticBattleWeather.loop
-	         $792b = GetAutomaticBattleWeather.get_weather
-	         $7930 = GetAutomaticBattleWeather.wrong_group
-	         $7936 = GetAutomaticBattleWeather.wrong_map
-	         $793b = AutomaticWeatherMaps
-	         $7b58 = RainWeatherTypeModifier
-	         $7b68 = RainWeatherTypeModifier.gotmon
-	         $7b71 = RainWeatherTypeModifier.CheckRainType
-	         $7b92 = RainWeatherTypeModifier.AddModifier
-	         $7b9a = RainWeatherTypeModifier.SubtractModifier
-	         $7ba2 = SunWeatherTypeModifier
-	         $7bb2 = SunWeatherTypeModifier.gotmon
-	         $7bbb = SunWeatherTypeModifier.CheckSunType
-	         $7bdc = SunWeatherTypeModifier.AddModifier
-	         $7be4 = SunWeatherTypeModifier.SubtractModifier
-	         $7bec = GetSquareRoot
-	         $7bf1 = GetSquareRoot.loop
-	         $7bfd = GetSquareRoot.Squares
-	EMPTY: $7dfb-$7fff ($0205 bytes)
-	TOTAL EMPTY: $0205 bytes
+	SECTION: $78e2-$7e53 ($0572 bytes) ["Tempest Cave Maps 4"]
+	         $78e2 = TempestIsleCave4_MapScripts
+	         $78e4 = TrainerVetmDorian
+	         $78f0 = TrainerVetmDorian.Script
+	         $78f8 = TrainerHikerGarrick
+	         $7904 = TrainerHikerGarrick.Script
+	         $790c = TrainerVetfSable
+	         $7918 = TrainerVetfSable.Script
+	         $7920 = TrainerCooltrainerFNessa
+	         $792c = TrainerCooltrainerFNessa.Script
+	         $7934 = CooltrainerFNessaSeenText
+	         $7978 = CooltrainerFNessaBeatenText
+	         $7997 = VetfSableSeenText
+	         $79cf = VetfSableBeatenText
+	         $79dd = VetfSableAfterBattleText
+	         $7ab6 = HikerGarrickSeenText
+	         $7af0 = HikerGarrickBeatenText
+	         $7b04 = HikerGarrickAfterBattleText
+	         $7bcb = VetmDorianSeenText
+	         $7c04 = VetmDorianBeatenText
+	         $7c17 = VetmDorianAfterBattleText
+	         $7d1a = CooltrainerFNessaAfterBattleText
+	         $7df2 = TempestIsleCave4_MapEvents
+	EMPTY: $7e54-$7fff ($01ac bytes)
+	TOTAL EMPTY: $01ac bytes
 
 ROMX bank #25:
 	SECTION: $4000-$7307 ($3308 bytes) ["Crystal Phone Text"]
@@ -14252,72 +14287,61 @@ ROMX bank #25:
 	         $7281 = ErinHangUpText
 	         $7294 = ErinWorkingHardText
 	         $72d5 = ErinComeBattleText
-	SECTION: $7308-$77ea ($04e3 bytes) ["Map CinabarVolcano2"]
-	         $7308 = CinnabarVolcano2F_MapScripts
-	         $730a = TrainerVolcanoFelix
-	         $7316 = TrainerVolcanoFelix.Script
-	         $731e = TrainerVolcanoCane
-	         $732a = TrainerVolcanoCane.Script
-	         $7332 = TrainerVolcanoBianca
-	         $733e = TrainerVolcanoBianca.Script
-	         $7346 = TrainerVolcanoYvett
-	         $7352 = TrainerVolcanoYvett.Script
-	         $735a = VolcanoFelixSeenText
-	         $73ae = VolcanoFelixBeatenText
-	         $73be = VolcanoFelixAfterBattleText
-	         $7478 = VolcanoCaneSeenText
-	         $74ca = VolcanoCaneBeatenText
-	         $74d8 = VolcanoCaneAfterBattleText
-	         $755a = VolcanoBiancaSeenText
-	         $75b9 = VolcanoBiancaBeatenText
-	         $75cf = VolcanoBiancaAfterBattleText
-	         $7682 = VolcanoYvettSeenText
-	         $76da = VolcanoYvettBeatenText
-	         $76f3 = VolcanoYvettAfterBattleText
-	         $778e = CinnabarVolcano2F_MapEvents
-	SECTION: $77eb-$7c94 ($04aa bytes) ["BreakwaterLighthouse 4 Map"]
-	         $77eb = BreakwaterLighthouseF4_MapScripts
-	         $77ed = TrainerSchoolboyDudley
-	         $77f9 = TrainerSchoolboyDudley.Script
-	         $7801 = TrainerLassEllen
-	         $780d = TrainerLassEllen.Script
-	         $7815 = TrainerSchoolboyJoe
-	         $7821 = TrainerSchoolboyJoe.Script
-	         $7829 = TrainerLassLaura
-	         $7835 = TrainerLassLaura.Script
-	         $783d = TrainerCamperLloyd
-	         $7849 = TrainerCamperLloyd.Script
-	         $7851 = TrainerLassShannon
-	         $785d = TrainerLassShannon.Script
-	         $7865 = TrainerSupernerdPat
-	         $7871 = TrainerSupernerdPat.Script
-	         $7879 = TrainerCooltrainermKevin
-	         $7894 = TrainerCooltrainermKevin.AfterNuggetBridge
-	         $78a7 = TrainerCooltrainermKevin.AfterBattle
-	         $78ab = TrainerCooltrainermKevin.NoRoomForNugget
-	         $78ad = SchoolboyDudleySeenText
-	         $7902 = SchoolboyDudleyBeatenText
-	         $7915 = SchoolboyDudleyAfterBattleText
-	         $7938 = LassEllenSeenText
-	         $7955 = LassEllenBeatenText
-	         $7968 = SchoolboyJoeSeenText
-	         $7986 = SchoolboyJoeBeatenText
-	         $7999 = LassLauraSeenText
-	         $79b3 = LassLauraBeatenText
-	         $79c0 = CamperLloydSeenText
-	         $79de = CamperLloydBeatenText
-	         $79ef = LassShannonSeenText
-	         $7a1f = LassShannonBeatenText
-	         $7a2f = SupernerdPatSeenText
-	         $7ab2 = SupernerdPatBeatenText
-	         $7acb = SupernerdPatAfterBattleText
-	         $7aec = CooltrainermKevinNuggetText
-	         $7b4e = CooltrainermKevinSeenText
-	         $7bae = CooltrainermKevinBeatenText
-	         $7bd1 = CooltrainermKevinAfterBattleText
-	         $7c18 = BreakwaterLighthouseF4_MapEvents
-	EMPTY: $7c95-$7fff ($036b bytes)
-	TOTAL EMPTY: $036b bytes
+	SECTION: $7308-$786b ($0564 bytes) ["BreakwaterLighthouse 2 Map"]
+	         $7308 = BreakwaterLighthouseF2_MapScripts
+	         $730a = Route25HiddenPotion
+	         $730d = Route25Protein
+	         $730f = TrainerBirdKeeperMilo
+	         $731b = TrainerBirdKeeperMilo.Script
+	         $7323 = TrainerPokemaniacOscar
+	         $732f = TrainerPokemaniacOscar.Script
+	         $7337 = TrainerCooltrainermRemy
+	         $7343 = TrainerCooltrainermRemy.Script
+	         $734b = TrainerGentlemanWyatt
+	         $7357 = TrainerGentlemanWyatt.Script
+	         $735f = TrainerGuitaristFelix
+	         $736b = TrainerGuitaristFelix.Script
+	         $7373 = GuitaristFelixSeenText
+	         $73b6 = GuitaristFelixBeatenText
+	         $73d9 = GuitaristFelixAfterBattleText
+	         $744c = GentlemanWyattSeenText
+	         $7491 = GentlemanWyattBeatenText
+	         $74b1 = GentlemanWyattAfterBattleText
+	         $7533 = CooltrainermRemySeenText
+	         $7589 = CooltrainermRemyBeatenText
+	         $75ab = CooltrainermRemyAfterBattleText
+	         $762e = PokemaniacOscarSeenText
+	         $766f = PokemaniacOscarBeatenText
+	         $7693 = PokemaniacOscarAfterBattleText
+	         $770c = BirdKeeperMiloSeenText
+	         $775c = BirdKeeperMiloBeatenText
+	         $777e = BirdKeeperMiloAfterBattleText
+	         $77f5 = BreakwaterLighthouseF2_MapEvents
+	SECTION: $786c-$7d84 ($0519 bytes) ["Auto Weather"]
+	         $786c = GetAutomaticBattleWeather
+	         $7890 = GetAutomaticBattleWeather.day
+	         $7894 = GetAutomaticBattleWeather.nite
+	         $7896 = GetAutomaticBattleWeather.time_ready
+	         $78a1 = GetAutomaticBattleWeather.loop
+	         $78b5 = GetAutomaticBattleWeather.get_weather
+	         $78ba = GetAutomaticBattleWeather.wrong_group
+	         $78c0 = GetAutomaticBattleWeather.wrong_map
+	         $78c5 = AutomaticWeatherMaps
+	         $7ae2 = RainWeatherTypeModifier
+	         $7af2 = RainWeatherTypeModifier.gotmon
+	         $7afb = RainWeatherTypeModifier.CheckRainType
+	         $7b1c = RainWeatherTypeModifier.AddModifier
+	         $7b24 = RainWeatherTypeModifier.SubtractModifier
+	         $7b2c = SunWeatherTypeModifier
+	         $7b3c = SunWeatherTypeModifier.gotmon
+	         $7b45 = SunWeatherTypeModifier.CheckSunType
+	         $7b66 = SunWeatherTypeModifier.AddModifier
+	         $7b6e = SunWeatherTypeModifier.SubtractModifier
+	         $7b76 = GetSquareRoot
+	         $7b7b = GetSquareRoot.loop
+	         $7b87 = GetSquareRoot.Squares
+	EMPTY: $7d85-$7fff ($027b bytes)
+	TOTAL EMPTY: $027b bytes
 
 ROMX bank #26:
 	SECTION: $4000-$790e ($390f bytes) ["Map Scripts 5"]
@@ -14671,36 +14695,31 @@ ROMX bank #26:
 	         $77b8 = Route36NationalParkGateOfficer1WellHoldPrizeText
 	         $7827 = Route36NationalParkGateOfficer1HeresThePrizeText
 	         $7854 = Route36NationalParkGate_MapEvents
-	SECTION: $790f-$7daa ($049c bytes) ["Cerulean Cave Map2"]
-	         $790f = CeruleanCave2F_MapScripts
-	         $7911 = TrainerVetmTobias
-	         $791d = TrainerVetmTobias.Script
-	         $7925 = TrainerCooltrainermAdrian
-	         $7931 = TrainerCooltrainermAdrian.Script
-	         $7939 = TrainerCooltrainerfDaphne
-	         $7945 = TrainerCooltrainerfDaphne.Script
-	         $794d = TrainerPicnickerFiona
-	         $7959 = TrainerPicnickerFiona.Script
-	         $7961 = TrainerBeautyJocelyn
-	         $796d = TrainerBeautyJocelyn.Script
-	         $7975 = VetmTobiasSeenText
-	         $79a7 = VetmTobiasBeatenText
-	         $79b9 = VetmTobiasAfterBattleText
-	         $7a5a = CooltrainermAdrianSeenText
-	         $7a7c = CooltrainermAdrianBeatenText
-	         $7a90 = CooltrainermAdrianAfterBattleText
-	         $7b09 = CooltrainerfDaphneSeenText
-	         $7b2b = CooltrainerfDaphneBeatenText
-	         $7b3c = CooltrainerfDaphneAfterBattleText
-	         $7bc2 = PicnickerFionaSeenText
-	         $7be8 = PicnickerFionaBeatenText
-	         $7bfb = PicnickerFionaAfterBattleText
-	         $7c85 = BeautyJocelynSeenText
-	         $7ca9 = BeautyJocelynBeatenText
-	         $7cbb = BeautyJocelynAfterBattleText
-	         $7d3c = CeruleanCave2F_MapEvents
-	EMPTY: $7dab-$7fff ($0255 bytes)
-	TOTAL EMPTY: $0255 bytes
+	SECTION: $790f-$7df1 ($04e3 bytes) ["Map CinabarVolcano2"]
+	         $790f = CinnabarVolcano2F_MapScripts
+	         $7911 = TrainerVolcanoFelix
+	         $791d = TrainerVolcanoFelix.Script
+	         $7925 = TrainerVolcanoCane
+	         $7931 = TrainerVolcanoCane.Script
+	         $7939 = TrainerVolcanoBianca
+	         $7945 = TrainerVolcanoBianca.Script
+	         $794d = TrainerVolcanoYvett
+	         $7959 = TrainerVolcanoYvett.Script
+	         $7961 = VolcanoFelixSeenText
+	         $79b5 = VolcanoFelixBeatenText
+	         $79c5 = VolcanoFelixAfterBattleText
+	         $7a7f = VolcanoCaneSeenText
+	         $7ad1 = VolcanoCaneBeatenText
+	         $7adf = VolcanoCaneAfterBattleText
+	         $7b61 = VolcanoBiancaSeenText
+	         $7bc0 = VolcanoBiancaBeatenText
+	         $7bd6 = VolcanoBiancaAfterBattleText
+	         $7c89 = VolcanoYvettSeenText
+	         $7ce1 = VolcanoYvettBeatenText
+	         $7cfa = VolcanoYvettAfterBattleText
+	         $7d95 = CinnabarVolcano2F_MapEvents
+	EMPTY: $7df2-$7fff ($020e bytes)
+	TOTAL EMPTY: $020e bytes
 
 ROMX bank #27:
 	SECTION: $4000-$7c2d ($3c2e bytes) ["Map Scripts 6"]
@@ -16252,31 +16271,49 @@ ROMX bank #30:
 	         $7948 = CianwoodPhotoStudioSignText
 	         $7983 = CianwoodPokeSeerSignText
 	         $7995 = CianwoodCity_MapEvents
-	SECTION: $7aa3-$7f1c ($047a bytes) ["Map CinabarVolcano3"]
-	         $7aa3 = CinnabarVolcano3F_MapScripts
-	         $7aa5 = TrainerVolcanoQuincy
-	         $7ab1 = TrainerVolcanoQuincy.Script
-	         $7ab9 = TrainerVolcanoDan
-	         $7ac5 = TrainerVolcanoDan.Script
-	         $7acd = TrainerVolcanoAbby
-	         $7ad9 = TrainerVolcanoAbby.Script
-	         $7ae1 = TrainerVolcanoLeona
-	         $7aed = TrainerVolcanoLeona.Script
-	         $7af5 = VolcanoQuincySeenText
-	         $7b3d = VolcanoQuincyBeatenText
-	         $7b4b = VolcanoQuincyAfterBattleText
-	         $7bde = VolcanoDanSeenText
-	         $7c1d = VolcanoDanBeatenText
-	         $7c39 = VolcanoDanAfterBattleText
-	         $7cce = VolcanoAbbySeenText
-	         $7d2a = VolcanoAbbyBeatenText
-	         $7d37 = VolcanoAbbyAfterBattleText
-	         $7dc9 = VolcanoLeonaSeenText
-	         $7e21 = VolcanoLeonaBeatenText
-	         $7e34 = VolcanoLeonaAfterBattleText
-	         $7eca = CinnabarVolcano3F_MapEvents
-	EMPTY: $7f1d-$7fff ($00e3 bytes)
-	TOTAL EMPTY: $00e3 bytes
+	SECTION: $7aa3-$7f4c ($04aa bytes) ["BreakwaterLighthouse 4 Map"]
+	         $7aa3 = BreakwaterLighthouseF4_MapScripts
+	         $7aa5 = TrainerSchoolboyDudley
+	         $7ab1 = TrainerSchoolboyDudley.Script
+	         $7ab9 = TrainerLassEllen
+	         $7ac5 = TrainerLassEllen.Script
+	         $7acd = TrainerSchoolboyJoe
+	         $7ad9 = TrainerSchoolboyJoe.Script
+	         $7ae1 = TrainerLassLaura
+	         $7aed = TrainerLassLaura.Script
+	         $7af5 = TrainerCamperLloyd
+	         $7b01 = TrainerCamperLloyd.Script
+	         $7b09 = TrainerLassShannon
+	         $7b15 = TrainerLassShannon.Script
+	         $7b1d = TrainerSupernerdPat
+	         $7b29 = TrainerSupernerdPat.Script
+	         $7b31 = TrainerCooltrainermKevin
+	         $7b4c = TrainerCooltrainermKevin.AfterNuggetBridge
+	         $7b5f = TrainerCooltrainermKevin.AfterBattle
+	         $7b63 = TrainerCooltrainermKevin.NoRoomForNugget
+	         $7b65 = SchoolboyDudleySeenText
+	         $7bba = SchoolboyDudleyBeatenText
+	         $7bcd = SchoolboyDudleyAfterBattleText
+	         $7bf0 = LassEllenSeenText
+	         $7c0d = LassEllenBeatenText
+	         $7c20 = SchoolboyJoeSeenText
+	         $7c3e = SchoolboyJoeBeatenText
+	         $7c51 = LassLauraSeenText
+	         $7c6b = LassLauraBeatenText
+	         $7c78 = CamperLloydSeenText
+	         $7c96 = CamperLloydBeatenText
+	         $7ca7 = LassShannonSeenText
+	         $7cd7 = LassShannonBeatenText
+	         $7ce7 = SupernerdPatSeenText
+	         $7d6a = SupernerdPatBeatenText
+	         $7d83 = SupernerdPatAfterBattleText
+	         $7da4 = CooltrainermKevinNuggetText
+	         $7e06 = CooltrainermKevinSeenText
+	         $7e66 = CooltrainermKevinBeatenText
+	         $7e89 = CooltrainermKevinAfterBattleText
+	         $7ed0 = BreakwaterLighthouseF4_MapEvents
+	EMPTY: $7f4d-$7fff ($00b3 bytes)
+	TOTAL EMPTY: $00b3 bytes
 
 ROMX bank #31:
 	SECTION: $4000-$7f9f ($3fa0 bytes) ["Map Scripts 10"]
@@ -17321,8 +17358,59 @@ ROMX bank #33:
 	         $6d58 = FeatherSpriteGFX
 	         $6d98 = OfficerJennySpriteGFX
 	         $6f18 = GreenSpriteGFX
-	EMPTY: $7098-$7fff ($0f68 bytes)
-	TOTAL EMPTY: $0f68 bytes
+	SECTION: $7098-$7533 ($049c bytes) ["Cerulean Cave Map2"]
+	         $7098 = CeruleanCave2F_MapScripts
+	         $709a = TrainerVetmTobias
+	         $70a6 = TrainerVetmTobias.Script
+	         $70ae = TrainerCooltrainermAdrian
+	         $70ba = TrainerCooltrainermAdrian.Script
+	         $70c2 = TrainerCooltrainerfDaphne
+	         $70ce = TrainerCooltrainerfDaphne.Script
+	         $70d6 = TrainerPicnickerFiona
+	         $70e2 = TrainerPicnickerFiona.Script
+	         $70ea = TrainerBeautyJocelyn
+	         $70f6 = TrainerBeautyJocelyn.Script
+	         $70fe = VetmTobiasSeenText
+	         $7130 = VetmTobiasBeatenText
+	         $7142 = VetmTobiasAfterBattleText
+	         $71e3 = CooltrainermAdrianSeenText
+	         $7205 = CooltrainermAdrianBeatenText
+	         $7219 = CooltrainermAdrianAfterBattleText
+	         $7292 = CooltrainerfDaphneSeenText
+	         $72b4 = CooltrainerfDaphneBeatenText
+	         $72c5 = CooltrainerfDaphneAfterBattleText
+	         $734b = PicnickerFionaSeenText
+	         $7371 = PicnickerFionaBeatenText
+	         $7384 = PicnickerFionaAfterBattleText
+	         $740e = BeautyJocelynSeenText
+	         $7432 = BeautyJocelynBeatenText
+	         $7444 = BeautyJocelynAfterBattleText
+	         $74c5 = CeruleanCave2F_MapEvents
+	SECTION: $7534-$79ad ($047a bytes) ["Map CinabarVolcano3"]
+	         $7534 = CinnabarVolcano3F_MapScripts
+	         $7536 = TrainerVolcanoQuincy
+	         $7542 = TrainerVolcanoQuincy.Script
+	         $754a = TrainerVolcanoDan
+	         $7556 = TrainerVolcanoDan.Script
+	         $755e = TrainerVolcanoAbby
+	         $756a = TrainerVolcanoAbby.Script
+	         $7572 = TrainerVolcanoLeona
+	         $757e = TrainerVolcanoLeona.Script
+	         $7586 = VolcanoQuincySeenText
+	         $75ce = VolcanoQuincyBeatenText
+	         $75dc = VolcanoQuincyAfterBattleText
+	         $766f = VolcanoDanSeenText
+	         $76ae = VolcanoDanBeatenText
+	         $76ca = VolcanoDanAfterBattleText
+	         $775f = VolcanoAbbySeenText
+	         $77bb = VolcanoAbbyBeatenText
+	         $77c8 = VolcanoAbbyAfterBattleText
+	         $785a = VolcanoLeonaSeenText
+	         $78b2 = VolcanoLeonaBeatenText
+	         $78c5 = VolcanoLeonaAfterBattleText
+	         $795b = CinnabarVolcano3F_MapEvents
+	EMPTY: $79ae-$7fff ($0652 bytes)
+	TOTAL EMPTY: $0652 bytes
 
 ROMX bank #34:
 	SECTION: $4000-$7a62 ($3a63 bytes) ["Crystal Features 2"]
@@ -31341,7 +31429,7 @@ ROMX bank #63:
 	         $4b4c = WhirlpoolTiles2
 	         $4b8c = WhirlpoolTiles3
 	         $4bcc = WhirlpoolTiles4
-	SECTION: $4c0c-$66a7 ($1a9c bytes) ["Enemy Trainer Parties 1"]
+	SECTION: $4c0c-$6716 ($1b0b bytes) ["Enemy Trainer Parties 1"]
 	         $4c0c = FalknerGroup
 	         $4c58 = WhitneyGroup
 	         $4cb9 = BugsyGroup
@@ -31366,26 +31454,26 @@ ROMX bank #63:
 	         $5aab = SkierGroup
 	         $5b37 = TeacherGroup
 	         $5bba = BugCatcherGroup
-	         $5cc5 = SailorGroup
-	         $5d78 = SuperNerdGroup
-	         $5def = Rival2Group
-	         $5f8d = HikerGroup
-	         $615a = BurglarGroup
-	         $61df = JugglerGroup
-	         $622e = ExecutiveFGroup
-	         $627e = SageGroup
-	         $6339 = BoarderGroup
-	         $63d3 = TwinsGroup
-	         $6493 = PokefanFGroup
-	         $64fd = RedGroup
-	         $652d = VeteranMGroup
-	         $6574 = VeteranFGroup
-	         $661c = ArchaeologistGroup
-	         $668a = MainoGroup
-	         $6695 = KepiMGroup
-	         $669f = KepiFGroup
-	EMPTY: $66a8-$7fff ($1958 bytes)
-	TOTAL EMPTY: $1958 bytes
+	         $5cd1 = SailorGroup
+	         $5d84 = SuperNerdGroup
+	         $5dfb = Rival2Group
+	         $5f99 = HikerGroup
+	         $6185 = BurglarGroup
+	         $620a = JugglerGroup
+	         $6259 = ExecutiveFGroup
+	         $62a9 = SageGroup
+	         $6364 = BoarderGroup
+	         $63fe = TwinsGroup
+	         $64be = PokefanFGroup
+	         $6528 = RedGroup
+	         $6558 = VeteranMGroup
+	         $65b2 = VeteranFGroup
+	         $667b = ArchaeologistGroup
+	         $66f9 = MainoGroup
+	         $6704 = KepiMGroup
+	         $670e = KepiFGroup
+	EMPTY: $6717-$7fff ($18e9 bytes)
+	TOTAL EMPTY: $18e9 bytes
 
 ROMX bank #64:
 	SECTION: $4000-$789c ($389d bytes) ["mobile40"]
@@ -42214,7 +42302,7 @@ ROMX bank #109:
 	TOTAL EMPTY: $09cd bytes
 
 ROMX bank #110:
-	SECTION: $4000-$7e4a ($3e4b bytes) ["Map Scripts 34"]
+	SECTION: $4000-$7d88 ($3d89 bytes) ["Map Scripts 34"]
 	         $4000 = CinnabarVolcanoSummit_MapScripts
 	         $4002 = VolcanoMoltresScript
 	         $401f = VolcanoRedOrbScript
@@ -42312,216 +42400,207 @@ ROMX bank #110:
 	         $5067 = TempestGreenAfterBattleText
 	         $518e = TempestZapdosText
 	         $5199 = TempestIsle_MapEvents
-	         $5282 = TempestIsleCave1_MapScripts
-	         $5287 = TempestFlypointCallback
-	         $528b = TempestIsleCave1_MapEvents
-	         $52aa = TempestIsleCave2_MapScripts
-	         $52ac = TempestIsleCave2_MapEvents
-	         $52cb = TempestIsleCave3_MapScripts
-	         $52cd = TempestIsleCave3_MapEvents
-	         $5314 = TempestIsleCave4_MapScripts
-	         $5316 = TempestIsleCave4_MapEvents
-	         $5344 = SouthernSea_MapScripts
-	         $5346 = TrainerSwimmermDarius
-	         $5352 = TrainerSwimmermDarius.Script
-	         $535a = TrainerSwimmermMason
-	         $5366 = TrainerSwimmermMason.Script
-	         $536e = TrainerSwimmerfBriar
-	         $537a = TrainerSwimmerfBriar.Script
-	         $5382 = SwimmermDariusSeenText
-	         $53c6 = SwimmermDariusBeatenText
-	         $53ef = SwimmermDariusAfterBattleText
-	         $5462 = SwimmermMasonSeenText
-	         $5492 = SwimmermMasonBeatenText
-	         $54a5 = SwimmermMasonAfterBattleText
-	         $5523 = SwimmerfBriarSeenText
-	         $5559 = SwimmerfBriarBeatenText
-	         $556c = SwimmerfBriarAfterBattleText
-	         $55ee = SouthernSea_MapEvents
-	         $5620 = BreakwaterCave1_MapScripts
-	         $562d = BreakwaterCavePitScene
-	         $562e = BreakwaterCaveNoopScene
-	         $562f = BreakwaterCavePitCallback
-	         $563a = BreakwaterCavePitCallback.Done
-	         $563f = BreakwaterCavePitScript
-	         $5657 = TrainerArchaeologistCyrus
-	         $5663 = TrainerArchaeologistCyrus.Script
-	         $566b = ArchaeologistCyrusSeenText
-	         $56dd = ArchaeologistCyrusBeatenText
-	         $5704 = ArchaeologistCyrusAfterBattleText
-	         $576a = TrainerHikerFelipe
-	         $5776 = TrainerHikerFelipe.Script
-	         $577e = TrainerBeautyHazel
-	         $578a = TrainerBeautyHazel.Script
-	         $5792 = BeautyHazelSeenText
-	         $57d4 = BeautyHazelBeatenText
-	         $57f4 = BeautyHazelAfterBattleText
-	         $585f = HikerFelipeSeenText
-	         $58af = HikerFelipeBeatenText
-	         $58d1 = HikerFelipeAfterBattleText
-	         $592e = BreakwaterCave1_MapEvents
-	         $5972 = BreakwaterIsle_MapScripts
-	         $5977 = BreakwaterIsleFlypointCallback
-	         $597b = BreakwaterPokeSign
-	         $597e = BreakwaterMartSign
-	         $5981 = BreakwaterIsleSign
-	         $5984 = BreakwaterIsleGymSign
-	         $5987 = BreakwaterLighthouseSign
-	         $598a = BreakwaterFisher
-	         $598d = BreakwaterLass
-	         $5990 = BreakwaterSailor
-	         $5993 = BreakwaterOldMan
-	         $5996 = BreakwaterBoy
-	         $5999 = BreakwaterTeacher
-	         $599c = BreakwaterFisher2
-	         $599f = BreakwaterGranny
-	         $59a2 = BreakwaterCamper
-	         $59a5 = BreakwaterBlackBelt
-	         $59a8 = BreakwaterRuinedBuildingScript
-	         $59ab = BreakwaterBillsHouseScript
-	         $59ae = BreakwaterSchoolhouseScript
-	         $59b1 = BillshouseText
-	         $59c5 = BreakwaterSchoolText
-	         $59de = BreakwaterFisherText
-	         $5a86 = BreakwaterLassText
-	         $5b00 = BreakwaterSailorText
-	         $5b77 = BreakwaterOldManText
-	         $5c25 = BreakwaterBoyText
-	         $5cb0 = BreakwaterTeacherText
-	         $5d70 = BreakwaterFisher2Text
-	         $5e0d = BreakwaterGrannyText
-	         $5e9f = BreakwaterCamperText
-	         $5f48 = BreakwaterBlackBeltText
-	         $5fdb = BreakwaterIsleText
-	         $6011 = BreakwaterGymText
-	         $602f = BreakwaterLighthouseText
-	         $6046 = BreakwaterIsle_MapEvents
-	         $612d = BreakwaterHouse1_MapScripts
-	         $612f = BreakHouse1Woman
-	         $6132 = BreakHouse1Man
-	         $6135 = BreakHouse1WomanText
-	         $61d1 = BreakHouse1ManText
-	         $626d = BreakwaterHouse1_MapEvents
-	         $6297 = BreakwaterHouse2_MapScripts
-	         $6299 = GreenHouseCaretaker
-	         $629c = GreenHouseClefairy
-	         $62a4 = GreenHouseCaretakerText
-	         $63b7 = GreenHouseClefairyText
-	         $643c = BreakwaterHouse2_MapEvents
-	         $6466 = BreakwaterPokecenter_MapScripts
-	         $6468 = BreakwaterPokeCenterNurseScript
-	         $646b = BreakCenterTrainer
-	         $646e = BreakCenterSailor
-	         $6471 = BreakCenterTrainerText
-	         $6534 = BreakCenterSailorText
-	         $65f2 = BreakwaterPokecenter_MapEvents
-	         $6629 = BreakwaterMart_MapScripts
-	         $662b = BreakwaterMartClerkScript
-	         $6632 = BreakMartTraveller
-	         $6635 = BreakMartTravellerText
-	         $6706 = BreakwaterMart_MapEvents
-	         $6730 = CitrineMayorF1_MapScripts
-	         $6732 = CitrineMayorOfficeReceptionist
-	         $6735 = CitrineMayorOfficeClerk1
-	         $6738 = CitrineMayorOfficeClerk2
-	         $673b = CitrineMayorOfficePresenter
-	         $6750 = CitrineMayorOfficePresenter.Tanoby
-	         $6753 = CitrineMayorOfficePresenter.Giovanni
-	         $6756 = CitrineMayorOfficeAttendee1
-	         $676b = CitrineMayorOfficeAttendee1.Tanoby
-	         $676e = CitrineMayorOfficeAttendee1.Giovanni
-	         $6771 = CitrineMayorOfficeAttendee2
-	         $6786 = CitrineMayorOfficeAttendee2.Tanoby
-	         $6789 = CitrineMayorOfficeAttendee2.Giovanni
-	         $678c = PresentationTVScript
-	         $67a6 = PresentationTVScript.Tanoby
-	         $67a9 = PresentationTVScript.Giovanni
-	         $67ac = PresentationTVScript.Screensaver
-	         $67af = CitrineMayorOfficeAdminSign
-	         $67b2 = CitrineMayorOfficeMeetingSign
-	         $67b5 = CitrineMayorOfficeDirectorySign
-	         $67b8 = CitrineMayorOfficeBookshelf
-	         $67bb = CitrineMayorOfficeReceptionMonitor
-	         $67be = CitrineMayorOfficeAdminMonitor
-	         $67c1 = CitrineMayorOfficeAdminSignText
-	         $67e7 = CitrineMayorOfficeMeetingSignText
-	         $6802 = CitrineMayorOfficeDirectorySignText
-	         $682c = CitrineMayorOfficeBookshelfText
-	         $6878 = CitrineMayorOfficeAdminMonitorText
-	         $68c1 = PresentationTVScreensaverText
-	         $68e7 = PresentationTVTanobyText
-	         $6932 = PresentationTVGiovanniText
-	         $6973 = PresentationTVGenesisText
-	         $69bf = CitrineMayorOfficePresenterGiovanniText
-	         $6a50 = CitrineMayorOfficeAttendee1GiovanniText
-	         $6aad = CitrineMayorOfficeAttendee2GiovanniText
-	         $6b15 = CitrineMayorOfficePresenterGenesisText
-	         $6b96 = CitrineMayorOfficeAttendee1GenesisText
-	         $6c03 = CitrineMayorOfficeAttendee2GenesisText
-	         $6c77 = CitrineMayorOfficeAttendee2Text
-	         $6cfc = CitrineMayorOfficeAttendee1Text
-	         $6d8f = CitrineMayorOfficePresenterText
-	         $6e60 = CitrineMayorOfficeClerk2Text
-	         $6f06 = CitrineMayorOfficeClerk1Text
-	         $6fbe = CitrineMayorOfficeReceptionistText
-	         $7056 = CitrineMayorF1_MapEvents
-	         $70eb = CitrineMayorF2_MapScripts
-	         $70f0 = CitrineMayorOfficeFloor2Callback
-	         $70f6 = CitrineMayorOfficeFloor2Callback.HideGiovanni
-	         $70f9 = CitrineMayorOfficeFloor2Callback.ShowGiovanni
-	         $70fc = CitrineMayorOfficeSeniorAdmin
-	         $70ff = CitrineMayorOfficeSecretary
-	         $710d = CitrineMayorOfficeSecretary.Away
-	         $7110 = CitrineMayorOfficeGiovanni
-	         $7113 = CitrineMayorOfficeSeniorAdminSign
-	         $7116 = CitrineMayorOfficeBoardroomSign
-	         $7119 = CitrineMayorOfficeMayorSign
-	         $711c = CitrineMayorOfficeBookshelf2
-	         $711f = CitrineMayorOfficeSeniorAdminMonitor
-	         $7122 = CitrineMayorOfficeSecretaryMonitor
-	         $7125 = CitrineMayorOfficeGiovanniMonitor
-	         $7128 = CitrineMayorOfficeGiovanniKeyboard
-	         $712f = CitrineMayorOfficeAmphora
-	         $7132 = CitrineMayorOfficeSeniorAdminSignText
-	         $7149 = CitrineMayorOfficeBoardroomSignText
-	         $716b = CitrineMayorOfficeMayorSignText
-	         $7184 = CitrineMayorOfficeBookshelf2Text
-	         $71d0 = CitrineMayorOfficeSeniorAdminMonitorText
-	         $720a = CitrineMayorOfficeSecretaryMonitorText
-	         $725c = CitrineMayorOfficeGiovanniScreensaverText
-	         $728a = CitrineMayorOfficeKeyboardText
-	         $72e8 = CitrineMayorOfficeAmphoraText
-	         $736e = CitrineMayorOfficeGiovanniText
-	         $73bd = CitrineMayorOfficeSecretaryAwayText
-	         $741a = CitrineMayorOfficeSecretaryBusyText
-	         $7463 = CitrineMayorOfficeSeniorAdminText
-	         $74e5 = CitrineMayorF2_MapEvents
-	         $754e = CitrineHouse3_MapScripts
-	         $7550 = CitrineHouse3Clerk
-	         $7553 = CitrineHouse3Pokefan
-	         $7556 = CitrineHouse3ClerkText
-	         $7675 = CitrineHouse3PokefanText
-	         $777b = CitrineHouse3_MapEvents
-	         $77a5 = CitrineHouse4_MapScripts
-	         $77a7 = CitrineHouse4Scientist
-	         $77aa = CitrineHouse4SuperNerd
-	         $77ad = CitrineHouse4ScientistText
-	         $78da = CitrineHouse4SuperNerdText
-	         $7a1d = CitrineHouse4_MapEvents
-	         $7a47 = CitrineHouse5_MapScripts
-	         $7a49 = CitrineHouse5Beauty
-	         $7a4c = CitrineHouse5Oddish
-	         $7a5b = CitrineHouse5BeautyText
-	         $7b5d = CitrineHouse5OddishText
-	         $7b8e = CitrineHouse5_MapEvents
-	         $7bb8 = CitrineHouse6_MapScripts
-	         $7bba = CitrineHouse6Scientist
-	         $7bbd = CitrineHouse6Granny
-	         $7bc0 = CitrineHouse6ScientistText
-	         $7ced = CitrineHouse6GrannyText
-	         $7e21 = CitrineHouse6_MapEvents
-	EMPTY: $7e4b-$7fff ($01b5 bytes)
-	TOTAL EMPTY: $01b5 bytes
+	         $5282 = SouthernSea_MapScripts
+	         $5284 = TrainerSwimmermDarius
+	         $5290 = TrainerSwimmermDarius.Script
+	         $5298 = TrainerSwimmermMason
+	         $52a4 = TrainerSwimmermMason.Script
+	         $52ac = TrainerSwimmerfBriar
+	         $52b8 = TrainerSwimmerfBriar.Script
+	         $52c0 = SwimmermDariusSeenText
+	         $5304 = SwimmermDariusBeatenText
+	         $532d = SwimmermDariusAfterBattleText
+	         $53a0 = SwimmermMasonSeenText
+	         $53d0 = SwimmermMasonBeatenText
+	         $53e3 = SwimmermMasonAfterBattleText
+	         $5461 = SwimmerfBriarSeenText
+	         $5497 = SwimmerfBriarBeatenText
+	         $54aa = SwimmerfBriarAfterBattleText
+	         $552c = SouthernSea_MapEvents
+	         $555e = BreakwaterCave1_MapScripts
+	         $556b = BreakwaterCavePitScene
+	         $556c = BreakwaterCaveNoopScene
+	         $556d = BreakwaterCavePitCallback
+	         $5578 = BreakwaterCavePitCallback.Done
+	         $557d = BreakwaterCavePitScript
+	         $5595 = TrainerArchaeologistCyrus
+	         $55a1 = TrainerArchaeologistCyrus.Script
+	         $55a9 = ArchaeologistCyrusSeenText
+	         $561b = ArchaeologistCyrusBeatenText
+	         $5642 = ArchaeologistCyrusAfterBattleText
+	         $56a8 = TrainerHikerFelipe
+	         $56b4 = TrainerHikerFelipe.Script
+	         $56bc = TrainerBeautyHazel
+	         $56c8 = TrainerBeautyHazel.Script
+	         $56d0 = BeautyHazelSeenText
+	         $5712 = BeautyHazelBeatenText
+	         $5732 = BeautyHazelAfterBattleText
+	         $579d = HikerFelipeSeenText
+	         $57ed = HikerFelipeBeatenText
+	         $580f = HikerFelipeAfterBattleText
+	         $586c = BreakwaterCave1_MapEvents
+	         $58b0 = BreakwaterIsle_MapScripts
+	         $58b5 = BreakwaterIsleFlypointCallback
+	         $58b9 = BreakwaterPokeSign
+	         $58bc = BreakwaterMartSign
+	         $58bf = BreakwaterIsleSign
+	         $58c2 = BreakwaterIsleGymSign
+	         $58c5 = BreakwaterLighthouseSign
+	         $58c8 = BreakwaterFisher
+	         $58cb = BreakwaterLass
+	         $58ce = BreakwaterSailor
+	         $58d1 = BreakwaterOldMan
+	         $58d4 = BreakwaterBoy
+	         $58d7 = BreakwaterTeacher
+	         $58da = BreakwaterFisher2
+	         $58dd = BreakwaterGranny
+	         $58e0 = BreakwaterCamper
+	         $58e3 = BreakwaterBlackBelt
+	         $58e6 = BreakwaterRuinedBuildingScript
+	         $58e9 = BreakwaterBillsHouseScript
+	         $58ec = BreakwaterSchoolhouseScript
+	         $58ef = BillshouseText
+	         $5903 = BreakwaterSchoolText
+	         $591c = BreakwaterFisherText
+	         $59c4 = BreakwaterLassText
+	         $5a3e = BreakwaterSailorText
+	         $5ab5 = BreakwaterOldManText
+	         $5b63 = BreakwaterBoyText
+	         $5bee = BreakwaterTeacherText
+	         $5cae = BreakwaterFisher2Text
+	         $5d4b = BreakwaterGrannyText
+	         $5ddd = BreakwaterCamperText
+	         $5e86 = BreakwaterBlackBeltText
+	         $5f19 = BreakwaterIsleText
+	         $5f4f = BreakwaterGymText
+	         $5f6d = BreakwaterLighthouseText
+	         $5f84 = BreakwaterIsle_MapEvents
+	         $606b = BreakwaterHouse1_MapScripts
+	         $606d = BreakHouse1Woman
+	         $6070 = BreakHouse1Man
+	         $6073 = BreakHouse1WomanText
+	         $610f = BreakHouse1ManText
+	         $61ab = BreakwaterHouse1_MapEvents
+	         $61d5 = BreakwaterHouse2_MapScripts
+	         $61d7 = GreenHouseCaretaker
+	         $61da = GreenHouseClefairy
+	         $61e2 = GreenHouseCaretakerText
+	         $62f5 = GreenHouseClefairyText
+	         $637a = BreakwaterHouse2_MapEvents
+	         $63a4 = BreakwaterPokecenter_MapScripts
+	         $63a6 = BreakwaterPokeCenterNurseScript
+	         $63a9 = BreakCenterTrainer
+	         $63ac = BreakCenterSailor
+	         $63af = BreakCenterTrainerText
+	         $6472 = BreakCenterSailorText
+	         $6530 = BreakwaterPokecenter_MapEvents
+	         $6567 = BreakwaterMart_MapScripts
+	         $6569 = BreakwaterMartClerkScript
+	         $6570 = BreakMartTraveller
+	         $6573 = BreakMartTravellerText
+	         $6644 = BreakwaterMart_MapEvents
+	         $666e = CitrineMayorF1_MapScripts
+	         $6670 = CitrineMayorOfficeReceptionist
+	         $6673 = CitrineMayorOfficeClerk1
+	         $6676 = CitrineMayorOfficeClerk2
+	         $6679 = CitrineMayorOfficePresenter
+	         $668e = CitrineMayorOfficePresenter.Tanoby
+	         $6691 = CitrineMayorOfficePresenter.Giovanni
+	         $6694 = CitrineMayorOfficeAttendee1
+	         $66a9 = CitrineMayorOfficeAttendee1.Tanoby
+	         $66ac = CitrineMayorOfficeAttendee1.Giovanni
+	         $66af = CitrineMayorOfficeAttendee2
+	         $66c4 = CitrineMayorOfficeAttendee2.Tanoby
+	         $66c7 = CitrineMayorOfficeAttendee2.Giovanni
+	         $66ca = PresentationTVScript
+	         $66e4 = PresentationTVScript.Tanoby
+	         $66e7 = PresentationTVScript.Giovanni
+	         $66ea = PresentationTVScript.Screensaver
+	         $66ed = CitrineMayorOfficeAdminSign
+	         $66f0 = CitrineMayorOfficeMeetingSign
+	         $66f3 = CitrineMayorOfficeDirectorySign
+	         $66f6 = CitrineMayorOfficeBookshelf
+	         $66f9 = CitrineMayorOfficeReceptionMonitor
+	         $66fc = CitrineMayorOfficeAdminMonitor
+	         $66ff = CitrineMayorOfficeAdminSignText
+	         $6725 = CitrineMayorOfficeMeetingSignText
+	         $6740 = CitrineMayorOfficeDirectorySignText
+	         $676a = CitrineMayorOfficeBookshelfText
+	         $67b6 = CitrineMayorOfficeAdminMonitorText
+	         $67ff = PresentationTVScreensaverText
+	         $6825 = PresentationTVTanobyText
+	         $6870 = PresentationTVGiovanniText
+	         $68b1 = PresentationTVGenesisText
+	         $68fd = CitrineMayorOfficePresenterGiovanniText
+	         $698e = CitrineMayorOfficeAttendee1GiovanniText
+	         $69eb = CitrineMayorOfficeAttendee2GiovanniText
+	         $6a53 = CitrineMayorOfficePresenterGenesisText
+	         $6ad4 = CitrineMayorOfficeAttendee1GenesisText
+	         $6b41 = CitrineMayorOfficeAttendee2GenesisText
+	         $6bb5 = CitrineMayorOfficeAttendee2Text
+	         $6c3a = CitrineMayorOfficeAttendee1Text
+	         $6ccd = CitrineMayorOfficePresenterText
+	         $6d9e = CitrineMayorOfficeClerk2Text
+	         $6e44 = CitrineMayorOfficeClerk1Text
+	         $6efc = CitrineMayorOfficeReceptionistText
+	         $6f94 = CitrineMayorF1_MapEvents
+	         $7029 = CitrineMayorF2_MapScripts
+	         $702e = CitrineMayorOfficeFloor2Callback
+	         $7034 = CitrineMayorOfficeFloor2Callback.HideGiovanni
+	         $7037 = CitrineMayorOfficeFloor2Callback.ShowGiovanni
+	         $703a = CitrineMayorOfficeSeniorAdmin
+	         $703d = CitrineMayorOfficeSecretary
+	         $704b = CitrineMayorOfficeSecretary.Away
+	         $704e = CitrineMayorOfficeGiovanni
+	         $7051 = CitrineMayorOfficeSeniorAdminSign
+	         $7054 = CitrineMayorOfficeBoardroomSign
+	         $7057 = CitrineMayorOfficeMayorSign
+	         $705a = CitrineMayorOfficeBookshelf2
+	         $705d = CitrineMayorOfficeSeniorAdminMonitor
+	         $7060 = CitrineMayorOfficeSecretaryMonitor
+	         $7063 = CitrineMayorOfficeGiovanniMonitor
+	         $7066 = CitrineMayorOfficeGiovanniKeyboard
+	         $706d = CitrineMayorOfficeAmphora
+	         $7070 = CitrineMayorOfficeSeniorAdminSignText
+	         $7087 = CitrineMayorOfficeBoardroomSignText
+	         $70a9 = CitrineMayorOfficeMayorSignText
+	         $70c2 = CitrineMayorOfficeBookshelf2Text
+	         $710e = CitrineMayorOfficeSeniorAdminMonitorText
+	         $7148 = CitrineMayorOfficeSecretaryMonitorText
+	         $719a = CitrineMayorOfficeGiovanniScreensaverText
+	         $71c8 = CitrineMayorOfficeKeyboardText
+	         $7226 = CitrineMayorOfficeAmphoraText
+	         $72ac = CitrineMayorOfficeGiovanniText
+	         $72fb = CitrineMayorOfficeSecretaryAwayText
+	         $7358 = CitrineMayorOfficeSecretaryBusyText
+	         $73a1 = CitrineMayorOfficeSeniorAdminText
+	         $7423 = CitrineMayorF2_MapEvents
+	         $748c = CitrineHouse3_MapScripts
+	         $748e = CitrineHouse3Clerk
+	         $7491 = CitrineHouse3Pokefan
+	         $7494 = CitrineHouse3ClerkText
+	         $75b3 = CitrineHouse3PokefanText
+	         $76b9 = CitrineHouse3_MapEvents
+	         $76e3 = CitrineHouse4_MapScripts
+	         $76e5 = CitrineHouse4Scientist
+	         $76e8 = CitrineHouse4SuperNerd
+	         $76eb = CitrineHouse4ScientistText
+	         $7818 = CitrineHouse4SuperNerdText
+	         $795b = CitrineHouse4_MapEvents
+	         $7985 = CitrineHouse5_MapScripts
+	         $7987 = CitrineHouse5Beauty
+	         $798a = CitrineHouse5Oddish
+	         $7999 = CitrineHouse5BeautyText
+	         $7a9b = CitrineHouse5OddishText
+	         $7acc = CitrineHouse5_MapEvents
+	         $7af6 = CitrineHouse6_MapScripts
+	         $7af8 = CitrineHouse6Scientist
+	         $7afb = CitrineHouse6Granny
+	         $7afe = CitrineHouse6ScientistText
+	         $7c2b = CitrineHouse6GrannyText
+	         $7d5f = CitrineHouse6_MapEvents
+	EMPTY: $7d89-$7fff ($0277 bytes)
+	TOTAL EMPTY: $0277 bytes
 
 ROMX bank #111:
 	SECTION: $4000-$6059 ($205a bytes) ["Text 1"]
@@ -43852,46 +43931,46 @@ ROMX bank #116:
 	         $585e = HoOhPokedexEntry
 	         $58cd = CelebiPokedexEntry
 	         $5932 = MissingnoPokedexEntry
-	SECTION: $599d-$6ed7 ($153b bytes) ["Enemy Trainer Parties 2"]
+	SECTION: $599d-$6f52 ($15b6 bytes) ["Enemy Trainer Parties 2"]
 	         $599d = PokemonProfGroup
 	         $59cd = PKMNTrainerGroup
 	         $59d9 = BrockGroup
 	         $5a3d = MistyGroup
 	         $5aa1 = LtSurgeGroup
 	         $5b0b = ScientistGroup
-	         $5b57 = ErikaGroup
-	         $5bbb = JanineGroup
-	         $5c21 = CooltrainerMGroup
-	         $5d9d = CooltrainerFGroup
-	         $5f92 = GruntMGroup
-	         $6105 = SabrinaGroup
-	         $616d = FisherGroup
-	         $62ff = SwimmerMGroup
-	         $63ed = SwimmerFGroup
-	         $64da = GuitaristGroup
-	         $654d = BikerGroup
-	         $65a7 = BlaineGroup
-	         $660d = FirebreatherGroup
-	         $66b1 = BlackbeltGroup
-	         $674c = ExecutiveMGroup
-	         $67d2 = PsychicGroup
-	         $686c = PicnickerGroup
-	         $6a09 = CamperGroup
-	         $6ae9 = MediumGroup
-	         $6b88 = PokefanMGroup
-	         $6c50 = KimonoGirlGroup
-	         $6cb6 = BlueGroup
-	         $6d18 = OfficerGroup
-	         $6dd6 = GruntFGroup
-	         $6e22 = MysticalmanGroup
-	         $6e3d = AgathaGroup
-	         $6e48 = GiovanniGroup
-	         $6e55 = JessieJamesGroup
-	         $6e68 = LoreleiGroup
-	         $6e9c = GreenGroup
-	         $6ece = OfficerJennyGroup
-	EMPTY: $6ed8-$7fff ($1128 bytes)
-	TOTAL EMPTY: $1128 bytes
+	         $5b66 = ErikaGroup
+	         $5bca = JanineGroup
+	         $5c30 = CooltrainerMGroup
+	         $5dac = CooltrainerFGroup
+	         $5fd3 = GruntMGroup
+	         $6146 = SabrinaGroup
+	         $61ae = FisherGroup
+	         $6340 = SwimmerMGroup
+	         $642e = SwimmerFGroup
+	         $651b = GuitaristGroup
+	         $659d = BikerGroup
+	         $65f7 = BlaineGroup
+	         $665d = FirebreatherGroup
+	         $6701 = BlackbeltGroup
+	         $67ab = ExecutiveMGroup
+	         $6831 = PsychicGroup
+	         $68cb = PicnickerGroup
+	         $6a75 = CamperGroup
+	         $6b55 = MediumGroup
+	         $6c03 = PokefanMGroup
+	         $6ccb = KimonoGirlGroup
+	         $6d31 = BlueGroup
+	         $6d93 = OfficerGroup
+	         $6e51 = GruntFGroup
+	         $6e9d = MysticalmanGroup
+	         $6eb8 = AgathaGroup
+	         $6ec3 = GiovanniGroup
+	         $6ed0 = JessieJamesGroup
+	         $6ee3 = LoreleiGroup
+	         $6f17 = GreenGroup
+	         $6f49 = OfficerJennyGroup
+	EMPTY: $6f53-$7fff ($10ad bytes)
+	TOTAL EMPTY: $10ad bytes
 
 ROMX bank #117:
 	SECTION: $4000-$7fff ($4000 bytes) ["Mon Icons 1"]

@@ -1451,6 +1451,13 @@ BugCatcherGroup:
 	db 24, PARAS
 	db -1 ; end
 
+	; BUG_CATCHER (KIT)
+	db "KIT@", TRAINERTYPE_NORMAL
+	db 70, HERACROSS
+	db 69, SCIZOR
+	db 68, YANMA
+	db -1 ; end
+
 SailorGroup:
 	; SAILOR (1)
 	db "EUGENE@", TRAINERTYPE_NORMAL
@@ -1888,6 +1895,21 @@ HikerGroup:
 	db 75, MAGCARGO
 	db -1 ; end
 
+	; HIKER (BRAM)
+	db "BRAM@", TRAINERTYPE_NORMAL
+	db 67, GOLEM
+	db 66, DONPHAN
+	db 65, GLIGAR
+	db -1 ; end
+
+	; HIKER (GARRICK)
+	db "GARRICK@", TRAINERTYPE_NORMAL
+	db 80, STEELIX
+	db 79, RHYDON
+	db 78, TYRANITAR
+	db 77, SUDOWOODO
+	db -1 ; end
+
 BurglarGroup:
 	; BURGLAR (1)
 	db "DUNCAN@", TRAINERTYPE_NORMAL
@@ -2308,6 +2330,15 @@ VeteranMGroup:
 	db 65, DONPHAN
 	db -1 ; end
 
+	; VET_M (DORIAN)
+	db "DORIAN@", TRAINERTYPE_NORMAL
+	db 80, DRAGONITE
+	db 79, HOUNDOOM
+	db 78, TAUROS
+	db 77, STEELIX
+	db 76, VILEPLUME
+	db -1 ; end
+
 VeteranFGroup:
 	; VET_F (1)
 	db "SUE@", TRAINERTYPE_NORMAL
@@ -2382,6 +2413,23 @@ VeteranFGroup:
 	db 66, JYNX
 	db -1 ; end
 
+	; VET_F (MARA)
+	db "MARA@", TRAINERTYPE_NORMAL
+	db 75, ARCANINE
+	db 74, LAPRAS
+	db 73, CROBAT
+	db 72, FORRETRESS
+	db -1 ; end
+
+	; VET_F (SABLE)
+	db "SABLE@", TRAINERTYPE_NORMAL
+	db 80, MILTANK
+	db 79, STARMIE
+	db 78, NINETALES
+	db 77, HERACROSS
+	db 76, LAPRAS
+	db -1 ; end
+
 ArchaeologistGroup:
 	; ARCHEOLOGIST (1) - GEOFF
 	db "GEOFF@", TRAINERTYPE_NORMAL
@@ -2437,6 +2485,14 @@ ArchaeologistGroup:
 	db 82, STEELIX
 	db 80, GOLEM
 	db 78, PILOSWINE
+	db -1 ; end
+
+	; ARCHAEOLOGIST (PETRA)
+	db "PETRA@", TRAINERTYPE_NORMAL
+	db 76, KABUTOPS
+	db 75, AERODACTYL
+	db 74, OMASTAR
+	db 73, MAROWAK
 	db -1 ; end
 
 MainoGroup:

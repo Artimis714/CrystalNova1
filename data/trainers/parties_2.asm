@@ -131,6 +131,14 @@ ScientistGroup:
 	db 63, WEEZING
 	db -1 ; end
 
+	; SCIENTIST (ORIN)
+	db "ORIN@", TRAINERTYPE_NORMAL
+	db 74, ELECTRODE
+	db 73, MAGNETON
+	db 72, PORYGON2
+	db 71, MISSINGNO
+	db -1 ; end
+
 ErikaGroup:
 	; ERIKA (1)
 	db "ERIKA@", TRAINERTYPE_ITEM_MOVES
@@ -522,6 +530,31 @@ CooltrainerFGroup:
 	db 67, GENGAR
 	db 66, AERODACTYL
 	db 65, JOLTEON
+	db -1 ; end
+
+	; COOLTRAINERF (TALIA)
+	db "TALIA@", TRAINERTYPE_NORMAL
+	db 72, AMPHAROS
+	db 71, QUAGSIRE
+	db 70, ARIADOS
+	db 69, FLAREON
+	db -1 ; end
+
+	; COOLTRAINERF (ELARA)
+	db "ELARA@", TRAINERTYPE_NORMAL
+	db 76, JOLTEON
+	db 75, MEGANIUM
+	db 74, KINGDRA
+	db 73, WEEZING
+	db -1 ; end
+
+	; COOLTRAINERF (NESSA)
+	db "NESSA@", TRAINERTYPE_NORMAL
+	db 80, TYPHLOSION
+	db 79, AMPHAROS
+	db 78, GYARADOS
+	db 78, SCIZOR
+	db 77, ESPEON
 	db -1 ; end
 
 GruntMGroup:
@@ -1178,6 +1211,14 @@ GuitaristGroup:
 	db 87, MACHAMP
 	db -1 ; end
 
+	; GUITARIST (JETT)
+	db "JETT@", TRAINERTYPE_NORMAL
+	db 74, ELECTABUZZ
+	db 73, RAICHU
+	db 72, MAGMAR
+	db 71, STARMIE
+	db -1 ; end
+
 BikerGroup:
 	; BIKER (1)
 	db "DWAYNE@", TRAINERTYPE_NORMAL
@@ -1393,6 +1434,14 @@ BlackbeltGroup:
 	db 30, MACHOKE
 	db 32, MACHOKE
 	db 34, MACHOKE
+	db -1 ; end
+
+	; BLACKBELT_T (TARO)
+	db "TARO@", TRAINERTYPE_NORMAL
+	db 72, MACHAMP
+	db 71, HITMONTOP
+	db 71, LEDIAN
+	db 70, PRIMEAPE
 	db -1 ; end
 
 ExecutiveMGroup:
@@ -1681,6 +1730,13 @@ PicnickerGroup:
 	db 62, RAPIDASH
 	db -1 ; end
 
+	; PICNICKER (FERN)
+	db "FERN@", TRAINERTYPE_NORMAL
+	db 67, BELLOSSOM
+	db 66, JUMPLUFF
+	db 65, SUNFLORA
+	db -1 ; end
+
 CamperGroup:
 	; CAMPER (1)
 	db "ROLAND@", TRAINERTYPE_NORMAL
@@ -1849,6 +1905,14 @@ MediumGroup:
 	db 66, WOBBUFFET
 	db 65, HYPNO
 	db 64, SLOWBRO
+	db -1 ; end
+
+	; MEDIUM (IONE)
+	db "IONE@", TRAINERTYPE_NORMAL
+	db 75, GENGAR
+	db 74, WOBBUFFET
+	db 73, SLOWKING
+	db 72, GIRAFARIG
 	db -1 ; end
 
 PokefanMGroup:

@@ -516,10 +516,6 @@ SECTION "Map Scripts 34", ROMX
 INCLUDE "maps/CinnabarVolcanoSummit.asm"
 INCLUDE "maps/Route9.asm"
 INCLUDE "maps/TempestIsle.asm"
-INCLUDE "maps/TempestIsleCave1.asm"
-INCLUDE "maps/TempestIsleCave2.asm"
-INCLUDE "maps/TempestIsleCave3.asm"
-INCLUDE "maps/TempestIsleCave4.asm"
 INCLUDE "maps/SouthernSea.asm"
 INCLUDE "maps/BreakwaterCave1.asm"
 INCLUDE "maps/BreakwaterIsle.asm"
@@ -555,7 +551,6 @@ INCLUDE "maps/CitrineLab.asm"
 INCLUDE "maps/BreakwaterSchoolhouse.asm"
 
 SECTION "Map CinabarVolcano1", ROMX
-
 INCLUDE "maps/CinnabarVolcano1F.asm"
 
 SECTION "Map CinabarVolcano2", ROMX
@@ -563,7 +558,6 @@ INCLUDE "maps/CinnabarVolcano2F.asm"
 
 SECTION "Map CinabarVolcano3", ROMX
 INCLUDE "maps/CinnabarVolcano3F.asm"
-
 
 SECTION "Union River Map", ROMX
 INCLUDE "maps/UnionRiver.asm"
@@ -597,3 +591,15 @@ INCLUDE "maps/CeruleanCave2F.asm"
 
 SECTION "Moss Cave Map", ROMX
 INCLUDE "maps/MossCave.asm"
+
+SECTION "Tempest Cave Maps 1", ROMX
+INCLUDE "maps/TempestIsleCave1.asm"
+
+SECTION "Tempest Cave Maps 2", ROMX
+INCLUDE "maps/TempestIsleCave2.asm"
+
+SECTION "Tempest Cave Maps 3", ROMX
+INCLUDE "maps/TempestIsleCave3.asm"
+
+SECTION "Tempest Cave Maps 4", ROMX
+INCLUDE "maps/TempestIsleCave4.asm"
