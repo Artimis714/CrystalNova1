@@ -10,6 +10,7 @@ NewBarkTown_MapScripts:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, NewBarkTownFlypointCallback
+	callback MAPCALLBACK_TILES, NewbarktownLockedDoorCallback
 
 NewBarkTownNoop1Scene:
 	end
@@ -21,6 +22,18 @@ NewBarkTownFlypointCallback:
 	setflag ENGINE_FLYPOINT_NEW_BARK
 	clearevent EVENT_FIRST_TIME_BANKING_WITH_MOM
 	endcallback
+
+
+NewbarktownLockedDoorCallback:
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
+	iftrue .UnlockLabDoor
+	changeblock 13, 5, $75 ; locked door
+	endcallback
+
+.UnlockLabDoor:
+	changeblock 13, 5, $16 ; unlocked door
+	endcallback
+
 
 NewBarkTown_TeacherStopsYouScene1:
 	playmusic MUSIC_MOM
@@ -137,6 +150,27 @@ NewBarkTownElmsLabSign:
 NewBarkTownElmsHouseSign:
 	jumptext NewBarkTownElmsHouseSignText
 
+PlayerDoorScript:
+	opentext
+	checkitem KEY_CHAIN
+	iffalse .DoorLocked
+	writetext OpenHouseDoorText
+	waitbutton
+	closetext
+	playsound SFX_TRANSACTION
+	pause 16
+	changeblock 13, 5, $16 ; unlocked door
+	reloadmappart
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
+	end
+	
+.DoorLocked
+	writetext ForgotKeyesText
+	waitbutton
+	closetext
+	end
+	
+
 NewBarkTown_TeacherRunsToYouMovement1:
 	step LEFT
 	step LEFT
@@ -186,6 +220,17 @@ NewBarkTown_RivalReturnsToTheShadowsMovement:
 	step RIGHT
 	step_end
 
+OpenHouseDoorText:
+	text "<PLAYER> used"
+	line "the house key to"
+	cont "unlock the door!"
+	done
+
+ForgotKeyesText:
+	text "Oh no, I've lost"
+	line "my house keys!"
+	done
+
 Text_GearIsImpressive:
 	text "Wow, your #GEAR"
 	line "is impressive!"
@@ -204,7 +249,7 @@ Text_GearIsImpressive:
 	done
 
 Text_WaitPlayer:
-	text "Wait, <PLAY_G>!"
+	text "Wait, <PLAYER>!"
 	done
 
 Text_WhatDoYouThinkYoureDoing:
@@ -239,7 +284,7 @@ Text_YourMonIsAdorable:
 	done
 
 Text_TellMomIfLeaving:
-	text "Hi, <PLAY_G>!"
+	text "Hi, <PLAYER>!"
 	line "Leaving again?"
 
 	para "You should tell"
@@ -265,7 +310,7 @@ Text_CallMomOnGear:
 	line "come across as"
 	cont "kinda bossy."
 
-	para "<PLAY_G>, we"
+	para "<PLAYER>, we"
 	line "worry about you."
 
 	para "..."
@@ -357,6 +402,7 @@ NewBarkTown_MapEvents:
 	bg_event 11,  5, BGEVENT_READ, NewBarkTownPlayersHouseSign
 	bg_event  3,  3, BGEVENT_READ, NewBarkTownElmsLabSign
 	bg_event  9, 13, BGEVENT_READ, NewBarkTownElmsHouseSign
+	bg_event 13,  5, BGEVENT_UP, PlayerDoorScript
 
 	def_object_events
 	object_event  6,  8, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1

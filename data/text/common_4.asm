@@ -1126,30 +1126,34 @@ VMartText::
 	done
 
 _KeyChainEmptyText::
-	text "Your Key Chain"
-	line "is empty."
+	text "Key Chain holds:"
+	line "House Key"
 	done
 
 _KeyChainBasementText::
 	text "Key Chain holds:"
-	line "Basement Key"
+	line "House Key"
+	cont "Basement Key"
 	done
 
 _KeyChainPrisonText::
 	text "Key Chain holds:"
-	line "Basement Key"
+	line "House Key"
+	cont "Basement Key"
 	cont "Prison Key"
 	done
 
 _KeyChainLabText::
 	text "Key Chain holds:"
-	line "Basement Key"
+	line "House Key"
+	cont "Basement Key"
 	cont "Laboratory Key"
 	done
 
 _KeyChainAllText::
 	text "Key Chain holds:"
-	line "Basement Key"
+	line "House Key"
+	cont "Basement Key"
 	cont "Prison Key"
 	cont "Laboratory Key"
 	done

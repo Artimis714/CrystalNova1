@@ -367,15 +367,15 @@ CitrineCity_MapEvents:
 	bg_event 20, 12, BGEVENT_READ, CitrineMayorSign
 	bg_event 14, 12, BGEVENT_READ, CitrineMoveTutorScript
 	bg_event 20, 30, BGEVENT_READ, CitrineTrainerHouseScript
-	bg_event  5, 15, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event  7, 19, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event  5, 27, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 11, 33, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 11, 39, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 29, 33, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 31, 23, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 33, 19, BGEVENT_READ, CitrineDoorLockedScript
-	bg_event 23, 21, BGEVENT_READ, CitrineDoorBiomedicalScript
+	bg_event  5, 15, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event  7, 19, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event  5, 27, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 11, 33, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 11, 39, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 29, 33, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 31, 23, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 33, 19, BGEVENT_UP, CitrineDoorLockedScript
+	bg_event 23, 21, BGEVENT_UP, CitrineDoorBiomedicalScript
 
 
 	def_object_events
