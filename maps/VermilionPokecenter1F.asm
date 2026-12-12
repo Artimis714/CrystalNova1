@@ -19,23 +19,11 @@ VermilionPokecenter1FNurseScript:
 	opentext
 	writetext VermilionPokeCentreCallAuthoritiestext
 	waitbutton
-	setevent EVENT_VERMILION_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_VERMILION
 	showemote EMOTE_SHOCK, VERMILIONPOKECENTER1F_OFFICER, 15
 	turnobject VERMILIONPOKECENTER1F_OFFICER, LEFT
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
+	sjump VermilionPokecenterArrestScript
+
 
 OfficerReggieScript:
 	faceplayer
@@ -49,6 +37,10 @@ OfficerReggieScript:
 	end
 
 .UnderArrest:
+	sjump VermilionPokecenterArrestScript
+
+
+VermilionPokecenterArrestScript:
 	setevent EVENT_VERMILION_ALERT
 	clearevent EVENT_BEAT_CITY_POLICE_VERMILION
 	playmusic MUSIC_OFFICER_ENCOUNTER
@@ -58,10 +50,14 @@ OfficerReggieScript:
 	farwritetext KantoOfficerSpendNextMonth
 	waitbutton
 	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
 
 VermilionPokecenter1FFishingGuruScript:

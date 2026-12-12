@@ -19,32 +19,11 @@ CeladonPokecenter1FNurseScript:
 	opentext
 	writetext CeledonPokeCentreCallAuthoritiestext
 	waitbutton
-	setevent EVENT_CELADON_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_CELADON
 	showemote EMOTE_SHOCK, CELADONPOKECENTER1F_OFFICER, 15
 	turnobject CELADONPOKECENTER1F_OFFICER, LEFT
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
+	sjump CeladonPokecenterArrestScript
 
-CeladonPokecenter1FGentlemanScript:
-	jumpstd HappinessCheckScript
-
-CeladonPokecenter1FCooltrainerFScript:
-	jumptextfaceplayer CeladonPokecenter1FCooltrainerFText
-
-CeladonPokecenter1FPharmacistScript:
-	jumptextfaceplayer CeladonPokecenter1FPharmacistText
 
 OfficerCeledonPokeScript:
 	faceplayer
@@ -58,6 +37,10 @@ OfficerCeledonPokeScript:
 	end
 
 .UnderArrest:
+	sjump CeladonPokecenterArrestScript
+
+
+CeladonPokecenterArrestScript:
 	setevent EVENT_CELADON_ALERT
 	clearevent EVENT_BEAT_CITY_POLICE_CELADON
 	playmusic MUSIC_OFFICER_ENCOUNTER
@@ -67,11 +50,24 @@ OfficerCeledonPokeScript:
 	farwritetext KantoOfficerSpendNextMonth
 	waitbutton
 	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
+
+CeladonPokecenter1FGentlemanScript:
+	jumpstd HappinessCheckScript
+
+CeladonPokecenter1FCooltrainerFScript:
+	jumptextfaceplayer CeladonPokecenter1FCooltrainerFText
+
+CeladonPokecenter1FPharmacistScript:
+	jumptextfaceplayer CeladonPokecenter1FPharmacistText
 
 
 CeladonPokecenter1FCooltrainerFText:

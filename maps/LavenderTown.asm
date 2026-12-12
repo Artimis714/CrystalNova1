@@ -52,35 +52,7 @@ LavenderTownYoungsterScript:
 	jumptextfaceplayer LavenderTownYoungsterText
 
 LavenderTownPrisonScript:
-	faceplayer
-	opentext
-	checkitem KANTO_PAPERS
-	iffalse .Alert
-	checkevent EVENT_LAVENDER_ALERT
-	iftrue .GetAwayfromMe
-	writetext LavenderTownPrisonText
-	waitbutton
-	closetext
 	end
-
-.Alert:
-	writetext LavenderTownPrisonText2
-	showemote EMOTE_SHOCK, LAVENDERTOWN_OFFICER, 15
-	writetext CallingForBackupText
-	showemote EMOTE_SHOCK, PLAYER, 15
-	waitbutton
-	closetext
-	setevent EVENT_LAVENDER_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_LAVENDER
-	end
-
-.GetAwayfromMe:
-	writetext LavenderTownPrisonText3
-	waitbutton
-	closetext
-	end
-
-	jumptextfaceplayer LavenderTownPrisonText
 
 LavenderTownSign:
 	jumptext LavenderTownSignText
@@ -164,54 +136,6 @@ LavenderPoliceWinText:
 	line "go."
 	done
 
-LavenderTownPrisonText:
-	text "HALT!"
-
-	para "..."
-	line "..."
-
-	para "Let's see some ID"
-	line "kiddo."
-
-	para "..."
-	line "..."
-
-	para "Be on your way,"
-	line "kid!"
-	done
-
-LavenderTownPrisonText2:
-	text "HALT!"
-
-	para "..."
-	line "..."
-
-	para "Let's see some ID"
-	line "kiddo."
-
-	para "..."
-	line "..."
-
-	para "You don't have"
-	line "KANTO ID!"
-	done
-
-CallingForBackupText:
-	text "If I could leave"
-	line "my post, you'd be"
-	cont "under arrest!"
-
-	para "I'm calling for"
-	line "backup!"
-	done
-
-LavenderTownPrisonText3:
-	text "Backup is on its"
-	line "way!"
-
-	para "Better run!"
-	done
-
 LavenderTownPokefanMText:
 	text "That's quite some"
 	line "building, eh?"
@@ -269,7 +193,7 @@ LavenderTownSignText:
 	done
 
 KantoRadioStationSignText:
-	text "TOWER OF DEATH"
+	text "#TOWER"
 	done
 
 VolunteerPokemonHouseSignText:
@@ -278,7 +202,7 @@ VolunteerPokemonHouseSignText:
 	done
 
 SoulHouseSignText:
-	text "KANTO MINIMUM"
+	text "KANTO MEDIUM"
 	line "SECURITY PRISON"
 	done
 
@@ -291,7 +215,7 @@ LavenderTown_MapEvents:
 	warp_event  3, 13, LAVENDER_SPEECH_HOUSE, 1
 	warp_event  7, 13, LAVENDER_NAME_RATER, 1
 	warp_event  1,  5, LAVENDER_MART, 2
-	warp_event 16, 11, LAV_RADIO_TOWER_1F, 2
+	warp_event 16, 11, SEAFOAM_GYM, 1
 	warp_event 14,  5, LAV_RADIO_TOWER_1F, 2
 
 	def_coord_events

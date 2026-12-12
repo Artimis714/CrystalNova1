@@ -39,6 +39,18 @@ VermilionCityPrisonGuardArrivalScript:
 	clearevent EVENT_PRISON_GUARD_MOVED
 	appear VERMILIONCITY_OFFICER
 	setscene SCENE_VERMILIONCITY_NOOP
+	checkevent EVENT_DEPORTED_FROM_KANTO
+	iffalse .NoArrival
+	turnobject PLAYER, UP
+	opentext
+	writetext DeportedtoJohtoText
+	waitbutton
+	closetext
+	clearevent EVENT_DEPORTED_FROM_KANTO
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	waitsfx
+	warp NEW_BARK_TOWN, 13, 6
 	end
 
 .NoArrival:
@@ -69,6 +81,9 @@ VermilionPrisonGuard:
 	writetext OfficerJerichoAfterText
 	waitbutton
 	closetext
+	clearevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_2
+	clearevent EVENT_WARDEN_1
 	applymovement VERMILIONCITY_OFFICER, VermilionCityovementData_OfficertoSide
 	end
 
@@ -94,6 +109,9 @@ VermilionPrisonGuard:
 	writetext OfficerJerichoAfterText
 	waitbutton
 	closetext
+	clearevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_2
+	clearevent EVENT_WARDEN_1
 	applymovement VERMILIONCITY_OFFICER, VermilionCityovementData_OfficertoSide
 	end
 
@@ -539,6 +557,15 @@ OfficerJerichoDaytimeText:
 	para "You're trying to"
 	line "get into the"
 	cont "prison?"
+	done
+
+DeportedtoJohtoText:
+	text "We can't let you"
+	line "loose on KANTO"
+	cont "soil." 
+
+	para "You're being"
+	line "deported to JOHTO."
 	done
 
 

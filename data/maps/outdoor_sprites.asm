@@ -142,8 +142,7 @@ FuchsiaGroupSprites:
 CitrineCityGroupSprites:
 IndigoGroupSprites:
 ; Route23
-	db SPRITE_SWIMMER_GIRL
-	db SPRITE_SWIMMER_GUY
+	db SPRITE_OFFICER
 	db SPRITE_OFFICER_JENNY
 	db SPRITE_BEAUTY
 	db SPRITE_FISHER
@@ -151,7 +150,7 @@ IndigoGroupSprites:
 	db SPRITE_LASS
 	db SPRITE_POKEFAN_F
 	db SPRITE_GENTLEMAN
-	; 9 of max 9 walking sprites
+	; 8 of max 9 walking sprites
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 	db SPRITE_YOUNGSTER

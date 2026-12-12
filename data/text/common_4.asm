@@ -25,6 +25,30 @@ KantoOfficerHaveaNiceDay::
 	line "Have a nice visit."
 	done
 
+SeviiOfficerHaveaNiceDay::
+	text "Those badges aren't"
+	line "from around here."
+
+	para "..."
+	line "..."
+
+	para "And you have an"
+	line "accent."
+
+	para "Let's see your"
+	line "proof of KANTO"
+	cont "CITIZENSHIP."
+
+	para "..."
+	line "..."
+
+	para "Fair enough. My"
+	line "mistake."
+
+	para "You're free to go."
+	line "Have a nice visit."
+	done
+
 MyMistakeText::
 	text "Hey kid, you seem"
 	line "suspicious."
@@ -97,6 +121,33 @@ KantoOfficerStopRightThere::
 	cont "coming with me!"
 	done
 
+SeviiOfficerStopRightThere::
+	text "STOP RIGHT THERE!"
+
+	para "..."
+	line "..."
+
+	para "Alright kid, I'm"
+	line "gonna need to see"
+	cont "some paperwork!"
+
+	para "Present you proof"
+	line "of CITIZENSHIP."
+
+	para "..."
+	line "..."
+
+	para "I know you're in"
+	line "SEVII now."
+
+	para "we follow KANTO"
+	line "laws, and don't"
+
+	para "take kindly your"
+	line "people. You're"
+	cont "coming with me."
+	done
+
 KantoOfficerSpendNextMonth::
 	text "Alright kid, I"
 	line "hope you've enjoyed"
@@ -124,6 +175,37 @@ KantoOfficerSpendNextMonth::
 	line "home, after we"
 	cont "release you."
 	done
+
+SeviiOfficerSpendNextMonth::
+	text "After what your"
+	line "people did to"
+	cont "CINNABAR."
+
+	para "..."
+	line "..."
+
+	para "I wish I could do"
+	line "worse. But a month"
+
+	para "in VERMILION's"
+	line "MAXIMUM SECURITY"
+	cont "PRISON will have"
+	cont "to be enough."
+
+	para "..."
+	line "..."
+
+	para "Life isn't fair."
+	line "Get over it."
+
+	para "..."
+	line "..."
+
+	para "Yeah, yeah, off to"
+	line "JOHTO when you're"
+	cont "out."
+	done
+
 
 KantoOfficerDontTellAnybody::
 	text "Alright kid, you"

@@ -492,7 +492,6 @@ SECTION "Map Scripts 33", ROMX
 
 INCLUDE "maps/ThunderSea.asm"
 INCLUDE "maps/CitrineCity.asm"
-INCLUDE "maps/CitrinePokecenter.asm"
 INCLUDE "maps/CitrineCoralGate.asm"
 INCLUDE "maps/CitrineGreenGate.asm"
 INCLUDE "maps/CitrineFlorist.asm"
@@ -501,7 +500,6 @@ INCLUDE "maps/MossIsle.asm"
 INCLUDE "maps/MossForest.asm"
 INCLUDE "maps/AgathasHouse.asm"
 INCLUDE "maps/GreenSea.asm"
-INCLUDE "maps/MossPokecenter.asm"
 INCLUDE "maps/MossGreenGate.asm"
 INCLUDE "maps/MossWhisperGate.asm"
 INCLUDE "maps/TanobyRuinsF1.asm"
@@ -521,7 +519,6 @@ INCLUDE "maps/BreakwaterCave1.asm"
 INCLUDE "maps/BreakwaterIsle.asm"
 INCLUDE "maps/BreakwaterHouse1.asm"
 INCLUDE "maps/BreakwaterHouse2.asm"
-INCLUDE "maps/BreakwaterPokecenter.asm"
 INCLUDE "maps/BreakwaterMart.asm"
 INCLUDE "maps/CitrineMayorF1.asm"
 INCLUDE "maps/CitrineMayorF2.asm"
@@ -532,7 +529,6 @@ INCLUDE "maps/CitrineHouse6.asm"
 
 SECTION "Map Scripts 35", ROMX
 INCLUDE "maps/ViridianCityGate.asm"
-
 
 
 SECTION "Map Scripts 36", ROMX
@@ -603,3 +599,12 @@ INCLUDE "maps/TempestIsleCave3.asm"
 
 SECTION "Tempest Cave Maps 4", ROMX
 INCLUDE "maps/TempestIsleCave4.asm"
+
+SECTION "Moss PokeCenter Map", ROMX
+INCLUDE "maps/CitrinePokecenter.asm"
+
+SECTION "Breakwater Pokecenter Map", ROMX
+INCLUDE "maps/BreakwaterPokecenter.asm"
+
+SECTION "Moss Pokecenter Map", ROMX
+INCLUDE "maps/MossPokecenter.asm"

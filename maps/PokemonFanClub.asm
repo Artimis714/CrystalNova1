@@ -1,10 +1,12 @@
 	object_const_def
 	const POKEMONFANCLUB_CHAIRMAN
 	const POKEMONFANCLUB_RECEPTIONIST
-	const POKEMONFANCLUB_CLEFAIRY_GUY
-	const POKEMONFANCLUB_TEACHER
-	const POKEMONFANCLUB_FAIRY
-	const POKEMONFANCLUB_ODDISH
+	const POKEMONFANCLUB_CLEFAIRYGUY
+	const POKEMONFANCLUB_ROCKETGIRL
+	const POKEMONFANCLUB_DOLL
+	const POKEMONFANCLUB_BAYLEEF
+	const POKEMONFANCLUB_WARDEN1
+	const POKEMONFANCLUB_WARDEN2
 
 PokemonFanClub_MapScripts:
 	def_scene_scripts
@@ -20,50 +22,17 @@ PokemonFanClubSetVermilionPrisonGuardSceneCallback:
 	endcallback
 
 PokemonFanClubCheckPrisonDoorsCallback:
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iffalse .Door1Locked
-	changeblock 1, 6, $4F
-	changeblock 1, 5, $4A
-	sjump .Door2
-
-.Door1Locked:
 	changeblock 1, 6, $4E
 	changeblock 1, 5, $05
-
-.Door2:
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
-	iffalse .Door2Locked
-	changeblock 7, 6, $4D
-	changeblock 7, 5, $4A
-	sjump .Door3
-
-.Door2Locked:
 	changeblock 7, 6, $45
 	changeblock 7, 5, $05
-
-.Door3:
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
-	iffalse .Door3Locked
-	changeblock 11, 6, $4F
-	changeblock 11, 5, $4A
-	sjump .Door4
-
-.Door3Locked:
 	changeblock 11, 6, $4E
 	changeblock 11, 5, $05
-
-.Door4:
-	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
-	iffalse .Door4Locked
-	changeblock 17, 6, $4D
-	changeblock 17, 5, $4A
-	endcallback
-
-.Door4Locked:
 	changeblock 17, 6, $45
 	changeblock 17, 5, $05
+	changeblock 23, 6, $4E
+	changeblock 23, 5, $05
 	endcallback
-
 
 PrisonDoor1Script:
 	opentext
@@ -192,7 +161,6 @@ PrisonDoor4Script:
 	closetext
 	end
 
-
 PokemonFanClubChairmanScript:
 	faceplayer
 	playmusic MUSIC_ROCKET_ENCOUNTER
@@ -258,7 +226,7 @@ PokemonFanClubClefairyGuyScript:
 	waitsfx
 	giveitem LOST_ITEM
 	iffalse .NoRoom
-	disappear POKEMONFANCLUB_FAIRY
+	disappear POKEMONFANCLUB_DOLL
 	writetext PokemonFanClubPlayerReceivedDollText
 	playsound SFX_KEY_ITEM
 	waitsfx
@@ -331,7 +299,7 @@ PokemonFanClubTeacherScript:
 	waitsfx
 	givepoke BAYLEEF, 17
 	setevent EVENT_GOT_BAYLEEF
-	disappear POKEMONFANCLUB_ODDISH
+	disappear POKEMONFANCLUB_BAYLEEF
 	writetext PokemonFanClubTeacherBayleefMayEvolveText
 	waitbutton
 	closetext
@@ -374,7 +342,7 @@ PokemonFanClubBayleefScript:
 
 .Abandoned:
 	pause 15
-	showemote EMOTE_SAD, POKEMONFANCLUB_ODDISH, 15
+	showemote EMOTE_SAD, POKEMONFANCLUB_BAYLEEF, 15
 	cry BAYLEEF
 	writetext AbandonedBayleefText
 	yesorno
@@ -386,7 +354,7 @@ PokemonFanClubBayleefScript:
 	loadwildmon BAYLEEF, 17
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCESHINY
 	startbattle
-	disappear POKEMONFANCLUB_ODDISH
+	disappear POKEMONFANCLUB_BAYLEEF
 	reloadmapafterbattle
 	end
 
@@ -394,7 +362,7 @@ PokemonFanClubBayleefScript:
 	writetext NotWorthCatchingText
 	closetext
 	pause 15
-	showemote EMOTE_SAD, POKEMONFANCLUB_ODDISH, 15
+	showemote EMOTE_SAD, POKEMONFANCLUB_BAYLEEF, 15
 	cry BAYLEEF
 	end
 
@@ -408,6 +376,138 @@ VermilionPrisonWardenScript:
 	waitbutton
 	closetext
 	end
+
+VermilionPrisonWardenScript2:
+	checkevent EVENT_WARDEN_2
+	iftrue .Door5Script
+	; Warden approaches the cell door.
+	applymovement POKEMONFANCLUB_WARDEN2, PrisonWardenApproachDoorMovement
+	pause 16
+	opentext
+	writetext FreetogoText
+	waitbutton
+	closetext
+	; Unlock Cell 5.
+	playsound SFX_TRANSACTION
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+	changeblock 23, 6, $4F
+	changeblock 23, 5, $4A
+	reloadmappart
+
+	; Player meets Warden at the doorway.
+	; (Player 23, 6; Warden 23, 7.)
+	showemote EMOTE_SHOCK, PLAYER, 15
+	applymovement PLAYER, PlayerMeetWardenMovement
+	pause 24
+
+	opentext
+	writetext FollowMePrisonText
+	waitbutton
+	closetext
+
+	follow POKEMONFANCLUB_WARDEN2, PLAYER
+	applymovement POKEMONFANCLUB_WARDEN2, PrisonWardenEscortMovement
+	stopfollow
+	turnobject POKEMONFANCLUB_WARDEN2, RIGHT
+
+	opentext
+	writetext PrisonWardenPartingText
+	waitbutton
+	closetext
+
+	applymovement PLAYER, PrisonWardenPlayerExitMovement
+	playsound SFX_ENTER_DOOR
+	warp VERMILION_CITY, 8, 13
+	end
+
+.Door5Script
+	opentext
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+	iftrue .Open
+	checkitem KEY_CHAIN
+	iffalse .Locked
+	checkevent EVENT_GOT_PRISON_KEY
+	iffalse .Locked
+
+	playsound SFX_TRANSACTION
+	writetext PokemonFanClubPrisonDoorUnlockedText
+	waitbutton
+	closetext
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+	changeblock 23, 6, $4F
+	changeblock 23, 5, $4A
+	reloadmappart
+	end
+
+.Locked:
+	writetext PokemonFanClubPrisonDoorLockedText
+	waitbutton
+	closetext
+	end
+
+.Open:
+	writetext PokemonFanClubPrisonDoorOpenText
+	waitbutton
+	closetext
+	end
+
+DummyPrisonScript:
+	end
+
+PrisonWardenApproachDoorMovement:
+	; From (24, 8) to (23, 7).
+	step_left
+	step_up
+	step_end
+
+
+PlayerMeetWardenMovement:
+	step_down
+	step_end
+
+PrisonWardenEscortMovement:
+	; From (23, 7), down to (23, 8),
+	; then left to (6, 8).
+	step_down
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_left
+	step_end
+
+
+PrisonWardenPlayerExitMovement:
+	step_down
+	step_end
+
+
+FreetogoText:
+	text "Alright <PLAYER>"
+	line "you're free to go."
+	done
+
+FollowMePrisonText:
+	text "Let's make this"
+	line "quick."
+	done
+
+PrisonWardenPartingText:
+	text "Don't make a habit"
+	line "of coming back."
+	done
 
 PokemonFanClubPrisonDoorLockedText:
 	text "The cell door is"
@@ -885,14 +985,14 @@ PokemonFanClub_MapEvents:
 	bg_event  7,  6, BGEVENT_READ, PrisonDoor2Script
 	bg_event 11,  6, BGEVENT_READ, PrisonDoor3Script
 	bg_event 17,  6, BGEVENT_READ, PrisonDoor4Script
+	bg_event 23,  6, BGEVENT_READ, VermilionPrisonWardenScript2
 
 	def_object_events
-
-	def_object_events
-	object_event  6,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, EVENT_PRISON_ROCKETS
-	object_event 10,  3, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubReceptionistScript, EVENT_PRISON_ROCKETS
-	object_event 16,  3, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
-	object_event  0,  3, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubTeacherScript, EVENT_PRISON_ROCKETS
+	object_event  6,  4, SPRITE_ROCKET, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, EVENT_PRISON_ROCKETS
+	object_event 11,  4, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubReceptionistScript, EVENT_PRISON_ROCKETS
+	object_event 16,  4, SPRITE_ROCKET, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
+	object_event  2,  4, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubTeacherScript, EVENT_PRISON_ROCKETS
 	object_event 19,  4, SPRITE_FAIRY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
 	object_event  2,  3, SPRITE_BAYLEEF, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PokemonFanClubBayleefScript, EVENT_GOT_BAYLEEF
-	object_event 11,  8, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, VermilionPrisonWardenScript, -1
+	object_event 11,  8, SPRITE_OFFICER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 9, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, VermilionPrisonWardenScript, EVENT_WARDEN_1
+	object_event 24,  8, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DummyPrisonScript, EVENT_WARDEN_2

@@ -18,23 +18,11 @@ CinnabarPokecenter1FNurseScript:
 	opentext
 	writetext CinnabarPokeCentreCallAuthoritiestext
 	waitbutton
-	setevent EVENT_CINNABAR_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_CINNABAR
 	showemote EMOTE_SHOCK, CINNABARPOKECENTER1F_OFFICER, 15
 	turnobject CINNABARPOKECENTER1F_OFFICER, LEFT
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
+	sjump CinnabarPokecenterArrestScript
+
 
 OfficerCinnabarPokeScript:
 	faceplayer
@@ -43,24 +31,32 @@ OfficerCinnabarPokeScript:
 	iffalse .UnderArrest
 	clearevent EVENT_CINNABAR_ALERT
 	setevent EVENT_BEAT_CITY_POLICE_CINNABAR
-	farwritetext KantoOfficerHaveaNiceDay
+	farwritetext SeviiOfficerHaveaNiceDay
 	closetext
 	end
 
 .UnderArrest:
+	sjump CinnabarPokecenterArrestScript
+
+
+CinnabarPokecenterArrestScript:
 	setevent EVENT_CINNABAR_ALERT
 	clearevent EVENT_BEAT_CITY_POLICE_CINNABAR
 	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
+	farwritetext SeviiOfficerStopRightThere
 	waitbutton
 	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
+	farwritetext SeviiOfficerSpendNextMonth
 	waitbutton
 	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
 
 CinnabarPokecenter1FCooltrainerFScript:

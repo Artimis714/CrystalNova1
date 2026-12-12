@@ -828,6 +828,10 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass OFFICER_JENNY ; 4c
 	const JENNY1
+	const JENNY2
+	const JENNY3
+	const JENNY4
+	const JENNY5
 
 	trainerclass MAINO ; 4d
 	const PASAPI

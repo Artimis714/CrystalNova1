@@ -40,15 +40,19 @@ Route6OfficerScript:
 	waitbutton
 	showemote EMOTE_SHOCK, PLAYER, 15
 	farwritetext KantoOfficerSpendNextMonth
+	waitbutton
+	closetext
 	setevent EVENT_SAFFRON_ALERT
 	setevent EVENT_VERMILION_ALERT
 	clearevent EVENT_BEAT_CITY_POLICE_VERMILION
-	waitbutton
-	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
 
 .OurMistake:

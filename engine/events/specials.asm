@@ -459,5 +459,43 @@ NameShiny:
 	db "SHINY@"
 
 SusieQCheckLeafQuantity:
-    farcall SusieQ_CheckLeafQuantity
-    ret
+	farcall SusieQ_CheckLeafQuantity
+	ret
+
+AdvanceRTCForPrison::
+	call GetClock
+
+	; Add six hours.
+	ldh a, [hRTCHours]
+	add 6
+	cp 24
+	jr c, .StoreHours
+
+	sub 24
+	ldh [hRTCHours], a
+
+	; Six hours crossed midnight: add one day.
+	ldh a, [hRTCDayLo]
+	inc a
+	ldh [hRTCDayLo], a
+	jr .AddDays
+
+.StoreHours:
+	ldh [hRTCHours], a
+
+.AddDays:
+	; Add the remaining 29 days.
+	ldh a, [hRTCDayLo]
+	add 29
+	ldh [hRTCDayLo], a
+	jr nc, .WriteClock
+
+	; Carry into the ninth day-counter bit.
+	ldh a, [hRTCDayHi]
+	set 0, a
+	ldh [hRTCDayHi], a
+
+.WriteClock:
+	call SetClock
+	call UpdateTime
+	ret

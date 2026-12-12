@@ -19,37 +19,28 @@ SaffronPokecenter1FNurseScript:
 	opentext
 	writetext SaffronPokeCentreCallAuthoritiestext
 	waitbutton
-	setevent EVENT_SAFFRON_ALERT
 	showemote EMOTE_SHOCK, SAFFRONPOKECENTER1F_OFFICER, 15
 	turnobject SAFFRONPOKECENTER1F_OFFICER, LEFT
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
+	sjump SaffronPokecenterArrestScript
+
 
 OfficerSaffronPokeScript:
 	faceplayer
 	opentext
 	checkitem KANTO_PAPERS
-	iffalse .NoFight
-	checkevent EVENT_SAFFRON_ALERT
-	iftrue .UnderArrest
+	iffalse .UnderArrest
+	clearevent EVENT_SAFFRON_ALERT
 	farwritetext KantoOfficerHaveaNiceDay
 	closetext
 	end
 
 .UnderArrest:
-	checkitem KANTO_PAPERS
-	iftrue .NoFight
+	sjump SaffronPokecenterArrestScript
+
+
+SaffronPokecenterArrestScript:
+	setevent EVENT_SAFFRON_ALERT
 	playmusic MUSIC_OFFICER_ENCOUNTER
 	farwritetext KantoOfficerStopRightThere
 	waitbutton
@@ -57,17 +48,14 @@ OfficerSaffronPokeScript:
 	farwritetext KantoOfficerSpendNextMonth
 	waitbutton
 	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
-
-.NoFight
-	farwritetext KantoOfficerHaveaNiceDay
-	clearevent EVENT_SAFFRON_ALERT
-	waitbutton
-	closetext
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
 
 SaffronPokecenter1FTeacherScript:

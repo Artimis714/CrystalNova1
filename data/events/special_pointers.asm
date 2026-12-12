@@ -187,3 +187,4 @@ SpecialsPointers::
 	add_special MoveRelearner
 	add_special SusieQCheckLeafQuantity
 	add_special DisplayMewPuzzleImage
+	add_special AdvanceRTCForPrison

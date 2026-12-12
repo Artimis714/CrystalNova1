@@ -3,19 +3,17 @@
 
 SeafoamGym_MapScripts:
 	def_scene_scripts
-	scene_script SeafoamGymNoopScene ; unusable
 
 	def_callbacks
 
-SeafoamGymNoopScene:
-	end
-
-
+; Map Scripts
 
 SeafoamGym_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
+	warp_event  4,  9, LAVENDER_TOWN, 6
+	warp_event  5,  9, LAVENDER_TOWN, 6
 
 	def_coord_events
 

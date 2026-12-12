@@ -23,29 +23,11 @@ FuchsiaPokecenter1FNurseScript:
 	opentext
 	writetext FuchsiaPokeCentreCallAuthoritiestext
 	waitbutton
-	setevent EVENT_FUCHSIA_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_FUCHSIA
 	showemote EMOTE_SHOCK, FUCHSIAPOKECENTER1F_OFFICER, 15
 	turnobject FUCHSIAPOKECENTER1F_OFFICER, LEFT
 	turnobject PLAYER, RIGHT
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
+	sjump FuchsiaPokecenterArrestScript
 
-FuchsiaPokecenter1FCooltrainerMScript:
-	jumptextfaceplayer FuchsiaPokecenter1FCooltrainerMText
-
-FuchsiaPokecenter1FCooltrainerFScript:
-	jumptextfaceplayer FuchsiaPokecenter1FCooltrainerFText
 
 OfficerFuchsiaPokeScript:
 	faceplayer
@@ -59,6 +41,10 @@ OfficerFuchsiaPokeScript:
 	end
 
 .UnderArrest:
+	sjump FuchsiaPokecenterArrestScript
+
+
+FuchsiaPokecenterArrestScript:
 	setevent EVENT_FUCHSIA_ALERT
 	clearevent EVENT_BEAT_CITY_POLICE_FUCHSIA
 	playmusic MUSIC_OFFICER_ENCOUNTER
@@ -68,11 +54,21 @@ OfficerFuchsiaPokeScript:
 	farwritetext KantoOfficerSpendNextMonth
 	waitbutton
 	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	special AdvanceRTCForPrison
 	playsound SFX_WARP_TO
 	special FadeOutPalettes
 	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
+
+FuchsiaPokecenter1FCooltrainerMScript:
+	jumptextfaceplayer FuchsiaPokecenter1FCooltrainerMText
+
+FuchsiaPokecenter1FCooltrainerFScript:
+	jumptextfaceplayer FuchsiaPokecenter1FCooltrainerFText
 
 FuchsiaPokecenter1FJanineImpersonatorScript:
 	faceplayer
