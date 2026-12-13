@@ -6,6 +6,8 @@
 	const VIRIDIANCITY_OFFICER1
 	const VIRIDIANCITY_OFFICER2
 	const VIRIDIANCITY_OFFICER3
+	const VIRIDIANCITY_OFFICERJENNY1
+	const VIRIDIANCITY_OFFICERJENNY2
 
 ViridianCity_MapScripts:
 	def_scene_scripts
@@ -141,6 +143,62 @@ ViridianTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+ViridianJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY1, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6, ViridianPoliceSeenText, ViridianPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext ViridianJennyGossipText
+	waitbutton
+	closetext
+	end
+
+ViridianJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext ViridianJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_VIRIDIAN_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_VIRIDIAN
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+ViridianJennyGossipText:
+	text "I hear PEWTER"
+	line "JENNY has pricey"
+	cont "tastes."
+
+	para "Must be nice to"
+	line "have rich in-laws."
+
+	para "She always did"
+	line "like the finer"
+	cont "things in life."
+	done
 
 ViridianPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -364,26 +422,28 @@ ViridianCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 32,  7, VIRIDIAN_GYM, 1
+	warp_event 32,  5, VIRIDIAN_GYM, 1
 	warp_event 21,  9, VIRIDIAN_NICKNAME_SPEECH_HOUSE, 1
 	warp_event 29, 19, VIRIDIAN_MART, 2
-	warp_event 23, 25, VIRIDIAN_POKECENTER_1F, 1
+	warp_event 23, 23, VIRIDIAN_POKECENTER_1F, 1
 
 	def_coord_events
 
 	def_bg_events
 	bg_event 19,  1, BGEVENT_READ, ToViridianForestSign
-	bg_event 17, 17, BGEVENT_READ, ViridianCitySign
-	bg_event 27,  7, BGEVENT_READ, ViridianGymSign
-	bg_event 19,  5, BGEVENT_READ, ViridianCityWelcomeSign
-	bg_event 24, 25, BGEVENT_READ, ViridianCityPokecenterSign
+	bg_event 31, 13, BGEVENT_READ, ViridianCitySign
+	bg_event 27,  5, BGEVENT_READ, ViridianGymSign
+	bg_event  7, 17, BGEVENT_READ, ViridianCityWelcomeSign
+	bg_event 24, 23, BGEVENT_READ, ViridianCityPokecenterSign
 	bg_event 30, 19, BGEVENT_READ, ViridianCityMartSign
 
 	def_object_events
 	object_event 19,  7, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
-	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_VIRIDIAN_ALERT
+	object_event 30,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_VIRIDIAN_ALERT
 	object_event  6, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
-	object_event 17, 21, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1
+	object_event 33, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 3, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ViridianCityYoungsterScript, -1
 	object_event 18,  4, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, ViridianTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_VIRIDIAN
 	object_event  6, 18, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, ViridianTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_VIRIDIAN
-	object_event 28, 32, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, ViridianTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_VIRIDIAN
+	object_event 29, 30, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, ViridianTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_VIRIDIAN
+	object_event 21, 18, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, ViridianJenny1Trainer, EVENT_BEAT_CITY_POLICE_VIRIDIAN
+	object_event 22, 18, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 4, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianJenny2Script, EVENT_VIRIDIAN_ALERT

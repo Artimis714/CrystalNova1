@@ -121,6 +121,28 @@ KantoOfficerStopRightThere::
 	cont "coming with me!"
 	done
 
+JennyOfficerStopRightThere::
+	text "STOP RIGHT THERE!"
+
+	para "..."
+	line "..."
+
+	para "On behalf of the"
+	line "KANTO IMPERIAL"
+	cont "GOVERNMENT, I'm"
+	cont "gonna need to see"
+	cont "some ID."
+
+	para "..."
+	line "..."
+
+	para "Excuses, excuses"
+	line "I don't have time"
+	cont "for excuses."
+
+	para "Come with me kid."
+	done
+
 SeviiOfficerStopRightThere::
 	text "STOP RIGHT THERE!"
 
@@ -174,6 +196,27 @@ KantoOfficerSpendNextMonth::
 	para "We'll ship you."
 	line "home, after we"
 	cont "release you."
+	done
+
+JennyOfficerSpendNextMonth::
+	text "Rules are rules"
+
+	para "..."
+	line "..."
+
+	para "You're coming with"
+	line "me!"
+
+	para "..."
+	line "..."
+
+	para "The other JENNYs"
+	line "are too soft on"
+	cont "crime."
+
+	para "We'll ship you"
+	line "home after you've"
+	cont "served your time!"
 	done
 
 SeviiOfficerSpendNextMonth::
@@ -1063,68 +1106,6 @@ NoSilverLeafText::
 	para "Wanna Trade?"
 	done
 
-CandyShopOpenSignText::
-	text "Susie Q's RARE"
-	line "CANDY SHOP is open"
-	cont "for business." 
-
-	para "Bring in GOLD and"
-	line "SILVER Leaves!"
-	done
-
-CandyShopOpenSoonSignText::
-	text "Susie Q's RARE"
-	line "CANDY SHOP!"
-	cont "Coming Soon!"
-	done
-
-VTCandyShopOpenText::
-	text "It's so nice that"
-	line "a RARE CANDY SHOP"
-	cont "opened in town."
-	done
-
-VTCandyShopSoonText::
-	text "Did you hear? The"
-	line "Mart closed, and"
-
-	para "some woman named"
-	line "Susie Q is opening"
-	cont "a RARE CANDY SHOP!"
-	done
-
-GrumpCandyShopSoonText::
-	text "The damn MART is"
-	line "closed! Some lady"
-
-	para "is replacing it"
-	line "with a RARE CANDY"
-	cont "SHOP."
-
-	para "How am I supposed"
-	line "to build anything"
-
-	para "with the damn MART"
-	line "shut?"
-	done
-
-GrumpCandyShopOpenText::
-	text "I can't believe"
-	line "they opened a" 
-	cont "candy store!"
-
-	para "How am supposed to"
-	line "build anything?"
-	done
-
-VMartText::
-	text "Vermilion City"
-	line "MART."
-
-	para "Going out of"
-	line "Business Soon!"
-	done
-
 _KeyChainEmptyText::
 	text "Key Chain holds:"
 	line "House Key"
@@ -1166,3 +1147,23 @@ RuinedBuildingText::
 	para "The rubble hasn't"
 	line "been cleared yet."
 	done 
+
+JennyLetsSeeSomePapersText::
+	text "Stop right there!"
+
+	para "Let's see some"
+	line "paperwork."
+
+	para "..."
+	line "..."
+
+	para "Oh, I see. Sorry,"
+	line "for bothering you."
+
+	para "..."
+	line "..."
+
+	para "No, you must be"
+	line "thinking of one of"
+	cont "the other JENNYs."
+	done

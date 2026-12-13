@@ -49,9 +49,8 @@ PewterGroupSprites:
 	db SPRITE_GRAMPS
 	db SPRITE_OFFICER
 	db SPRITE_COOLTRAINER_F
-	db SPRITE_SWIMMER_GIRL
-	db SPRITE_SWIMMER_GUY
-	; max 9 of 9 walking sprites
+	db SPRITE_OFFICER_JENNY
+	; max 8 of 9 walking sprites
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
 	db 0 ; end

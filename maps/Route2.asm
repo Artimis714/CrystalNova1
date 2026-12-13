@@ -31,8 +31,8 @@ Route2_MapEvents:
 	warp_event  6, 15, ROUTE_2_GATE, 1
 	warp_event  7, 15, ROUTE_2_GATE, 2
 	warp_event 12,  7, DIGLETTS_CAVE, 3
-	warp_event 16, 32, VIRIDIAN_CITYGATE, 1
-	warp_event 16, 33, VIRIDIAN_CITYGATE, 2
+	warp_event 16, 26, VIRIDIAN_CITYGATE, 1
+	warp_event 16, 27, VIRIDIAN_CITYGATE, 2
 
 	def_coord_events
 
