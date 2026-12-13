@@ -9,6 +9,8 @@
 	const VERMILIONCITY_PRISON_GUARD2
 	const VERMILIONCITY_OFFICER2
 	const VERMILIONCITY_OFFICER3
+	const VERMILIONCITY_JENNY1
+	const VERMILIONCITY_JENNY2
 
 VermilionCity_MapScripts:
 	def_scene_scripts
@@ -255,6 +257,61 @@ VermilionTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+VermilionJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY4, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, VermilionPoliceSeenText, VermilionPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext VermilionJennyGossipText
+	waitbutton
+	closetext
+	end
+
+VermilionJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext VermilionJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_VERMILION_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_VERMILION
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+VermilionJennyGossipText:
+	text "MOSS JENNY once"
+	line "cheated at our"
+	cont "cook-off. I saw!"
+
+	para "She still says"
+	line "the pie was hers."
+
+	para "I know what she"
+	line "put in that pie."
+	done
 
 VermilionPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -592,19 +649,21 @@ VermilionCity_MapEvents:
 	bg_event  5, 21, BGEVENT_READ, VermilionGymSign
 	bg_event  9, 15, BGEVENT_READ, PokemonFanClubSign
 	bg_event 33,  9, BGEVENT_READ, VermilionCityDiglettsCaveSign
-	bg_event 27, 15, BGEVENT_READ, VermilionCityPortSign
+	bg_event 29, 17, BGEVENT_READ, VermilionCityPortSign
 	bg_event 10,  5, BGEVENT_READ, VermilionCityPokecenterSign
 	bg_event 22, 13, BGEVENT_READ, VermilionCityMartSign
-	bg_event 12, 21, BGEVENT_ITEM, VermilionCityHiddenFullHeal
+	bg_event 30,  7, BGEVENT_ITEM, VermilionCityHiddenFullHeal
 
 	def_object_events
-	object_event 18,  9, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
+	object_event 18,  8, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 4, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionCityTeacherScript, -1
 	object_event 23,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionMachopOwner, -1
 	object_event 26,  7, SPRITE_MACHOP, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_SCRIPT, 0, VermilionMachop, EVENT_VERMILION_ALERT
-	object_event 28, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
+	object_event 28, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, VermilionCitySuperNerdScript, -1
 	object_event 34,  8, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_BIGDOLLSYM, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VermilionSnorlax, EVENT_VERMILION_CITY_SNORLAX
 	object_event 18, 19, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VermilionGymBadgeGuy, -1
 	object_event  8, 14, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionPrisonGuard, EVENT_PRISON_GUARD_MOVED
 	object_event  7, 14, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionPrisonGuard2Script, EVENT_PRISON_GUARD_MOVED2
 	object_event 19, 27, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, VermilionTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_VERMILION
 	object_event 17,  6, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, VermilionTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_VERMILION
+	object_event 13, 16, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, VermilionJenny1Trainer, EVENT_BEAT_CITY_POLICE_VERMILION
+	object_event 16, 16, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, VermilionJenny2Script, EVENT_VERMILION_ALERT

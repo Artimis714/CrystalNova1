@@ -5,6 +5,8 @@
 	const LAVENDERTOWN_OFFICER
 	const LAVENDERTOWN_OFFICER_2
  	const LAVENDERTOWN_OFFICER_3
+	const LAVENDERTOWN_JENNY1
+	const LAVENDERTOWN_JENNY2
 
 LavenderTown_MapScripts:
 	def_scene_scripts
@@ -46,6 +48,49 @@ LavenderTownTeacherScript:
 	farwritetext GetAwayFromMeEhText
 	waitbutton
 	closetext
+	end
+
+LavenderJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY1, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7, LavenderPoliceSeenText, LavenderPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext LavenderJennyGossipText
+	waitbutton
+	closetext
+	end
+
+LavenderJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext LavenderJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_LAVENDER_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_LAVENDER
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
 	end
 
 LavenderTownYoungsterScript:
@@ -93,6 +138,17 @@ LavenderTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+LavenderJennyGossipText:
+	text "CINNABAR JENNY"
+	line "says I'm clumsy."
+
+	para "She failed her"
+	line "road test twice."
+
+	para "I wouldn't trust"
+	line "her with a bike."
+	done
 
 LavenderPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -235,3 +291,5 @@ LavenderTown_MapEvents:
 	object_event 16, 12, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, LavenderTownPrisonScript, -1
 	object_event 10,  8, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, LavenderTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_LAVENDER
 	object_event  2,  8, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, LavenderTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_LAVENDER
+	object_event 10,  4, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, LavenderJenny1Trainer, EVENT_BEAT_CITY_POLICE_LAVENDER
+	object_event  9,  4, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 1, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, LavenderJenny2Script, EVENT_LAVENDER_ALERT

@@ -8,6 +8,8 @@
 	const CITRINECITY_POKEFAN_F
 	const CITRINECITY_BEAUTY2
 	const CITRINECITY_COOLTRAINERM
+	const CITRINECITY_JENNY1
+	const CITRINECITY_JENNY2
 
 CitrineCity_MapScripts:
 	def_scene_scripts
@@ -126,6 +128,87 @@ CitrineCityMoveTutorNPC:
 
 CitrineCityTrainerHouseNPC:
 	jumptextfaceplayer CitrineCityTrainerHouseNPCText
+
+CitrineJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY5, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, CitrinePoliceSeenText, CitrinePoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext CitrineJennyGossipText
+	waitbutton
+	closetext
+	end
+
+CitrineJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext CitrineJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_CITRINE_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_CITRINE
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+CitrinePoliceSeenText:
+	text "HEY! YOU!!!"
+
+	para "STOP RIGHT THERE!"
+
+	para "..."
+	line "..."
+
+	para "You're wanted by"
+	line "the CITRINE"
+	cont "POLICE!"
+
+	para "..."
+	line "..."
+
+	para "You're under"
+	line "arrest!"
+	done
+
+CitrinePoliceWinText:
+	text "On behalf of the"
+	line "CITRINE POLICE"
+
+	para "You're free to"
+	line "go."
+	done
+
+CitrineJennyGossipText:
+	text "PEWTER JENNY"
+	line "calls me second"
+	cont "best of the rest."
+
+	para "I let her talk."
+
+	para "She's just jealous"
+	line "of my success."
+	done
 
 CitrineCityTrainerHouseNPCText:
 	text "I've come all the"
@@ -388,3 +471,5 @@ CitrineCity_MapEvents:
 	object_event 26, 32, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, MORN | DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC7, -1
 	object_event 19, 16, SPRITE_BEAUTY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 2, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, CitrineCityMoveTutorNPC, -1
 	object_event 15, 31, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, MORN | DAY, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CitrineCityTrainerHouseNPC, -1
+	object_event 28, 30, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, CitrineJenny1Trainer, EVENT_BEAT_CITY_POLICE_CITRINE
+	object_event 29, 30, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CitrineJenny2Script, EVENT_CITRINE_ALERT

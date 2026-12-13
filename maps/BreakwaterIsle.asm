@@ -9,6 +9,8 @@
 	const BREAKWATER_GRANNY
 	const BREAKWATER_CAMPER
 	const BREAKWATER_BLACKBELT
+	const BREAKWATER_JENNY1
+	const BREAKWATER_JENNY2
 
 BreakwaterIsle_MapScripts:
 	def_scene_scripts
@@ -73,6 +75,89 @@ BreakwaterBillsHouseScript:
 
 BreakwaterSchoolhouseScript:
 	jumptext BreakwaterSchoolText
+
+BreakwaterJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY4, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, BreakwaterPoliceSeenText, BreakwaterPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BreakwaterJennyGossipText
+	waitbutton
+	closetext
+	end
+
+BreakwaterJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext BreakwaterJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_BREAKWATER_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_BREAKWATER
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+BreakwaterJennyGossipText:
+	text "LAVENDER JENNY"
+	line "told BROCK I"
+	cont "liked his smile."
+
+	para "I never said"
+	line "that at all!"
+
+	para "She really needs"
+	line "to mind her own"
+	cont "business."
+	done
+
+BreakwaterPoliceSeenText:
+	text "HEY! YOU!!!"
+
+	para "STOP RIGHT THERE!"
+
+	para "..."
+	line "..."
+
+	para "You're wanted by"
+	line "the BREAKWATER"
+	cont "POLICE!"
+
+	para "..."
+	line "..."
+
+	para "You're under"
+	line "arrest!"
+	done
+
+BreakwaterPoliceWinText:
+	text "On behalf of the"
+	line "BREAKWATER POLICE"
+
+	para "You're free to"
+	line "go."
+	done
 
 BillshouseText:
 	text "BILL's SUMMER"
@@ -294,12 +379,14 @@ BreakwaterIsle_MapEvents:
 
 	def_object_events
 	object_event 31, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, DAY | NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterFisher, -1
-	object_event 21,  9, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, MORN | DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterLass, -1
-	object_event 28, 20, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterSailor, -1
-	object_event 25, 23, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 2, -1, DAY | NITE, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BreakwaterOldMan, -1
+	object_event 18,  9, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, MORN | DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterLass, -1
+	object_event 28, 20, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterSailor, -1
+	object_event 25, 23, SPRITE_SAILOR, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 5, 0, -1, DAY | NITE, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BreakwaterOldMan, -1
 	object_event 14, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, MORN, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterBoy, -1
 	object_event 29, 17, SPRITE_VET_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, NITE, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BreakwaterTeacher, -1
 	object_event 30, 27, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, MORN | NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterFisher2, -1
 	object_event 18, 21, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, MORN | DAY, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BreakwaterGranny, -1
-	object_event 31, 12, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BreakwaterCamper, -1
-	object_event 20, 16, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 3, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterBlackBelt, -1
+	object_event 31,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BreakwaterCamper, -1
+	object_event 20, 17, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterBlackBelt, -1
+	object_event 25, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, BreakwaterJenny1Trainer, EVENT_BEAT_CITY_POLICE_BREAKWATER
+	object_event 25, 11, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterJenny2Script, EVENT_BREAKWATER_ALERT

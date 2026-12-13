@@ -2,6 +2,8 @@
 	const MOSSISLE_FISHER
 	const MOSSISLE_LASS
 	const MOSSISLE_SAGE
+	const MOSSISLE_JENNY1
+	const MOSSISLE_JENNY2
 
 MossIsle_MapScripts:
 	def_scene_scripts
@@ -22,6 +24,87 @@ MossPokeCenterSign:
 
 MossCaveSign:
 	jumptext MossCaveSignText
+
+MossJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY2, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, MossPoliceSeenText, MossPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext MossJennyGossipText
+	waitbutton
+	closetext
+	end
+
+MossJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext MossJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_MOSS_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_MOSS
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+MossJennyGossipText:
+	text "CELADON JENNY"
+	line "acts so high and"
+	cont "mighty."
+
+	para "She won't even"
+	line "pour her own tea."
+
+	para "I think she likes"
+	line "being important."
+	done
+
+MossPoliceSeenText:
+	text "HEY! YOU!!!"
+
+	para "STOP RIGHT THERE!"
+
+	para "..."
+	line "..."
+
+	para "You're wanted by"
+	line "the MOSS POLICE!"
+
+	para "..."
+	line "..."
+
+	para "You're under"
+	line "arrest!"
+	done
+
+MossPoliceWinText:
+	text "On behalf of the"
+	line "MOSS POLICE"
+
+	para "You're free to"
+	line "go."
+	done
 
 MossIsleFisherText:
 	text "The waters around"
@@ -101,3 +184,5 @@ MossIsle_MapEvents:
 	object_event 15,  9, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MossIsleFisher, -1
 	object_event 18, 20, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MossIsleLass, -1
 	object_event 11, 17, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MossIsleSage, -1
+	object_event 17, 17, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, MossJenny1Trainer, EVENT_BEAT_CITY_POLICE_MOSS
+	object_event 17, 16, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MossJenny2Script, EVENT_MOSS_ALERT

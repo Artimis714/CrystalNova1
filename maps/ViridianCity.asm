@@ -145,7 +145,7 @@ ViridianTownCityPolice1Script:
 	end
 
 ViridianJenny1Trainer:
-	trainer OFFICER_JENNY, JENNY1, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6, ViridianPoliceSeenText, ViridianPoliceWinText, 0, .Script
+	trainer OFFICER_JENNY, JENNY1, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, ViridianPoliceSeenText, ViridianPoliceWinText, 0, .Script
 
 .Script:
 	endifjustbattled

@@ -12,6 +12,8 @@
 	const CELADONCITY_OFFICER2
 	const CELADONCITY_OFFICER3
 	const CELADONCITY_OFFICER4
+	const CELADONCITY_JENNY1
+	const CELADONCITY_JENNY2
 
 CeladonCity_MapScripts:
 	def_scene_scripts
@@ -202,6 +204,61 @@ CeladonTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+CeladonJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY5, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, CeladonPoliceSeenText, CeladonPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext CeladonJennyGossipText
+	waitbutton
+	closetext
+	end
+
+CeladonJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext CeladonJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_CELADON_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_CELADON
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+CeladonJennyGossipText:
+	text "FUCHSIA JENNY"
+	line "let my pay slip"
+	cont "slip out at lunch."
+
+	para "I trust her with"
+	line "no secrets again."
+
+	para "Some things are"
+	line "best kept private."
+	done
 
 CeladonPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -394,19 +451,20 @@ endc
 CeladonCityTrainerTipsText:
 	text "TRAINER TIPS"
 
-	para "The Legendary"
-	line "Birds: ARTICUNO"
+	para "SHINY BREEDING!"
 
-	para "MOLTRES &"
-	line "ZAPDOS can only"
+	para "If the mother or"
+	line "a DITTO is SHINY,"
 
-	para "Be found at a"
-	line "single time of"
-	cont "day."
+	para "the baby has"
+	line "50/50 odds of"
+	cont "being SHINY too!"
 
-	para "The Weather will"
-	line "indicate which"
-	cont "can be found."
+	para "Check the #-"
+	line "DEX INFO page to"
+
+	para "learn your #-"
+	line "MON's EGG GROUPS."
 	done
 
 CeladonCity_MapEvents:
@@ -421,7 +479,7 @@ CeladonCity_MapEvents:
 	warp_event 18, 19, CELADON_GAME_CORNER, 1
 	warp_event 23, 19, CELADON_GAME_CORNER_PRIZE_ROOM, 1
 	warp_event 10, 29, CELADON_GYM, 1
-	warp_event 25, 29, CELADON_CAFE, 1
+	warp_event 26, 29, CELADON_CAFE, 1
 
 	def_coord_events
 
@@ -438,14 +496,16 @@ CeladonCity_MapEvents:
 	def_object_events
 	object_event 26, 11, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityFisherScript, -1
 	object_event 27, 11, SPRITE_POLIWRATH, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityPoliwrath, -1
-	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1
+	object_event 20, 24, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 9, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher1Script, -1
 	object_event 14, 16, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps1Script, -1
 	object_event  8, 31, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityGramps2Script, -1
-	object_event 18, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
-	object_event 24, 33, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
-	object_event  6, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
-	object_event  7, 22, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
-	object_event 31, 11, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_CELADON
-	object_event  4, 22, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_CELADON
-	object_event 26, 20, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_CELADON
-	object_event  6, 13, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice4Script, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event 20, 12, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 4, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster1Script, -1
+	object_event 24, 32, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityYoungster2Script, -1
+	object_event  9, 18, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CeladonCityTeacher2Script, -1
+	object_event 18, 29, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 3, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonCityLassScript, -1
+	object_event 32, 11, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event  4, 24, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event 27, 20, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event 28, 30, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonTownCityPolice4Script, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event  7, 13, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CeladonJenny1Trainer, EVENT_BEAT_CITY_POLICE_CELADON
+	object_event  6, 13, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 4, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeladonJenny2Script, EVENT_CELADON_ALERT

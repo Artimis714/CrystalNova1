@@ -1,6 +1,8 @@
 	object_const_def
 	const CINNABARISLAND_BLUE
 	const CINNABARISLAND_OFFICER
+	const CINNABARISLAND_JENNY1
+	const CINNABARISLAND_JENNY2
 
 CinnabarIsland_MapScripts:
 	def_scene_scripts
@@ -29,6 +31,7 @@ CinnabarIslandBlue:
 
 .SetAlert:
 	clearevent EVENT_BEAT_CITY_POLICE_CINNABAR
+	setevent EVENT_CINNABAR_ALERT
 	done
 
 CinnabarIslandGymSign:
@@ -57,6 +60,61 @@ CinnabarTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+CinnabarJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY3, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, CinnabarPoliceSeenText, CinnabarPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext CinnabarJennyGossipText
+	waitbutton
+	closetext
+	end
+
+CinnabarJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext CinnabarJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_CINNABAR_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_CINNABAR
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+CinnabarJennyGossipText:
+	text "VIRIDIAN JENNY"
+	line "got one medal"
+	cont "and grew smug."
+
+	para "You'd think she"
+	line "saved all of us."
+
+	para "Honestly, she's"
+	line "never been humble."
+	done
 
 CinnabarPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -323,8 +381,10 @@ CinnabarIsland_MapEvents:
 	bg_event 12, 11, BGEVENT_READ, CinnabarIslandPokecenterSign
 	bg_event  6, 10, BGEVENT_READ, CinnabarIslandGymSign
 	bg_event  6,  6, BGEVENT_READ, CinnabarIslandSign
-	bg_event  9,  6, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
+	bg_event  6,  0, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
 
 	def_object_events
 	object_event  8,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
-	object_event  8, 11, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CinnabarTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_CINNABAR
+	object_event  8,  7, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CinnabarTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_CINNABAR
+	object_event  9, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, CinnabarJenny1Trainer, EVENT_BEAT_CITY_POLICE_CINNABAR
+	object_event  9, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarJenny2Script, EVENT_CINNABAR_ALERT

@@ -7,6 +7,8 @@
 	const PEWTERCITY_OFFICER1
 	const PEWTERCITY_OFFICER2
 	const PEWTERCITY_OFFICER3
+	const PEWTERCITY_JENNY1
+	const PEWTERCITY_JENNY2
 
 PewterCity_MapScripts:
 	def_scene_scripts
@@ -136,6 +138,61 @@ PewterTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+PewterJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY2, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, PewterPoliceSeenText, PewterPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext PewterJennyGossipText
+	waitbutton
+	closetext
+	end
+
+PewterJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext PewterJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_PEWTER_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_PEWTER
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+PewterJennyGossipText:
+	text "CELADON JENNY"
+	line "never lets me"
+	cont "forget her raise."
+
+	para "She got promoted"
+	line "just before me."
+
+	para "Some people have"
+	line "all the luck."
+	done
 
 PewterPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -396,7 +453,7 @@ PewterCity_MapEvents:
 
 	def_warp_events
 	warp_event 29, 13, PEWTER_NIDORAN_SPEECH_HOUSE, 1
-	warp_event 16, 17, PEWTER_GYM, 1
+	warp_event 14, 17, PEWTER_GYM, 1
 	warp_event 23, 17, PEWTER_MART, 2
 	warp_event 13, 25, PEWTER_POKECENTER_1F, 1
 	warp_event  7, 29, PEWTER_SNOOZE_SPEECH_HOUSE, 1
@@ -405,19 +462,21 @@ PewterCity_MapEvents:
 
 	def_bg_events
 	bg_event 25, 23, BGEVENT_READ, PewterCitySign
-	bg_event 11, 17, BGEVENT_READ, PewterGymSign
-	bg_event 15,  9, BGEVENT_READ, PewterMuseumSign
-	bg_event 33, 19, BGEVENT_READ, PewterCityMtMoonGiftShopSign
-	bg_event 19, 29, BGEVENT_READ, PewterCityWelcomeSign
+	bg_event  9, 17, BGEVENT_READ, PewterGymSign
+	bg_event  9,  9, BGEVENT_READ, PewterMuseumSign
+	bg_event 35, 19, BGEVENT_READ, PewterCityMtMoonGiftShopSign
+	bg_event 17, 29, BGEVENT_READ, PewterCityWelcomeSign
 	bg_event 14, 25, BGEVENT_READ, PewterCityPokecenterSign
 	bg_event 24, 17, BGEVENT_READ, PewterCityMartSign
 
 	def_object_events
-	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1
-	object_event 14, 29, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterCityBugCatcherScript, -1
-	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, EVENT_PEWTER_ALERT
+	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 5, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1
+	object_event 25, 26, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 3, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterCityBugCatcherScript, -1
+	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, EVENT_PEWTER_ALERT
 	object_event 32,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree1, -1
 	object_event 30,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree2, -1
-	object_event 18, 30, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_PEWTER
+	object_event 18, 31, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_PEWTER
 	object_event 33, 17, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_PEWTER
 	object_event 12, 26, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_PEWTER
+	object_event 20, 19, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterJenny1Trainer, EVENT_BEAT_CITY_POLICE_PEWTER
+	object_event 19, 19, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 1, 5, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterJenny2Script, EVENT_PEWTER_ALERT

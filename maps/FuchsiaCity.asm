@@ -8,6 +8,8 @@
 	const FUCHSIACITY_OFFICER3
 	const FUCHSIACITY_OFFICER4
 	const FUCHSIACITY_OFFICER5
+	const FUCHSIACITY_JENNY1
+	const FUCHSIACITY_JENNY2
 
 FuchsiaCity_MapScripts:
 	def_scene_scripts
@@ -157,6 +159,62 @@ FuchsiaTownCityPolice1Script:
 	waitbutton
 	closetext
 	end
+
+FuchsiaJenny1Trainer:
+	trainer OFFICER_JENNY, JENNY3, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, FuchsiaPoliceSeenText, FuchsiaPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext FuchsiaJennyGossipText
+	waitbutton
+	closetext
+	end
+
+FuchsiaJenny2Script:
+	faceplayer
+	opentext
+	checkitem KANTO_PAPERS
+	iffalse .Arrest
+	farwritetext JennyLetsSeeSomePapersText
+	waitbutton
+	writetext FuchsiaJennyGossipText
+	waitbutton
+	closetext
+	end
+
+.Arrest
+	setevent EVENT_FUCHSIA_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_FUCHSIA
+	playmusic MUSIC_OFFICER_ENCOUNTER
+	farwritetext JennyOfficerStopRightThere
+	waitbutton
+	showemote EMOTE_SHOCK, PLAYER, 15
+	farwritetext JennyOfficerSpendNextMonth
+	waitbutton
+	closetext
+	setevent EVENT_DEPORTED_FROM_KANTO
+	setevent EVENT_WARDEN_1
+	clearevent EVENT_WARDEN_2
+	playsound SFX_WARP_TO
+	special FadeOutPalettes
+	special AdvanceRTCForPrison
+	waitsfx
+	warp POKEMON_FAN_CLUB, 22, 3
+	end
+
+FuchsiaJennyGossipText:
+	text "CITRINE JENNY"
+	line "corrects my notes"
+	cont "for fun, I swear."
+
+	para "She loves big"
+	line "words and long"
+	cont "speeches."
+
+	para "Nobody asked her"
+	line "to be so fancy."
+	done
 
 FuchsiaPoliceSeenText:
 	text "HEY! YOU!!!"
@@ -325,7 +383,7 @@ FuchsiaCity_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  5, 13, FUCHSIA_MART, 2
+	warp_event  9, 11, FUCHSIA_MART, 2
 	warp_event 22, 13, SAFARI_ZONE_MAIN_OFFICE, 1
 	warp_event  8, 27, FUCHSIA_GYM, 1
 	warp_event 11, 27, BILLS_BROTHERS_HOUSE, 1
@@ -338,22 +396,24 @@ FuchsiaCity_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 21, 15, BGEVENT_READ, FuchsiaCitySign
-	bg_event  5, 29, BGEVENT_READ, FuchsiaGymSign
-	bg_event 25, 15, BGEVENT_READ, SafariZoneOfficeSign
+	bg_event 13, 15, BGEVENT_READ, FuchsiaCitySign
+	bg_event  3, 29, BGEVENT_READ, FuchsiaGymSign
+	bg_event 21, 15, BGEVENT_READ, SafariZoneOfficeSign
 	bg_event 27, 29, BGEVENT_READ, WardensHomeSign
 	bg_event 17,  5, BGEVENT_READ, SafariZoneClosedSign
-	bg_event 13, 15, BGEVENT_READ, NoLitteringSign
+	bg_event 23, 29, BGEVENT_READ, NoLitteringSign
 	bg_event 20, 27, BGEVENT_READ, FuchsiaCityPokecenterSign
-	bg_event  6, 13, BGEVENT_READ, FuchsiaCityMartSign
+	bg_event 10, 11, BGEVENT_READ, FuchsiaCityMartSign
 
 	def_object_events
-	object_event 23, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
-	object_event 13,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
-	object_event 16, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, -1
+	object_event 23, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
+	object_event  4, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 2, 3, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
+	object_event 16, 16, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 4, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, EVENT_FUCHSIA_ALERT
 	object_event  8,  1, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityFruitTree, -1
 	object_event 18, 28, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
-	object_event 35, 22, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
-	object_event  3, 29, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
+	object_event 35, 22, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
+	object_event 16, 15, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, FuchsiaTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event  7, 21, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice4Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event 27, 28, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaTownCityPolice5Script, EVENT_BLUE_IN_CINNABAR
+	object_event  8, 29, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaJenny1Trainer, EVENT_BEAT_CITY_POLICE_FUCHSIA
+	object_event  9, 29, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaJenny2Script, EVENT_FUCHSIA_ALERT
