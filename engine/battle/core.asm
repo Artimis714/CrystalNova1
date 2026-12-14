@@ -6052,6 +6052,7 @@ MoveSelectionScreen:
 	ld [wSwappingMove], a
 	jp MoveSelectionScreen
 
+
 MoveInfoBox:
 	xor a
 	ldh [hBGMapMode], a
@@ -6076,7 +6077,7 @@ MoveInfoBox:
 	hlcoord 1, 10
 	ld de, .Disabled
 	call PlaceString
-	jr .done
+	jp .done
 
 .not_disabled
 	ld hl, wMenuCursorY
@@ -6090,12 +6091,7 @@ MoveInfoBox:
 	ld a, [hl]
 	ld [wCurPlayerMove], a
 
-	ld a, [wCurBattleMon]
-	ld [wCurPartyMon], a
-	ld a, WILDMON
-	ld [wMonType], a
-	callfar GetMaxPPOfMove
-
+; Print current PP
 	ld hl, wMenuCursorY
 	ld c, [hl]
 	inc [hl]
@@ -6105,48 +6101,147 @@ MoveInfoBox:
 	ld a, [hl]
 	and PP_MASK
 	ld [wStringBuffer1], a
-	call .PrintPP
 
-	hlcoord 1, 9
-	ld de, .Type
-	call PlaceString
+	hlcoord 6, 11
+	ld [hl], "p"
+	inc hl
+	ld [hl], "p"
+	inc hl
+	ld de, wStringBuffer1
+	lb bc, 1, 2
+	call PrintNum
 
-	hlcoord 7, 11
-	ld [hl], "/"
-
+; Load selected move data
 	callfar UpdateMoveData
+
+; Row 1: Move type
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld b, a
-	hlcoord 2, 10
+	hlcoord 1, 9
 	predef PrintMoveType
+
+; Attack power
+	hlcoord 1, 10
+	ld [hl], "A"
+	inc hl
+
+	ld a, [wPlayerMoveStruct + MOVE_POWER]
+	and a
+	jr z, .no_power
+
+	ld [wBuffer1], a
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	jr .accuracy
+
+	.no_power
+	ld de, .ThreeDashes
+	call PlaceString
+
+; Row 2: Accuracy
+.accuracy
+	hlcoord 6, 10
+	ld [hl], "C"
+	inc hl
+
+	ld a, [wPlayerMoveStruct + MOVE_ACC]
+	and a
+	jr z, .no_accuracy
+
+	push hl
+	call ConvertMovePercentage
+	ld [wBuffer1], a
+	pop hl
+
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	jr .effect
+
+.no_accuracy
+	ld de, .ThreeDashes
+	call PlaceString
+
+; Row 3: Effect chance
+.effect
+	hlcoord 1, 11
+	ld [hl], "E"
+	inc hl
+
+	ld a, [wPlayerMoveStruct + MOVE_CHANCE]
+	and a
+	jr z, .no_effect
+
+	push hl
+	call ConvertMovePercentage
+	ld [wBuffer1], a
+	pop hl
+
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	jr .done
+
+.no_effect
+	ld de, .ThreeDashes
+	call PlaceString
 
 .done
 	ret
 
 .Disabled:
 	db "Disabled!@"
-.Type:
-	db "TYPE/@"
 
-.PrintPP:
-	hlcoord 5, 11
-	ld a, [wLinkMode] ; What's the point of this check?
-	cp LINK_MOBILE
-	jr c, .ok
-	hlcoord 5, 11
-.ok
-	push hl
-	ld de, wStringBuffer1
-	lb bc, 1, 2
-	call PrintNum
-	pop hl
-	inc hl
-	inc hl
-	ld [hl], "/"
-	inc hl
-	ld de, wNamedObjectIndex
-	lb bc, 1, 2
-	call PrintNum
+.ThreeDashes:
+	db " - @"
+
+ConvertMovePercentage:
+	push bc
+	push de
+
+	; Multiply accuracy by 100
+	ld e, a
+	ld d, 0
+	ld hl, 0
+	ld b, 100
+
+.multiply
+	add hl, de
+	dec b
+	jr nz, .multiply
+
+	; Add 127 to round to nearest percentage
+	ld de, 127
+	add hl, de
+
+	; Divide by 255
+	ld de, 255
+	ld b, 0
+
+.divide
+	ld a, h
+	or a
+	jr nz, .subtract
+
+	ld a, l
+	cp 255
+	jr c, .done
+
+.subtract
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	inc b
+	jr .divide
+
+.done
+	ld a, b
+	pop de
+	pop bc
 	ret
 
 CheckPlayerHasUsableMoves:

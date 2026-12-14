@@ -384,3 +384,6 @@ ExtReadAndPrintLinkBattleRecord:
 	db "RESULT WIN LOSE DRAW@"
 .Total:
 	db "TOTAL  WIN LOSE DRAW@"
+
+
+
