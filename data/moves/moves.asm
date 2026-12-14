@@ -99,7 +99,7 @@ Moves:
 	move FIRE_SPIN,    EFFECT_TRAP_TARGET,        15, FIRE,          70, 15,   0
 	move THUNDERSHOCK, EFFECT_PARALYZE_HIT,       40, ELECTRIC,     100, 30,  10
 	move THUNDERBOLT,  EFFECT_PARALYZE_HIT,       95, ELECTRIC,      95, 15,  10
-	move THUNDER_WAVE, EFFECT_PARALYZE_HIT,       10, ELECTRIC,      70, 20, 100
+	move THUNDER_WAVE, EFFECT_THUNDER,            10, ELECTRIC,      70, 20, 100
 	move THUNDER,      EFFECT_THUNDER,           120, ELECTRIC,      70, 10,  30
 	move ROCK_THROW,   EFFECT_NORMAL_HIT,         40, ROCK,          90, 15,   0
 	move EARTHQUAKE,   EFFECT_EARTHQUAKE,         95, GROUND,        95, 15,   0
@@ -231,7 +231,7 @@ Moves:
 	move HEAL_BELL,    EFFECT_HEAL_BELL,           0, PSYCHIC_TYPE, 100,  5,   0
 	move RETURN,       EFFECT_RETURN,              1, NORMAL,       100, 20,   0
 	move PRESENT,      EFFECT_PRESENT,             1, NORMAL,        90, 15,   0
-	move WEATHER_BALL, EFFECT_WEATHER_BALL,       65, NORMAL,       100, 10,  25
+	move WEATHER_BALL, EFFECT_WEATHER_BALL,       50, NORMAL,       100, 10,   0
 	move SAFEGUARD,    EFFECT_SAFEGUARD,           0, PSYCHIC_TYPE, 100, 25,   0
 	move PAIN_SPLIT,   EFFECT_PAIN_SPLIT,          0, GHOST,        100, 20,   0
 	move SACRED_FIRE,  EFFECT_SACRED_FIRE,       142, FIRE,         100, 15, 100

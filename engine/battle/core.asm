@@ -2089,33 +2089,41 @@ HandleWeather:
 
 .SunEffect
 	farcall SunWeatherTypeModifier
+	jp .WeatherSpecialAttackEffect
 
+
+.RainEffect
+	farcall RainWeatherTypeModifier
+	jp .WeatherSpecialAttackEffect
+
+.WeatherSpecialAttackEffect
 	ld a, [wWeatherStatModifier]
 	cp $FE ; -2
-	jr z, .SunDown2
+	jr z, .WeatherDown2
 
 	cp $FF ; -1
-	jr z, .SunDown1
+	jr z, .WeatherDown1
 
 	cp 0
-	jr z, .SunEnd
+	jr z, .WeatherEnd
 
 	cp 1
-	jr z, .SunUp1
+	jr z, .WeatherUp1
 
 	cp 2
-	jr z, .SunUp2
+	jr z, .WeatherUp2
 
 	jp ClearBattleWeatherBuffer
 
-.SunDown2
+
+.WeatherDown2
 	ldh a, [hBattleTurn]
 	push af
 	xor 1
 	ldh [hBattleTurn], a
 
 	farcall BattleCommand_SpecialAttackDown2
-	call .SunStatDownMessage
+	call .WeatherStatDownMessage
 
 	pop af
 	ldh [hBattleTurn], a
@@ -2123,14 +2131,15 @@ HandleWeather:
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-.SunDown1
+
+.WeatherDown1
 	ldh a, [hBattleTurn]
 	push af
 	xor 1
 	ldh [hBattleTurn], a
 
 	farcall BattleCommand_SpecialAttackDown
-	call .SunStatDownMessage
+	call .WeatherStatDownMessage
 
 	pop af
 	ldh [hBattleTurn], a
@@ -2138,143 +2147,50 @@ HandleWeather:
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-.SunUp1
+
+.WeatherUp1
 	farcall BattleCommand_SpecialAttackUp
-	call .SunStatUpMessage
+	call .WeatherStatUpMessage
 	xor a
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-.SunUp2
+
+.WeatherUp2
 	farcall BattleCommand_SpecialAttackUp2
-	call .SunStatUpMessage
+	call .WeatherStatUpMessage
 	xor a
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-.SunEnd
+
+.WeatherEnd
 	jp ClearBattleWeatherBuffer
 
-
-.SunStatUpMessage
+.WeatherStatUpMessage
 	ld a, [wFailedMessage]
 	and a
-	jr z, .SunStatUpSuccess
+	jr z, .WeatherStatUpSuccess
 	cp 2
 	ret nz
 	ld hl, SunSPATKCannotRiseFartherText
 	jp StdBattleTextbox
 
-.SunStatUpSuccess
+.WeatherStatUpSuccess
 	farcall BattleCommand_StatUpMessage
 	ret
 
 
-.SunStatDownMessage
+.WeatherStatDownMessage
 	ld a, [wFailedMessage]
 	and a
-	jr z, .SunStatDownSuccess
+	jr z, .WeatherStatDownSuccess
 	cp 3
 	ret nz
 	ld hl, SunSPATKCannotFallFartherText
 	jp StdBattleTextbox
 
-.SunStatDownSuccess
-	farcall BattleCommand_StatDownMessage
-	ret
-
-.RainEffect
-	farcall RainWeatherTypeModifier
-
-	ld a, [wWeatherStatModifier]
-	cp $FE ; -2
-	jr z, .RainDown2
-
-	cp $FF ; -1
-	jr z, .RainDown1
-
-	cp 0
-	jr z, .RainEnd
-
-	cp 1
-	jr z, .RainUp1
-
-	cp 2
-	jr z, .RainUp2
-
-	jp ClearBattleWeatherBuffer
-
-.RainDown2
-	ldh a, [hBattleTurn]
-	push af
-	xor 1
-	ldh [hBattleTurn], a
-
-	farcall BattleCommand_SpecialDefenseDown2
-	call .RainStatDownMessage
-
-	pop af
-	ldh [hBattleTurn], a
-	xor a
-	ld [wAttackMissed], a
-	jp ClearBattleWeatherBuffer
-
-.RainDown1
-	ldh a, [hBattleTurn]
-	push af
-	xor 1
-	ldh [hBattleTurn], a
-
-	farcall BattleCommand_SpecialDefenseDown
-	call .RainStatDownMessage
-
-	pop af
-	ldh [hBattleTurn], a
-	xor a
-	ld [wAttackMissed], a
-	jp ClearBattleWeatherBuffer
-
-.RainUp1
-	farcall BattleCommand_SpecialDefenseUp
-	call .RainStatUpMessage
-	xor a
-	ld [wAttackMissed], a
-	jp ClearBattleWeatherBuffer
-
-.RainUp2
-	farcall BattleCommand_SpecialDefenseUp2
-	call .RainStatUpMessage
-	xor a
-	ld [wAttackMissed], a
-	jp ClearBattleWeatherBuffer
-
-.RainEnd
-	jp ClearBattleWeatherBuffer
-
-
-.RainStatUpMessage
-	ld a, [wFailedMessage]
-	and a
-	jr z, .RainStatUpSuccess
-	cp 2
-	ret nz
-	ld hl, RainSPDEFCannotRiseFartherText
-	jp StdBattleTextbox
-
-.RainStatUpSuccess
-	farcall BattleCommand_StatUpMessage
-	ret
-
-.RainStatDownMessage
-	ld a, [wFailedMessage]
-	and a
-	jr z, .RainStatDownSuccess
-	cp 3
-	ret nz
-	ld hl, RainSPDEFCannotFallFartherText
-	jp StdBattleTextbox
-
-.RainStatDownSuccess
+.WeatherStatDownSuccess
 	farcall BattleCommand_StatDownMessage
 	ret
 
@@ -6111,16 +6027,144 @@ MoveInfoBox:
 	lb bc, 1, 2
 	call PrintNum
 
+
 ; Load selected move data
 	callfar UpdateMoveData
 
-; Row 1: Move type
+; Check for Weather Ball or Hidden Power
+	ld a, [wPlayerMoveStruct + MOVE_EFFECT]
+	cp EFFECT_WEATHER_BALL
+	jr z, .WeatherBall
+	cp EFFECT_HIDDEN_POWER
+	jp z, .HiddenPowerType
+
+; Normal move type handling
+.NormalCall
 	ld a, [wPlayerMoveStruct + MOVE_ANIM]
 	ld b, a
 	hlcoord 1, 9
 	predef PrintMoveType
+	jp .NormalStats
 
-; Attack power
+; Weather Ball handling
+.WeatherBall
+	ld a, [wBattleWeather]
+	and a
+	jr z, .NormalCall
+
+	cp WEATHER_RAIN
+	jr z, .WeatherRain
+	cp WEATHER_SUN
+	jr z, .WeatherSun
+	cp WEATHER_SANDSTORM
+	jr z, .WeatherSandstorm
+	cp WEATHER_HAIL
+	jr z, .WeatherHail
+	cp WEATHER_SMOG
+	jr z, .WeatherSmog
+	cp WEATHER_MIST
+	jr z, .WeatherMist
+
+; Fallback for unrecognised weather
+	jr .NormalCall
+
+; Weather Ball type overrides
+.WeatherRain
+	hlcoord 1, 9
+	ld de, .Water
+	call PlaceString
+	jr .WeatherBallStats
+
+.WeatherSun
+	hlcoord 1, 9
+	ld de, .Fire
+	call PlaceString
+	jr .WeatherBallStats
+
+.WeatherSandstorm
+	hlcoord 1, 9
+	ld de, .Rock
+	call PlaceString
+	jr .WeatherBallStats
+
+.WeatherHail
+	hlcoord 1, 9
+	ld de, .Ice
+	call PlaceString
+	jr .WeatherBallStats
+
+.WeatherSmog
+	hlcoord 1, 9
+	ld de, .Poison
+	call PlaceString
+	jr .WeatherBallStats
+
+.WeatherMist
+	hlcoord 1, 9
+	ld de, .Psychic
+	call PlaceString
+	jr .WeatherBallStats
+
+; Weather Ball power, accuracy and effect chance
+.WeatherBallStats
+	hlcoord 1, 10
+	ld de, .WeatherBallPowerAccuracy
+	call PlaceString
+
+	hlcoord 1, 11
+	ld de, .WeatherBallEffect
+	call PlaceString
+
+	jp .done
+
+.HiddenPowerType
+	ld hl, wBattleMonDVs
+
+	; Def & 3
+	ld a, [hl]
+	and %0011
+	ld b, a
+
+	; (Atk & 3) << 2
+	ld a, [hl]
+	and %0011 << 4
+	swap a
+	add a
+	add a
+	or b
+
+	; Skip Normal
+	inc a
+
+	; Skip Bird
+	cp BIRD
+	jr c, .HiddenPowerPrint
+	inc a
+
+	; Skip unused types
+	cp UNUSED_TYPES
+	jr c, .HiddenPowerPrint
+	add UNUSED_TYPES_END - UNUSED_TYPES
+
+.HiddenPowerPrint
+	ld b, a
+	hlcoord 1, 9
+	predef PrintType
+
+; Normal move stat handling
+.NormalStats
+	; Attack power
+	ld a, [wPlayerMoveStruct + MOVE_EFFECT]
+	cp EFFECT_HEX
+	jr z, .HexPower
+	cp EFFECT_RETURN
+	jr z, .ReturnPower
+	cp EFFECT_OHKO
+	jr z, .OHKOPower
+	cp EFFECT_SUPER_FANG
+	jr z, .HalfPower
+
+.NormalPower
 	hlcoord 1, 10
 	ld [hl], "A"
 	inc hl
@@ -6135,12 +6179,118 @@ MoveInfoBox:
 	call PrintNum
 	jr .accuracy
 
-	.no_power
+.HexPower
+	ld a, BATTLE_VARS_STATUS_OPP
+	call GetBattleVar
+	and a
+	jr z, .NormalPower
+
+	hlcoord 1, 10
+	ld de, .HexPowerString
+	call PlaceString
+	jr .accuracy
+
+.ReturnPower
+	push bc
+
+	; Calculate happiness * 10
+	ld hl, wBattleMonHappiness
+	xor a
+	ldh [hMultiplicand + 0], a
+	ldh [hMultiplicand + 1], a
+	ld a, [hl]
+	ldh [hMultiplicand + 2], a
+	ld a, 10
+	ldh [hMultiplier], a
+	call Multiply
+
+	; Divide by 25
+	ld a, 25
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+
+	; Retrieve calculated power
+	ldh a, [hQuotient + 3]
+	pop bc
+
+	; Display power
+	ld [wBuffer1], a
+	hlcoord 1, 10
+	ld [hl], "A"
+	inc hl
+	ld de, wBuffer1
+	lb bc, 1, 3
+	call PrintNum
+	jr .accuracy
+
+.OHKOPower
+	hlcoord 1, 10
+	ld de, .OHKOString
+	call PlaceString
+	jr .accuracy
+
+.HalfPower
+	hlcoord 1, 10
+	ld de, .HalfString
+	call PlaceString
+	jr .accuracy
+
+.no_power
 	ld de, .ThreeDashes
 	call PlaceString
 
 ; Row 2: Accuracy
 .accuracy
+	; Check for weather-based accuracy boosts
+	ld a, [wPlayerMoveStruct + MOVE_EFFECT]
+	cp EFFECT_THUNDER
+	jr z, .ThunderRain
+	cp EFFECT_FIRE_BLAST
+	jr z, .FlameSmog
+	cp EFFECT_BLIZZARD
+	jr z, .BlizzardHail
+	cp EFFECT_ALWAYS_HIT
+	jr z, .AlwaysHitAccuracy
+
+	jr .NormalAccuracy
+
+; Thunder accuracy in rain
+.ThunderRain
+	ld a, [wBattleWeather]
+	cp WEATHER_RAIN
+	jr z, .WeatherAccuracy
+	jr .NormalAccuracy
+
+; Fire Blast accuracy in smog
+.FlameSmog
+	ld a, [wBattleWeather]
+	cp WEATHER_SMOG
+	jr z, .WeatherAccuracy
+	jr .NormalAccuracy
+
+; Blizzard accuracy in hail
+.BlizzardHail
+	ld a, [wBattleWeather]
+	cp WEATHER_HAIL
+	jr z, .WeatherAccuracy
+	jr .NormalAccuracy
+
+; Print boosted accuracy
+.WeatherAccuracy
+	hlcoord 6, 10
+	ld de, .WeatherAccuracyString
+	call PlaceString
+	jr .effect
+
+.AlwaysHitAccuracy
+	hlcoord 6, 10
+	ld de, .AlwaysHitString
+	call PlaceString
+	jr .effect
+
+; Normal accuracy calculation
+.NormalAccuracy
 	hlcoord 6, 10
 	ld [hl], "C"
 	inc hl
@@ -6195,6 +6345,45 @@ MoveInfoBox:
 
 .ThreeDashes:
 	db " - @"
+
+.AlwaysHitString:
+	db "HIT!@"
+
+.HalfString:
+	db "HALF@"
+
+.OHKOString:
+	db "OHKO@"
+
+.HexPowerString:
+	db "A140@"
+
+.WeatherAccuracyString:
+	db "C100@"
+
+.Water:
+	db "WATER@"
+
+.Fire:
+	db "FIRE@"
+
+.Rock:
+	db "ROCK@"
+
+.Ice:
+	db "ICE@"
+
+.Poison:
+	db "POISON@"
+
+.Psychic:
+	db "PSYCHIC@"
+
+.WeatherBallPowerAccuracy:
+	db "A100 C100@"
+
+.WeatherBallEffect:
+	db "E 15@"
 
 ConvertMovePercentage:
 	push bc
@@ -8890,208 +9079,7 @@ GetRoamMonSpecies:
 	ret
 
 AddLastLinkBattleToLinkRecord:
-	ld hl, wOTPlayerID
-	ld de, wStringBuffer1
-	ld bc, 2
-	call CopyBytes
-	ld hl, wOTPlayerName
-	ld bc, NAME_LENGTH - 1
-	call CopyBytes
-	ld hl, sLinkBattleStats - (LINK_BATTLE_RECORD_LENGTH - 6)
-	call .StoreResult
-	ld hl, sLinkBattleRecord
-	ld d, NUM_LINK_BATTLE_RECORDS
-.loop
-	push hl
-	inc hl
-	inc hl
-	ld a, [hl]
-	dec hl
-	dec hl
-	and a
-	jr z, .copy
-	push de
-	ld bc, LINK_BATTLE_RECORD_LENGTH - 6
-	ld de, wStringBuffer1
-	call CompareBytesLong
-	pop de
-	pop hl
-	jr c, .done
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	add hl, bc
-	dec d
-	jr nz, .loop
-	ld bc, -LINK_BATTLE_RECORD_LENGTH
-	add hl, bc
-	push hl
-
-.copy
-	ld d, h
-	ld e, l
-	ld hl, wStringBuffer1
-	ld bc, LINK_BATTLE_RECORD_LENGTH - 6
-	call CopyBytes
-	ld b, 6
-	xor a
-.loop2
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .loop2
-	pop hl
-
-.done
-	call .StoreResult
-	call .FindOpponentAndAppendRecord
-	ret
-
-.StoreResult:
-	ld a, [wBattleResult]
-	and $f
-	cp LOSE
-	ld bc, (sLinkBattleRecord1Wins - sLinkBattleRecord1) + 1
-	jr c, .okay ; WIN
-	ld bc, (sLinkBattleRecord1Losses - sLinkBattleRecord1) + 1
-	jr z, .okay ; LOSE
-	; DRAW
-	ld bc, (sLinkBattleRecord1Draws - sLinkBattleRecord1) + 1
-.okay
-	add hl, bc
-	call .CheckOverflow
-	ret nc
-	inc [hl]
-	ret nz
-	dec hl
-	inc [hl]
-	ret
-
-.CheckOverflow:
-	dec hl
-	ld a, [hl]
-	inc hl
-	cp HIGH(MAX_LINK_RECORD)
-	ret c
-	ld a, [hl]
-	cp LOW(MAX_LINK_RECORD)
-	ret
-
-.FindOpponentAndAppendRecord:
-	ld b, NUM_LINK_BATTLE_RECORDS
-	ld hl, sLinkBattleRecord1End - 1
-	ld de, wLinkBattleRecordBuffer
-.loop3
-	push bc
-	push de
-	push hl
-	call .LoadPointer
-	pop hl
-	ld a, e
-	pop de
-	ld [de], a
-	inc de
-	ld a, b
-	ld [de], a
-	inc de
-	ld a, c
-	ld [de], a
-	inc de
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	add hl, bc
-	pop bc
-	dec b
-	jr nz, .loop3
-	ld b, $0
-	ld c, $1
-.loop4
-	ld a, b
-	add b
-	add b
-	ld e, a
-	ld d, 0
-	ld hl, wLinkBattleRecordBuffer
-	add hl, de
-	push hl
-	ld a, c
-	add c
-	add c
-	ld e, a
-	ld d, 0
-	ld hl, wLinkBattleRecordBuffer
-	add hl, de
-	ld d, h
-	ld e, l
-	pop hl
-	push bc
-	ld c, 3
-	call CompareBytes
-	pop bc
-	jr z, .equal
-	jr nc, .done2
-
-.equal
-	inc c
-	ld a, c
-	cp $5
-	jr nz, .loop4
-	inc b
-	ld c, b
-	inc c
-	ld a, b
-	cp $4
-	jr nz, .loop4
-	ret
-
-.done2
-	push bc
-	ld a, b
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	ld hl, sLinkBattleRecord
-	call AddNTimes
-	push hl
-	ld de, wLinkBattleRecordBuffer
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	call CopyBytes
-	pop hl
-	pop bc
-	push hl
-	ld a, c
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	ld hl, sLinkBattleRecord
-	call AddNTimes
-	pop de
-	push hl
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	call CopyBytes
-	ld hl, wLinkBattleRecordBuffer
-	ld bc, LINK_BATTLE_RECORD_LENGTH
-	pop de
-	call CopyBytes
-	ret
-
-.LoadPointer:
-	ld e, $0
-	ld a, [hld]
-	ld c, a
-	ld a, [hld]
-	ld b, a
-	ld a, [hld]
-	add c
-	ld c, a
-	ld a, [hld]
-	adc b
-	ld b, a
-	jr nc, .okay2
-	inc e
-
-.okay2
-	ld a, [hld]
-	add c
-	ld c, a
-	ld a, [hl]
-	adc b
-	ld b, a
-	ret nc
-	inc e
+	farcall ExtReadAndPrintLinkBattleRecord
 	ret
 
 InitBattleDisplay:
