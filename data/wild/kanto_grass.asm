@@ -1644,4 +1644,35 @@ KantoGrassWildMons:
 	db 1,  UNOWN,         40, 65
 	end_grass_wildmons
 
+	def_grass_wildmons SAFARI_ZONE_BETA
+	db 10 percent, 10 percent, 10 percent
+	; morn
+	;  %, species,		min, max
+	db 30, NIDORAN_F,    5, 25
+	db 20, NIDORINA,   15, 45
+	db 10, NIDOQUEEN,  45, 99
+	db 15, PARAS,       5, 35
+	db 10, EXEGGCUTE,  10, 40
+	db 10, KANGASKHAN, 40, 90
+	db  5, CHANSEY,    40, 99
+
+	; day
+	db 30, NIDORAN_M,    5, 25
+	db 20, NIDORINO,    15, 45
+	db 10, NIDOKING,    45, 99
+	db 15, PARAS,        5, 35
+	db 10, EXEGGCUTE,   10, 40
+	db 10, KANGASKHAN,  40, 90
+	db  5, CHANSEY,     40, 99
+
+	; nite
+	db 25, ODDISH,      5, 25
+	db 20, GLOOM,      15, 45
+	db 10, VILEPLUME,  45, 99
+	db 15, VENONAT,    10, 35
+	db 10, NOCTOWL,    35, 85
+	db 10, MISDREAVUS, 35, 90
+	db 10, HERACROSS,  40, 99
+	end_grass_wildmons
+
 	db -1 ; end

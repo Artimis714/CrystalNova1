@@ -860,7 +860,6 @@ PowerPlant_Blocks:
 	INCBIN "maps/PowerPlant.blk"
 
 PokemonFanClub_Blocks:
-SafariZoneWardensHome_Blocks:
 	INCBIN "maps/PokemonFanClub.blk"
 
 FightingDojo_Blocks:
@@ -929,6 +928,7 @@ DiglettsCave_Blocks:
 MountMoon_Blocks:
 	INCBIN "maps/MountMoon.blk"
 
+SafariZoneWardensHome_Blocks:
 SeafoamGym_Blocks:
 	INCBIN "maps/SeafoamGym.blk"
 

@@ -152,7 +152,7 @@ ENDM
 	map_const ROCK_TUNNEL_1F,                              15, 18 ; 87
 	map_const ROCK_TUNNEL_B1F,                             15, 18 ; 88
 	map_const SAFARI_ZONE_FUCHSIA_GATE_BETA,                5,  4 ; 89
-	map_const SAFARI_ZONE_BETA,                            10, 18 ; 90
+	map_const SAFARI_ZONE_BETA,                            20, 22 ; 90
 	map_const VICTORY_ROAD,                                10, 36 ; 91
 	map_const GOLDENROD_ARCHIVES,                          10,  9 ; 92
 	map_const SOUL_HOUSE,                                   6,  5 ; 93
@@ -400,7 +400,7 @@ ENDM
 	map_const LAVENDER_MART,                                6,  4 ; 10
 	map_const ROUTE_8_SAFFRON_GATE,                         5,  4 ; 12
 	map_const ROUTE_12_SUPER_ROD_HOUSE,                     4,  4 ; 13
-	map_const SEAFOAM_GYM,                                  5,  5 ; 14
+	map_const SEAFOAM_GYM,                                  5,  4 ; 14
 	endgroup
 
 	newgroup SILVER                                               ; 19

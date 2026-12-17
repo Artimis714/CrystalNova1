@@ -136,6 +136,10 @@ FuchsiaGroupSprites:
 	db SPRITE_MACHOP
 	db SPRITE_POKE_BALL
 	db SPRITE_FRUIT_TREE
+	db SPRITE_LAPRAS
+	db SPRITE_KANGASKHAN
+	db SPRITE_TAUROS
+	db SPRITE_GYARADOS
 	db 0 ; end
 
 CitrineCityGroupSprites:

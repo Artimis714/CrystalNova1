@@ -68,7 +68,19 @@ WardensGranddaughter:
 	setevent EVENT_BEAT_CITY_POLICE_CITRINE
 	setevent EVENT_BEAT_CITY_POLICE_MOSS
 	setevent EVENT_ROUTE_24_ROCKET
-	waitbutton
+	clearevent EVENT_LAVENDER_ALERT
+	clearevent EVENT_FUCHSIA_ALERT
+	clearevent EVENT_BREAKWATER_ALERT
+	clearevent EVENT_CINNABAR_ALERT
+	clearevent EVENT_CITRINE_ALERT
+	clearevent EVENT_MOSS_ALERT
+	clearevent EVENT_VIRIDIAN_ALERT
+	clearevent EVENT_PEWTER_ALERT
+	clearevent EVENT_CERULEAN_ALERT
+	clearevent EVENT_VERMILION_ALERT
+	clearevent EVENT_CELADON_ALERT
+	clearevent EVENT_SAFFRON_ALERT
+	waitbutton 
 	closetext
 	end
 	
@@ -95,6 +107,7 @@ WardensGranddaughter:
 	iffalse .IWasAJerkToYou
 	waitbutton
 	setevent EVENT_MAKING_FAKE_DOCS
+	clearevent EVENT_SAFARI_POKEMON_OUT
 	pause 15
 	cry SMEARGLE
 	playsound SFX_TALLY
@@ -142,8 +155,8 @@ MetSisterSafariZone1Text:
 	done
 
 MetSisterSafariZone2Text:
-	text "<……> <……> <……>"
-	line "<……> <……> <……>"
+	text "..."
+	line "..."
 
 	para "OPAL: I don't"
 	line "believe you met"
@@ -152,7 +165,7 @@ MetSisterSafariZone2Text:
 	para "Please... just"
 	line "leave."
 
-	para "I want my mommy."
+	para "I want my mom."
 	done
 
 youmetmylavenderparentstext:
@@ -302,7 +315,7 @@ NowICanLeaveText:
 	line "to have a real"
 	cont "life in KANTO!"
 
-	para "<PLAY_G>!"
+	para "<PLAYER>!"
 	line "thank you for"
 	cont "everything!"
 	done
@@ -429,8 +442,8 @@ SafariZoneWardensHome_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  2,  7, FUCHSIA_CITY, 6
-	warp_event  3,  7, FUCHSIA_CITY, 6
+	warp_event  4,  7, FUCHSIA_CITY, 6
+	warp_event  5,  7, FUCHSIA_CITY, 6
 
 	def_coord_events
 

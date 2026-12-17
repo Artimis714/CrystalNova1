@@ -397,4 +397,14 @@ KantoWaterWildMons:
 	db 10, QUAGSIRE,      25, 40
 	end_water_wildmons
 
+	def_water_wildmons SAFARI_ZONE_BETA
+	db 19 percent ; encounter rate
+	;  %, species,       min, max
+	db 35, SEAKING,       25, 75
+	db 25, GYARADOS,      40, 90
+	db 20, DRATINI,       10, 50
+	db 15, DRAGONAIR,     35, 85
+	db  5, KINGDRA,       50, 99
+	end_water_wildmons
+
 	db -1 ; end

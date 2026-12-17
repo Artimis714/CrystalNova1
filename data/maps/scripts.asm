@@ -327,7 +327,6 @@ INCLUDE "maps/CherrygroveMart.asm"
 INCLUDE "maps/CherrygroveGymSpeechHouse.asm"
 INCLUDE "maps/GuideGentsHouse.asm"
 INCLUDE "maps/CherrygroveEvolutionSpeechHouse.asm"
-INCLUDE "maps/Route30BerryHouse.asm"
 INCLUDE "maps/Route31VioletGate.asm"
 
 
@@ -509,19 +508,38 @@ INCLUDE "maps/MansionRuins1.asm"
 INCLUDE "maps/MansionRuins2.asm"
 
 
-SECTION "Map Scripts 34", ROMX
-
+SECTION "Volcano Summit Map", ROMX
 INCLUDE "maps/CinnabarVolcanoSummit.asm"
+
+SECTION "Route 9 Map", ROMX
 INCLUDE "maps/Route9.asm"
+
+SECTION "Tempest Isle Map", ROMX
 INCLUDE "maps/TempestIsle.asm"
+
+SECTION "Southern Sea Map", ROMX
 INCLUDE "maps/SouthernSea.asm"
+
+SECTION "Breakwater Cave Map", ROMX
 INCLUDE "maps/BreakwaterCave1.asm"
+
+SECTION "Breakwater Isle Map", ROMX
 INCLUDE "maps/BreakwaterIsle.asm"
+
+SECTION "Breakwater Houses Maps", ROMX
 INCLUDE "maps/BreakwaterHouse1.asm"
 INCLUDE "maps/BreakwaterHouse2.asm"
+
+SECTION "Breakwater Mart Map", ROMX
 INCLUDE "maps/BreakwaterMart.asm"
+
+SECTION "Citrine Mayor 1 Map", ROMX
 INCLUDE "maps/CitrineMayorF1.asm"
+
+SECTION "Citrine Mayor 2 Map", ROMX
 INCLUDE "maps/CitrineMayorF2.asm"
+
+SECTION "Citrine Homes Maps", ROMX
 INCLUDE "maps/CitrineHouse3.asm"
 INCLUDE "maps/CitrineHouse4.asm"
 INCLUDE "maps/CitrineHouse5.asm"
@@ -608,3 +626,6 @@ INCLUDE "maps/BreakwaterPokecenter.asm"
 
 SECTION "Moss Pokecenter Map", ROMX
 INCLUDE "maps/MossPokecenter.asm"
+
+SECTION "Berry House Map", ROMX
+INCLUDE "maps/Route30BerryHouse.asm"

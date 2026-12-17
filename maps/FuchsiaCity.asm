@@ -7,18 +7,40 @@
 	const FUCHSIACITY_OFFICER2
 	const FUCHSIACITY_OFFICER3
 	const FUCHSIACITY_OFFICER4
-	const FUCHSIACITY_OFFICER5
 	const FUCHSIACITY_JENNY1
 	const FUCHSIACITY_JENNY2
+	const FUCHSIACITY_LAPRAS
+	const FUCHSIACITY_KANGASKHAN
+	const FUCHSIACITY_TAUROS
+	const FUCHSIACITY_GYARADOS
 
 FuchsiaCity_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, FuchsiaCityFlypointCallback
+	callback MAPCALLBACK_TILES, SafariZoneOpenCallback
 
 FuchsiaCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_FUCHSIA
+	endcallback
+
+SafariZoneOpenCallback:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iffalse .SafariZoneClosed
+	changeblock 18,  5, $55
+	changeblock  5,  7, $56
+	changeblock 31,  7, $56
+	changeblock  9, 19, $56
+	changeblock 27, 29, $56
+	endcallback
+
+.SafariZoneClosed:
+	changeblock 18,  5, $77
+	changeblock  5,  7, $77
+	changeblock 31,  7, $77
+	changeblock  9, 19, $77
+	changeblock 27, 29, $77
 	endcallback
 
 FuchsiaCityYoungster:
@@ -56,39 +78,6 @@ FuchsiaCityTeacher:
 	closetext
 	end
 
-FuchsiaTownCityPolice5Script:
-	faceplayer
-	opentext
-	checkitem KANTO_PAPERS
-	iftrue .OurMistake
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	showemote EMOTE_SHOCK, PLAYER, 15
-	farwritetext KantoOfficerSpendNextMonth
-	setevent EVENT_FUCHSIA_ALERT
-	clearevent EVENT_BEAT_CITY_POLICE_FUCHSIA
-	waitbutton
-	closetext
-	playsound SFX_WARP_TO
-	special FadeOutPalettes
-	waitsfx
-	warp NEW_BARK_TOWN, 13, 6
-	end
-
-.OurMistake:
-	farwritetext MyMistakeText
-	waitbutton
-	closetext
-	clearevent EVENT_FUCHSIA_ALERT
-	setevent EVENT_BEAT_CITY_POLICE_FUCHSIA
-	playsound SFX_EXIT_BUILDING
-	special FadeOutPalettes
-	disappear FUCHSIACITY_OFFICER5
-	waitsfx
-	reloadmap
-	end
-
 FuchsiaCitySign:
 	jumptext FuchsiaCitySignText
 
@@ -96,12 +85,22 @@ FuchsiaGymSign:
 	jumptext FuchsiaGymSignText
 
 SafariZoneOfficeSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iffalse .SafariOfficeSignScript
+	jumptext SafariZoneOfficeSign2Text
+
+.SafariOfficeSignScript
 	jumptext SafariZoneOfficeSignText
 
 WardensHomeSign:
 	jumptext WardensHomeSignText
 
 SafariZoneClosedSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iffalse .SafariClosedSignScript
+	jumptext SafariZoneOpenSignText
+
+.SafariClosedSignScript
 	jumptext SafariZoneClosedSignText
 
 NoLitteringSign:
@@ -202,6 +201,111 @@ FuchsiaJenny2Script:
 	waitsfx
 	warp POKEMON_FAN_CLUB, 22, 3
 	end
+
+SafariPokemonScript:
+	end
+
+LaprasSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iftrue .ShowLapras
+	sjump PokesignEnd
+
+.ShowLapras
+	opentext
+	writetext FuchsiaLaprasText
+	cry LAPRAS
+	setval LAPRAS
+	special ShowPokedexEntry
+	closetext
+	end
+
+
+KangaskhanSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iftrue .ShowKangaskhan
+	sjump PokesignEnd
+
+.ShowKangaskhan
+	opentext
+	writetext FuchsiaKangaskhanText
+	cry KANGASKHAN
+	setval KANGASKHAN
+	special ShowPokedexEntry
+	closetext
+	end
+
+TaurosSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iftrue .ShowTauros
+	sjump PokesignEnd
+
+.ShowTauros
+	opentext
+	writetext FuchsiaTaurosText
+	cry TAUROS
+	setval TAUROS
+	special ShowPokedexEntry
+	closetext
+	end
+
+GyaradosSign:
+	checkevent EVENT_MAKING_FAKE_DOCS
+	iftrue .ShowGyarados
+	sjump PokesignEnd
+
+.ShowGyarados
+	opentext
+	writetext FuchsiaGyaradosText
+	cry GYARADOS
+	setval GYARADOS
+	special ShowPokedexEntry
+	closetext
+	end
+
+PokesignEnd:
+	end
+
+FuchsiaGyaradosText:
+	text "GYARADOS thrashes"
+	line "about in the water"
+	cont "SPLAAASH!"
+
+	para "It looks furious."
+	line "Best admire it"
+	cont "from a distance."
+	done
+
+FuchsiaTaurosText:
+	text "TAUROS paws at"
+	line "the ground."
+	cont "HNNNGH!"
+
+	para "It seems ready"
+	line "to charge at"
+
+	para "the slightest"
+	line "provocation."
+	done
+
+FuchsiaKangaskhanText:
+	text "KANGASKHAN gently"
+	line "nuzzles its baby."
+	cont "KRUU... KRUU..."
+
+	para "Even the fiercest"
+	line "Pokémon have"
+	cont "a softer side."
+	done
+
+FuchsiaLaprasText:
+	text "LAPRAS glides"
+	line "across the water."
+	cont "LAAA-AAAH!"
+
+	para "Its beautiful song"
+	line "echoes across"
+	cont "the water."
+	done
 
 FuchsiaJennyGossipText:
 	text "CITRINE JENNY"
@@ -345,10 +449,34 @@ SafariZoneOfficeSignText:
 	cont "business!"
 	done
 
+SafariZoneOfficeSign2Text:
+	text "FUCHSIA CAFE is"
+	line "open for business!"
+
+	para "The SAFARI ZONE"
+	line "OFFICE has moved"
+	cont "next door."
+	done
+
 WardensHomeSignText:
 	text "SAFARI ZONE"
 	line "WARDEN'S HOME"
 	done
+
+SafariZoneOpenSignText:
+	text "The SAFARI ZONE"
+	line "has been reopened"
+
+	para "on a limited"
+	line "basis. Post-war"
+
+	para "conservation"
+	line "efforts remain"
+	cont "ongoing."
+
+	para "-Safari Warden."
+	done
+
 
 SafariZoneClosedSignText:
 	text "The SAFARI ZONE"
@@ -388,7 +516,7 @@ FuchsiaCity_MapEvents:
 	warp_event  8, 27, FUCHSIA_GYM, 1
 	warp_event 11, 27, BILLS_BROTHERS_HOUSE, 1
 	warp_event 19, 27, FUCHSIA_POKECENTER_1F, 1
-	warp_event 27, 27, SAFARI_ZONE_WARDENS_HOME, 1
+	warp_event 31, 13, SAFARI_ZONE_WARDENS_HOME, 1
 	warp_event 18,  3, SAFARI_ZONE_FUCHSIA_GATE_BETA, 3 ; inaccessible
 	warp_event 37, 22, ROUTE_15_FUCHSIA_GATE, 1
 	warp_event 37, 23, ROUTE_15_FUCHSIA_GATE, 2
@@ -396,24 +524,31 @@ FuchsiaCity_MapEvents:
 	def_coord_events
 
 	def_bg_events
-	bg_event 13, 15, BGEVENT_READ, FuchsiaCitySign
-	bg_event  3, 29, BGEVENT_READ, FuchsiaGymSign
-	bg_event 21, 15, BGEVENT_READ, SafariZoneOfficeSign
-	bg_event 27, 29, BGEVENT_READ, WardensHomeSign
+	bg_event 23, 29, BGEVENT_READ, FuchsiaCitySign
+	bg_event  3, 27, BGEVENT_READ, FuchsiaGymSign
+	bg_event 21, 17, BGEVENT_READ, SafariZoneOfficeSign
+	bg_event 33, 17, BGEVENT_READ, WardensHomeSign
 	bg_event 17,  5, BGEVENT_READ, SafariZoneClosedSign
-	bg_event 23, 29, BGEVENT_READ, NoLitteringSign
+	bg_event 13, 11, BGEVENT_READ, NoLitteringSign
 	bg_event 20, 27, BGEVENT_READ, FuchsiaCityPokecenterSign
 	bg_event 10, 11, BGEVENT_READ, FuchsiaCityMartSign
+	bg_event  5,  7, BGEVENT_READ, LaprasSign
+	bg_event 31,  7, BGEVENT_READ, KangaskhanSign
+	bg_event  9, 19, BGEVENT_READ, TaurosSign
+	bg_event 27, 29, BGEVENT_READ, GyaradosSign
 
 	def_object_events
-	object_event 23, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
+	object_event 23, 20, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityYoungster, -1
 	object_event  4, 11, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 2, 3, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, FuchsiaCityPokefanM, -1
 	object_event 16, 16, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 2, 4, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FuchsiaCityTeacher, EVENT_FUCHSIA_ALERT
-	object_event  8,  1, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityFruitTree, -1
+	object_event 32, 14, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaCityFruitTree, -1
 	object_event 18, 28, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event 35, 22, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice2Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event 16, 15, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, FuchsiaTownCityPolice3Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event  7, 21, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaTownCityPolice4Script, EVENT_BEAT_CITY_POLICE_FUCHSIA
-	object_event 27, 28, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaTownCityPolice5Script, EVENT_BLUE_IN_CINNABAR
 	object_event  8, 29, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, FuchsiaJenny1Trainer, EVENT_BEAT_CITY_POLICE_FUCHSIA
 	object_event  9, 29, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaJenny2Script, EVENT_FUCHSIA_ALERT
+	object_event  5,  5, SPRITE_LAPRAS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SafariPokemonScript, EVENT_SAFARI_POKEMON_OUT
+	object_event 29,  5, SPRITE_KANGASKHAN, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SafariPokemonScript, EVENT_SAFARI_POKEMON_OUT
+	object_event  9, 17, SPRITE_TAUROS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SafariPokemonScript, EVENT_SAFARI_POKEMON_OUT
+	object_event 27, 26, SPRITE_GYARADOS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SafariPokemonScript, EVENT_SAFARI_POKEMON_OUT
