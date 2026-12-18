@@ -379,7 +379,7 @@ CinnabarIsland_MapEvents:
 
 	def_bg_events
 	bg_event 12, 11, BGEVENT_READ, CinnabarIslandPokecenterSign
-	bg_event  6, 10, BGEVENT_READ, CinnabarIslandGymSign
+	bg_event  4,  8, BGEVENT_READ, CinnabarIslandGymSign
 	bg_event  6,  6, BGEVENT_READ, CinnabarIslandSign
 	bg_event  6,  0, BGEVENT_ITEM, CinnabarIslandHiddenRareCandy
 
@@ -387,4 +387,4 @@ CinnabarIsland_MapEvents:
 	object_event  8,  6, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
 	object_event  8,  7, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, CinnabarTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_CINNABAR
 	object_event  9, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, CinnabarJenny1Trainer, EVENT_BEAT_CITY_POLICE_CINNABAR
-	object_event  9, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarJenny2Script, EVENT_CINNABAR_ALERT
+	object_event  7, 10, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CinnabarJenny2Script, EVENT_CINNABAR_ALERT
