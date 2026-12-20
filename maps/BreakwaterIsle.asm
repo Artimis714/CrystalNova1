@@ -11,6 +11,8 @@
 	const BREAKWATER_BLACKBELT
 	const BREAKWATER_JENNY1
 	const BREAKWATER_JENNY2
+	const BREAKWATER_OFFICER1
+	const BREAKWATER_OFFICER2
 
 BreakwaterIsle_MapScripts:
 	def_scene_scripts
@@ -83,6 +85,28 @@ BreakwaterJenny1Trainer:
 	endifjustbattled
 	opentext
 	writetext BreakwaterJennyGossipText
+	waitbutton
+	closetext
+	end
+
+BreakwaterOfficer1Trainer:
+	trainer OFFICER, CITYPOLICE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2, BreakwaterPoliceSeenText, BreakwaterPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BreakwaterOfficerAfterBattleText
+	waitbutton
+	closetext
+	end
+
+BreakwaterOfficer2Trainer:
+	trainer OFFICER, RAXIL, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3, BreakwaterPoliceSeenText, BreakwaterPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext BreakwaterOfficerAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -331,6 +355,21 @@ BreakwaterBlackBeltText:
 	para "Neither have I."
 	done
 
+BreakwaterOfficerAfterBattleText:
+	text "..."
+	line "..."
+
+	para "Well, you don't"
+	line "have KANTO PAPERS"
+
+	para "so I should call"
+	line "for backup, but"
+	cont "I'm impressed."
+
+	para "Try to stay out of"
+	line "trouble."
+	done
+
 BreakwaterIsleText:
 	text "BREAKWATER ISLE"
 	
@@ -390,3 +429,5 @@ BreakwaterIsle_MapEvents:
 	object_event 20, 17, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, BreakwaterBlackBelt, -1
 	object_event 25, 12, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, BreakwaterJenny1Trainer, EVENT_BEAT_CITY_POLICE_BREAKWATER
 	object_event 25, 11, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterJenny2Script, EVENT_BREAKWATER_ALERT
+	object_event 15,  8, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, BreakwaterOfficer1Trainer, EVENT_BEAT_CITY_POLICE_BREAKWATER
+	object_event 22, 21, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, BreakwaterOfficer2Trainer, EVENT_BEAT_CITY_POLICE_BREAKWATER

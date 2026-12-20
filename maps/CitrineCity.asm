@@ -10,6 +10,8 @@
 	const CITRINECITY_COOLTRAINERM
 	const CITRINECITY_JENNY1
 	const CITRINECITY_JENNY2
+	const CITRINECITY_OFFICER1
+	const CITRINECITY_OFFICER2
 
 CitrineCity_MapScripts:
 	def_scene_scripts
@@ -136,6 +138,28 @@ CitrineJenny1Trainer:
 	endifjustbattled
 	opentext
 	writetext CitrineJennyGossipText
+	waitbutton
+	closetext
+	end
+
+CitrineOfficer1Trainer:
+	trainer OFFICER, JERICHO, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2, CitrinePoliceSeenText, CitrinePoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext CitrineOfficerAfterBattleText
+	waitbutton
+	closetext
+	end
+
+CitrineOfficer2Trainer:
+	trainer OFFICER, RAXIL, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3, CitrinePoliceSeenText, CitrinePoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext CitrineOfficerAfterBattleText
 	waitbutton
 	closetext
 	end
@@ -364,6 +388,21 @@ CitrineFloristSignText:
 	line "CANDIES!"
 	done
 
+CitrineOfficerAfterBattleText:
+	text "..."
+	line "..."
+
+	para "Well, you don't"
+	line "have KANTO PAPERS"
+
+	para "so I should call"
+	line "for backup, but"
+	cont "I'm impressed."
+
+	para "Try to stay out of"
+	line "trouble."
+	done
+
 CitrineGameCornerSignText:
 	text "CITRINE CASINO"
 	line "Try your luck!"
@@ -463,13 +502,16 @@ CitrineCity_MapEvents:
 
 	def_object_events
 	object_event 10, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, DAY, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC1, -1
-	object_event 18, 20, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 3, 3, -1, MORN, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC2, -1
+	object_event 18, 20, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 3, -1, MORN, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC2, -1
 	object_event 15, 38, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, MORN | DAY, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC3, -1
-	object_event 32, 21, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC4, -1
+	object_event 32, 21, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC4, -1
 	object_event 21, 13, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, DAY, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC5, -1
-	object_event 22, 24, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC6, -1
-	object_event 26, 32, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, MORN | DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC7, -1
-	object_event 19, 16, SPRITE_BEAUTY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 2, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, CitrineCityMoveTutorNPC, -1
-	object_event 15, 31, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 2, -1, MORN | DAY, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CitrineCityTrainerHouseNPC, -1
+	object_event 22, 24, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC6, -1
+	object_event 26, 32, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, MORN | DAY, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CitrineCityNPC7, -1
+	object_event 14, 14, SPRITE_BEAUTY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, CitrineCityMoveTutorNPC, -1
+	object_event 15, 31, SPRITE_LASS, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 3, -1, MORN | DAY, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, CitrineCityTrainerHouseNPC, -1
 	object_event 28, 30, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, CitrineJenny1Trainer, EVENT_BEAT_CITY_POLICE_CITRINE
 	object_event 29, 30, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CitrineJenny2Script, EVENT_CITRINE_ALERT
+	object_event 18, 13, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, CitrineOfficer1Trainer, EVENT_BEAT_CITY_POLICE_CITRINE
+	object_event 17, 22, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, CitrineOfficer2Trainer, EVENT_BEAT_CITY_POLICE_CITRINE
+

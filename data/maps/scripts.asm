@@ -488,7 +488,6 @@ INCLUDE "maps/GoldenrodHappinessRater.asm"
 SECTION "Map Scripts 33", ROMX
 
 INCLUDE "maps/ThunderSea.asm"
-INCLUDE "maps/CitrineCity.asm"
 INCLUDE "maps/CitrineCoralGate.asm"
 INCLUDE "maps/CitrineGreenGate.asm"
 INCLUDE "maps/CitrineFlorist.asm"
@@ -635,3 +634,6 @@ INCLUDE "maps/ElmsLab.asm"
 
 SECTION "Agathas House Map", ROMX
 INCLUDE "maps/AgathasHouse.asm"
+
+SECTION "Citrine City Map", ROMX
+INCLUDE "maps/CitrineCity.asm"

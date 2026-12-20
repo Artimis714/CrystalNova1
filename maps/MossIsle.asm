@@ -4,6 +4,7 @@
 	const MOSSISLE_SAGE
 	const MOSSISLE_JENNY1
 	const MOSSISLE_JENNY2
+	const MOSSISLE_OFFICER1
 
 MossIsle_MapScripts:
 	def_scene_scripts
@@ -24,6 +25,17 @@ MossPokeCenterSign:
 
 MossCaveSign:
 	jumptext MossCaveSignText
+
+MossOfficer1Trainer:
+	trainer OFFICER, GUARD, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2, MossPoliceSeenText, MossPoliceWinText, 0, .Script
+
+.Script:
+	endifjustbattled
+	opentext
+	writetext MossOfficerAfterBattle
+	waitbutton
+	closetext
+	end
 
 MossJenny1Trainer:
 	trainer OFFICER_JENNY, JENNY2, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1, MossPoliceSeenText, MossPoliceWinText, 0, .Script
@@ -155,6 +167,21 @@ MossIsleSageText:
 	cont "their importance."
 	done
 
+MossOfficerAfterBattle:
+	text "..."
+	line "..."
+
+	para "Well, you don't"
+	line "have KANTO PAPERS"
+
+	para "so I should call"
+	line "for backup, but"
+	cont "I'm impressed."
+
+	para "Try to stay out of"
+	line "trouble."
+	done
+
 MossCaveSignText:
 	text "<PKMN> TRAINER GREEN"
 	done
@@ -186,3 +213,4 @@ MossIsle_MapEvents:
 	object_event 10, 16, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MossIsleSage, -1
 	object_event 17, 17, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, MossJenny1Trainer, EVENT_BEAT_CITY_POLICE_MOSS
 	object_event 17, 16, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MossJenny2Script, EVENT_MOSS_ALERT
+	object_event 12, 20, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, MossOfficer1Trainer, EVENT_BEAT_CITY_POLICE_MOSS
