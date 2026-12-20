@@ -267,9 +267,8 @@ DragonShrineElder2Script:
 
 .gsball
 	writetext DragonShrineElder2GivesGSBall
-	verbosegiveitem GS_BALL
+	verbosegiveitem LEFTOVERS
 	setevent EVENT_GOT_GS_BALL_FROM_GOLDENROD_POKEMON_CENTER
-	setevent EVENT_CAN_GIVE_GS_BALL_TO_KURT
 	writetext DragonShrineElder2GSBallExplain
 	waitbutton
 	closetext
@@ -646,22 +645,17 @@ DragonShrineElder2GSBallExplain:
 	line "SHRINE, hid away"
 
 	para "from the violence"
-	line "above. Right or"
-	cont "wrong, the JOHTO."
+	line "above."
 
-	para "Government gave us"
-	line "a small cache of"
-	cont "rare artifacts."
+	para "..."
+	line "..."
 
-	para "For safe keeping."
-	line "This strange ball"
+	para "Right or wrong,"
+	line "we learned that"
 
-	para "was among those"
-	line "treasures."
-
-	para "I suspect there"
-	line "are other secrets"
-	cont "hidden within."
+	para "LEFTOVERS were"
+	line "often the key to"
+	cont "survival."
 	done
 
 DragonShrineElder2HasGSBall:

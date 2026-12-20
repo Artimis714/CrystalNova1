@@ -86,7 +86,6 @@ Oak:
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
 	setevent EVENT_ASK_YOUR_MOM_ABOUT_RED
-	setevent EVENT_BEAT_MEDIUM_AGATHA
 	checkitem KANTO_PAPERS
 	iftrue .CheckPokedex
 	end

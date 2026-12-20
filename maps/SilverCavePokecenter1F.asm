@@ -14,59 +14,49 @@ SilverCavePokecenter1FGrannyScript:
 	jumptextfaceplayer SilverCavePokecenter1FGrannyText
 
 SilverCavePokecenter1FGrannyText:
-	text "Trainers who seek"
-	line "power climb MT."
+	text "Hm. You again."
 
-	para "SILVER despite its"
-	line "many dangers…"
+	para "..."
+	para "..."
 
-	para "With their trusted"
-	line "#MON, they must"
-
-	para "feel they can go"
-	line "anywhere…"
+	para "There's something"
+	line "familiar about"
+	cont "you."
 
 	para "..."
 	line "..."
 
-	para "Yes, child I was"
-	line "once a trainer"
-	cont "like you."
-
-	para "My name is AGATHA"
-	line "and I was once a"
-
-	para "member of the"
-	line "ELITE FOUR."
+	para "I know we've met"
+	line "before. Not that."
+	cont "Never mind."
 
 	para "..."
 	line "..."
 
-	para "AGATHA: I rose"
-	line "to fame after I"
+	para "I was once a"
+	line "member of the"
+	cont "ELITE FOUR."
 
-	para "bested that old"
-	line "coot PROF.OAK!"
+	para "AGATHA, of KANTO."
 
-	para "I came here"
-	line "on the trail of"
-
-	para "one of his"
-	line "students, RED."
+	para "I made my name"
+	line "by beating that"
+	cont "old coot PROF.OAK!"
 
 	para "..."
 	line "..."
 
-	para "AGATHA: Yes"
-	line "child."
-	cont "RED lives."
+	para "I'm looking for"
+	line "RED."
 
-	para "And I believe"
-	line "He is hiding"
+	para "He's alive."
+	line "I'm certain of it."
 
-	para "in THE SACRED"
-	line "SILVER MTS."
-	done 
+	para "I believe he's"
+	line "hiding somewhere"
+	cont "in THE SACRED"
+	cont "SILVER MTS."
+	done
 
 SilverCavePokecenter1F_MapEvents:
 	db 0, 0 ; filler
@@ -81,4 +71,4 @@ SilverCavePokecenter1F_MapEvents:
 
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FNurseScript, -1
-	object_event  1,  5, SPRITE_AGATHA, SPRITEMOVEDATA_STANDING_LEFT, 2, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FGrannyScript, EVENT_ASK_YOUR_MOM_ABOUT_RED
+	object_event  1,  5, SPRITE_AGATHA, SPRITEMOVEDATA_STANDING_LEFT, 2, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SilverCavePokecenter1FGrannyScript, EVENT_AGATHA_SILVER_POKECENTER

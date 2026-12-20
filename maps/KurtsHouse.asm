@@ -345,6 +345,18 @@ KurtScript_ImCheckingItNow:
 
 KurtsGranddaughter1:
 	faceplayer
+	opentext
+	checkevent EVENT_TANOBY_GS_BALL
+	iffalse .Normal
+	checkevent EVENT_AGATHA_GS_BALL
+	iftrue .Normal
+	opentext
+	writetext KurtsGranddaughterAgathaHintText
+	waitbutton
+	closetext
+	end
+
+.Normal
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iftrue KurtsGranddaughter2Subscript
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
@@ -357,28 +369,24 @@ KurtsGranddaughter1:
 	iftrue .SlowpokeBack
 	checkevent EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
 	iftrue .Lonely
-	opentext
 	writetext KurtsGranddaughterSlowpokeGoneText
 	waitbutton
 	closetext
 	end
 
 .SlowpokeBack:
-	opentext
 	writetext KurtsGranddaughterSlowpokeBackText
 	waitbutton
 	closetext
 	end
 
 .Lonely:
-	opentext
 	writetext KurtsGranddaughterLonelyText
 	waitbutton
 	closetext
 	end
 
 .Dad:
-	opentext
 	writetext KurtsGranddaughterDadText
 	waitbutton
 	closetext
@@ -727,6 +735,22 @@ KurtsGranddaughterHelpText:
 	para "We'll make good"
 	line "BALLS for you, so"
 	cont "please wait!"
+	done
+
+KurtsGranddaughterAgathaHintText:
+	text "Grandpa isn't here"
+	line "right now."
+
+	para "He said something"
+	line "about an old"
+	cont "friend in KANTO."
+
+	para "..."
+	line "..."
+
+	para "No, not OAK."
+	line "I think her name"
+	cont "was AGATHA?"
 	done
 
 KurtsGranddaughterFunText:

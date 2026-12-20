@@ -186,6 +186,8 @@ MomScript:
 
 .RedWasYourFather:
 	writetext RedWasYourFatherText
+	setevent EVENT_AGATHA_SILVER_POKECENTER
+	clearevent EVENT_BEAT_MEDIUM_AGATHA
 	waitbutton
 	closetext
 	end

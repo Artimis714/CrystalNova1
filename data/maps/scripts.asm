@@ -495,7 +495,6 @@ INCLUDE "maps/CitrineFlorist.asm"
 INCLUDE "maps/CitrineMart.asm"
 INCLUDE "maps/MossIsle.asm"
 INCLUDE "maps/MossForest.asm"
-INCLUDE "maps/AgathasHouse.asm"
 INCLUDE "maps/GreenSea.asm"
 INCLUDE "maps/MossGreenGate.asm"
 INCLUDE "maps/MossWhisperGate.asm"
@@ -633,3 +632,6 @@ INCLUDE "maps/OaksLab.asm"
 
 SECTION "Elm Lab Map", ROMX
 INCLUDE "maps/ElmsLab.asm"
+
+SECTION "Agathas House Map", ROMX
+INCLUDE "maps/AgathasHouse.asm"

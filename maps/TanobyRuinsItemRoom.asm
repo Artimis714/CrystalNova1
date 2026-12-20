@@ -1,4 +1,6 @@
 	object_const_def
+	const TANOBY_SILVER_WING
+	const TANOBY_GS_BALL
 
 TanobyRuinsItemRoom_MapScripts:
 	def_scene_scripts
@@ -26,7 +28,40 @@ TanobySilverWing:
 	itemball SILVER_WING
 
 TanobyGSBall:
-	itemball GS_BALL
+	opentext
+	verbosegiveitem GS_BALL
+	iffalse .NoGiveItem
+	playsound SFX_GET_TM
+	setevent EVENT_TANOBY_GS_BALL
+	setevent EVENT_KURTS_HOUSE_KURT_1
+	setevent EVENT_KURTS_HOUSE_KURT_2
+	setevent EVENT_KURTS_HOUSE_GRANDDAUGHTER_2
+	clearflag ENGINE_KURT_MAKING_BALLS
+	clearevent EVENT_GAVE_KURT_RED_APRICORN
+	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+	clearevent EVENT_KURTS_HOUSE_GRANDDAUGHTER_1
+	waitbutton
+	closetext
+	disappear TANOBY_GS_BALL
+	reloadmap
+	end
+
+.NoGiveItem
+	writetext NoRoomGSText
+	waitbutton
+	closetext
+	end
+	
+
+NoRoomGSText:
+	text "You don't have"
+	line "room for this!"
+	done
 
 strangmarkingstanoby3Text:
 	text "I've seen markings"
@@ -49,4 +84,4 @@ TanobyRuinsItemRoom_MapEvents:
 
 	def_object_events
 	object_event  2,  2, SPRITE_FEATHER, SPRITEMOVEDATA_STILL,  0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, TanobySilverWing, EVENT_TANOBY_SILVER_WING
-	object_event  5,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL,  0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_ITEMBALL, 0, TanobyGSBall, EVENT_TANOBY_GS_BALL
+	object_event  5,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL,  0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, TanobyGSBall, EVENT_TANOBY_GS_BALL

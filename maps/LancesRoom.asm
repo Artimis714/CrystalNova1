@@ -167,7 +167,6 @@ LancesRoomPostBattleScript:
 	iftrue .OakCongratulationsEnd
 	setevent EVENT_OPENED_MT_SILVER
 	setevent EVENT_ASK_YOUR_MOM_ABOUT_RED
-	clearevent EVENT_BEAT_MEDIUM_AGATHA
 
 .OakCongratulationsEnd:
 	waitbutton

@@ -51,7 +51,7 @@ Agatha:
 	waitbutton
 	closetext
 	winlosstext AgathaWinLossText, AgathaWinLossText
-	loadtrainer MEDIUM, AGATHA
+	loadtrainer E4AGATHA, AGATHA1
 	startbattle
 	reloadmapafterbattle
 	opentext 
@@ -86,10 +86,7 @@ Agatha:
 	writetext AgathaafterMewTwoBattle
 	waitbutton
 	closetext
-	special FadeBlackQuickly
-	special ReloadSpritesNoPalettes
-	pause 15
-	special FadeInQuickly
+	special FadeOutPalettes
 	waitsfx
 	warp SILVER_CAVE_OUTSIDE, 18, 12
 	end
@@ -177,36 +174,36 @@ AgathaSeenText:
 	para "..."
 	line "..."
 
-	para "AGATHA: Oh? So you"
-	line "are RED's child?"
+	para "Oh? So you are"
+	line "RED's child?"
+
+	para "I'll confess I"
+	line "had my suspicions."
 
 	para "..."
 	line "..."
 
-	para "AGATHA: The fact"
-	line "that boy kept your"
+	para "The fact that boy"
+	line "kept your dubious"
 
-	para "dubious parentage"
-	line "from you, might be"
-
-	para "the only good he"
-	line "ever did."
+	para "parentage from you"
+	line "might be the only"
+	cont "good he ever did."
 
 	para "..."
 	line "..."
 
-	para "AGATHA: Oh, he is"
-	line "still here child."
+	para "Oh, he's still"
+	line "here child."
 
 	para "..."
 	line "..."
 
-	para "AGATHA: I will"
-	line "tell you what I"
+	para "I will tell you"
+	line "what I know, but"
 
-	para "know, but only"
-	line "if you can"
-	cont "beat me."
+	para "only if you can"
+	line "defeat me."
 	done
 
 AgathaWinLossText:
@@ -231,8 +228,8 @@ AgathaAfterBattleText:
 	para "..."
 	line "..."
 
-	para "AGATHA: Good luck."
-	line "let me know if you"
+	para "Good luck."
+	line "Let me know if you"
 
 	para "find him or that"
 	line "abomination."
@@ -243,7 +240,7 @@ AgathaafterMewTwoBattle:
 	line "here to track down"
 	cont "MEWTWO."
 
-	para "not to recapture"
+	para "Not to recapture"
 	line "it but to try and"
 
 	para "show that #MON"
@@ -253,16 +250,15 @@ AgathaafterMewTwoBattle:
 	para "..."
 	line "..."
 
-	para "AGATHA: You!? You"
-	line "managed to soothe"
-	cont "that tool of war!"
+	para "You!? You managed"
+	line "to soothe that"
+	cont "tool of war!"
 
 	para "..."
 	line "..."
 
-	para "AGATHA: RED should"
-	line "circle back to"
-	cont "this area."
+	para "RED should circle"
+	line "back to this area."
 
 	para "As I said before,"
 	line "you are nothing"
@@ -382,5 +378,5 @@ SilverCaveRoom3_MapEvents:
 
 	def_object_events
 	object_event 10, 10, SPRITE_RED, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Red, EVENT_RED_IN_MT_SILVER
-	object_event 10, 27, SPRITE_AGATHA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Agatha, EVENT_BEAT_MEDIUM_AGATHA
+	object_event 10, 23, SPRITE_AGATHA, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 6, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Agatha, EVENT_BEAT_MEDIUM_AGATHA
 	object_event  9, 13, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Rival, EVENT_FINAL_GAUNTLET

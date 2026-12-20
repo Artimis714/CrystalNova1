@@ -269,17 +269,17 @@ DEF TM01 EQU const_value
 	add_tm FIRE_PUNCH   ; f0
 	add_tm FURY_CUTTER  ; f1
 	add_tm NIGHTMARE    ; f2
-	add_tm ROCK_SLIDE
-	add_tm SUBSTITUTE
-	add_tm SWORDS_DANCE
-	add_tm GROWTH
-	add_tm MEGA_PUNCH
-	add_tm BATON_PASS
+	add_tm ROCK_SLIDE   ; f3
+	add_tm SUBSTITUTE   ; f4
+	add_tm SWORDS_DANCE ; f5
+	add_tm GROWTH       ; f6
+	add_tm MEGA_PUNCH   ; f7
+	add_tm BATON_PASS   ; f8
 DEF NUM_TMS EQU __tmhm_value__ - 1
 
 MACRO add_hm
 ; Defines three constants:
-; - HM_\1: the item id, starting at $f3
+; - HM_\1: the item id, starting at $f9
 ; - \1_TMNUM: the learnable TM/HM flag, starting at 51
 ; - HM##_MOVE: alias for the move id, equal to the value of \1
 	const HM_\1
@@ -289,13 +289,13 @@ MACRO add_hm
 ENDM
 
 DEF HM01 EQU const_value
-	add_hm CUT          ; f3
-	add_hm FLY          ; f4
-	add_hm SURF         ; f5
-	add_hm STRENGTH     ; f6
-	add_hm FLASH        ; f7
-	add_hm WHIRLPOOL    ; f8
-	add_hm WATERFALL    ; f9
+	add_hm CUT          ; f9
+	add_hm FLY          ; fa
+	add_hm SURF         ; fb
+	add_hm STRENGTH     ; fc
+	add_hm FLASH        ; fd
+	add_hm WHIRLPOOL    ; fe
+	add_hm WATERFALL    ; ff
 DEF NUM_HMS EQU __tmhm_value__ - NUM_TMS - 1
 
 MACRO add_mt
