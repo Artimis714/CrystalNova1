@@ -43,7 +43,7 @@ WillsRoomDoorLocksBehindYouScript:
 WillScript_Battle:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .Will2
 	sjump .Will1
 

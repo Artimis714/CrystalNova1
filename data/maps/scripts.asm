@@ -429,7 +429,6 @@ INCLUDE "maps/LancesRoom.asm"
 
 SECTION "Map Scripts 26", ROMX
 
-INCLUDE "maps/OaksLab.asm"
 INCLUDE "maps/EcruteakLugiaSpeechHouse.asm"
 INCLUDE "maps/AzaleaGym.asm"
 INCLUDE "maps/PowerPlant.asm"
@@ -441,7 +440,6 @@ INCLUDE "maps/Route26.asm"
 
 SECTION "Map Scripts 27", ROMX
 
-INCLUDE "maps/ElmsLab.asm"
 INCLUDE "maps/MrPokemonsHouse.asm"
 INCLUDE "maps/PewterCity.asm"
 INCLUDE "maps/SilverCaveOutside.asm"
@@ -629,3 +627,9 @@ INCLUDE "maps/MossPokecenter.asm"
 
 SECTION "Berry House Map", ROMX
 INCLUDE "maps/Route30BerryHouse.asm"
+
+SECTION "Oak Lab Map", ROMX
+INCLUDE "maps/OaksLab.asm"
+
+SECTION "Elm Lab Map", ROMX
+INCLUDE "maps/ElmsLab.asm"

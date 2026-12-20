@@ -11,7 +11,31 @@ PlayersNeighborsDaughterScript:
 	jumptextfaceplayer PlayersNeighborsDaughterText
 
 PlayersNeighborScript:
-	jumptextfaceplayer PlayersNeighborText
+	faceplayer
+	opentext
+	checkevent EVENT_SPOKE_TO_NEIGHBOUR
+	iftrue .Thankyou
+	checkevent EVENT_ELM_GOT_FUNDING
+	iftrue .ProudofDaughter
+	writetext PlayersNeighborText
+	waitbutton
+	closetext
+	end
+
+.ProudofDaughter
+	writetext ProudofDaughterText
+	waitbutton
+	writetext ThankYouForFunds
+	waitbutton
+	setevent EVENT_ELM_GOT_FUNDING
+	closetext
+	end
+
+.Thankyou
+	writetext ThankYouForFunds
+	waitbutton
+	closetext
+	end
 
 PlayersNeighborsHouseBookshelfScript:
 	jumpstd MagazineBookshelfScript
@@ -69,6 +93,33 @@ PlayersNeighborsDaughterText:
 	line "ship with him."
 	done
 
+ProudofDaughterText:
+	text "My daughter was"
+	line "hired as PROF.ELM's"
+	cont "new assistant!!"
+
+	para "It's been her dream"
+	line "for years!"
+
+	para "New funding came"
+	line "in from KANTO."
+
+	para "..."
+	line "..."
+
+	para "You secured the"
+	line "new funding!?"
+	done
+
+ThankYouForFunds:
+	text "<PLAYER>! We"
+	line "can't thank you"
+	cont "enough."
+
+	para "Oh, your Mom must"
+	line "be so proud."
+	done
+
 PlayersNeighborText:
 	text "My daughter is"
 	line "adamant about"
@@ -117,5 +168,5 @@ PlayersNeighborsHouse_MapEvents:
 	bg_event  7,  1, BGEVENT_READ, PlayersNeighborsHouseRadioScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsDaughterScript, -1
+	object_event  2,  3, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, PlayersNeighborsDaughterScript, EVENT_ELM_GOT_FUNDING
 	object_event  5,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PlayersNeighborScript, EVENT_PLAYERS_NEIGHBORS_HOUSE_NEIGHBOR

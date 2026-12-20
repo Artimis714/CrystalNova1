@@ -54,7 +54,7 @@ Script_ApproachLanceFromRight:
 LancesRoomLanceScript:
 	turnobject LANCESROOM_LANCE, LEFT
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .Lance2
 
 .Lance1:
@@ -109,7 +109,7 @@ LancesRoomPostBattleScript:
 	appear LANCESROOM_MARY
 	applymovement LANCESROOM_MARY, LancesRoomMovementData_MaryRushesIn
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .MaryReaction2
 	writetext LancesRoomMaryOhNoOakText
 	sjump .MaryReactionEnd
@@ -130,18 +130,41 @@ LancesRoomPostBattleScript:
 	turnobject LANCESROOM_OAK, UP
 	turnobject LANCESROOM_LANCE, LEFT
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .OakCongratulations2
 
 	writetext LancesRoomOakCongratulationsText
 	promptbutton
 	verbosegiveitem NORMAL_BOX
+	iffalse .OakHasNormalBox
+	setevent EVENT_EARNED_SILVER_TROPHY
+	sjump .OakCongratulationsEnd
+
+.OakHasNormalBox:
+	setevent EVENT_OAK_HAS_NORMAL_BOX
+	writetext OakHasBoxText
+	promptbutton
 	sjump .OakCongratulationsEnd
 
 .OakCongratulations2:
 	writetext LancesRoomOakCongratulationsText2
+	checkevent EVENT_EARNED_GOLD_TROPHY
+	iftrue .OakCongratulationsEnd
+	waitbutton
+	writetext LanceGoldTrophyText
 	promptbutton
 	verbosegiveitem GORGEOUS_BOX
+	iffalse .OakHasGorgeousBox
+	setevent EVENT_EARNED_GOLD_TROPHY
+	sjump .CheckMtSilverProgress
+
+.OakHasGorgeousBox:
+	setevent EVENT_OAK_HAS_GORGEOUS_BOX
+	writetext OakHasBoxText
+	promptbutton
+.CheckMtSilverProgress:
+	checkevent EVENT_OPENED_MT_SILVER
+	iftrue .OakCongratulationsEnd
 	setevent EVENT_OPENED_MT_SILVER
 	setevent EVENT_ASK_YOUR_MOM_ABOUT_RED
 	clearevent EVENT_BEAT_MEDIUM_AGATHA
@@ -153,7 +176,7 @@ LancesRoomPostBattleScript:
 	applymovement LANCESROOM_MARY, LancesRoomMovementData_MaryInterviewChampion
 	turnobject PLAYER, LEFT
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .MaryInterview2
 	writetext LancesRoomMaryInterviewText
 	sjump .MaryInterviewEnd
@@ -168,7 +191,7 @@ LancesRoomPostBattleScript:
 	applymovement LANCESROOM_LANCE, LancesRoomMovementData_LancePositionsSelfToGuidePlayerAway
 	turnobject PLAYER, UP
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .LanceNoisy2
 	writetext LancesRoomNoisyText
 	sjump .LanceNoisyEnd
@@ -195,7 +218,7 @@ LancesRoomPostBattleScript:
 	applymovement LANCESROOM_MARY, LancesRoomMovementData_MaryTriesToFollow
 	showemote EMOTE_SHOCK, LANCESROOM_MARY, 15
 	opentext
-	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
+	checkevent EVENT_EARNED_SILVER_TROPHY
 	iftrue .MaryNoInterview2
 	writetext LancesRoomMaryNoInterviewText
 	sjump .MaryNoInterviewEnd
@@ -559,7 +582,9 @@ LancesRoomOakCongratulationsText2:
 
 	para "Congratulations,"
 	line "again <PLAY_G>!"
+	done
 
+LanceGoldTrophyText:
 	para "Please accept"
 	line "this gift on"
 
@@ -625,6 +650,21 @@ LancesRoomMaryNoInterviewText:
 	text "MARY: Oh, wait!"
 	line "We haven't finish-"
 	cont "ed the interview!"
+	done
+
+OakHasBoxText:
+	text "PROF.OAK: Oh,"
+	line "you've no room!"
+
+	para "Never mind. I'll"
+	line "keep it safe for"
+
+	para "you at my LAB in"
+	line "PALLET TOWN."
+
+	para "Come and see me"
+	line "when you have"
+	cont "some room!"
 	done
 
 LancesRoomMaryNoInterviewText2:

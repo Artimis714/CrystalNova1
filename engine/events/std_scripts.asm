@@ -648,6 +648,7 @@ InitializeEventsScript:
 	setevent EVENT_SEAFOAM2_BOULDER2
 	setevent EVENT_PRISON_GUARD_MOVED2
 	setevent EVENT_SAFARI_POKEMON_OUT
+	setevent EVENT_NEW_ELM_AID
 	setevent EVENT_INITIALIZED_EVENTS
 	callasm .mystery_gift_flag
 	endcallback

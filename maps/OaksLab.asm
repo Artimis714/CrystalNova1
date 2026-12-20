@@ -12,12 +12,53 @@ Oak:
 	faceplayer
 	opentext
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
-	iftrue .CheckKantoPapers
+	iftrue .BoxCheck
 	checkitem KANTO_PAPERS
 	iffalse .MaybeWeCanDoSomething
 	writetext OakWelcomeKantoText
 	promptbutton
 	setevent EVENT_TALKED_TO_OAK_IN_KANTO
+.BoxCheck:
+	checkevent EVENT_EARNED_SILVER_TROPHY
+	iftrue .CheckGold
+	checkevent EVENT_OAK_HAS_NORMAL_BOX
+	iffalse .CheckKantoPapers
+	writetext OakGivingBoxText
+	promptbutton
+	verbosegiveitem NORMAL_BOX
+	iffalse .NoRoomForBox
+	clearevent EVENT_OAK_HAS_NORMAL_BOX
+	sjump .CheckKantoPapers
+
+.CheckGold:
+	checkevent EVENT_OAK_HAS_NORMAL_BOX
+	iftrue .AlreadygaveSilver
+	checkevent EVENT_EARNED_GOLD_TROPHY
+	iftrue .CheckKantoPapers
+	checkevent EVENT_OAK_HAS_GORGEOUS_BOX
+	iftrue .AlreadyGaveGold
+	writetext OakGivingBoxText
+	promptbutton
+	verbosegiveitem GORGEOUS_BOX
+	iffalse .NoRoomForBox
+	clearevent EVENT_OAK_HAS_GORGEOUS_BOX
+	sjump .CheckKantoPapers
+
+.NoRoomForBox:
+	writetext OakComeBackLaterText
+	waitbutton
+	sjump .CheckKantoPapers
+
+.AlreadygaveSilver:
+	writetext OakAlreadyGaveBoxText
+	waitbutton
+	clearevent EVENT_OAK_HAS_NORMAL_BOX
+	sjump .CheckKantoPapers
+
+.AlreadyGaveGold:
+	writetext OakAlreadyGaveBoxText
+	waitbutton
+	clearevent EVENT_OAK_HAS_GORGEOUS_BOX
 .CheckKantoPapers:
 	checkitem KANTO_PAPERS
 	iffalse .MaybeWeCanDoSomething
@@ -44,6 +85,7 @@ Oak:
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
+	setevent EVENT_ASK_YOUR_MOM_ABOUT_RED
 	setevent EVENT_BEAT_MEDIUM_AGATHA
 	checkitem KANTO_PAPERS
 	iftrue .CheckPokedex
@@ -80,8 +122,7 @@ Oak:
 	ifgreater 100, .MoreWorkRequired
 	readvar VAR_DEXCAUGHT
 	ifgreater 49, .ElmShouldBeFired
-	readvar VAR_DEXCAUGHT
-	ifless 50, .ImAshamedToCallyouATrainer
+	sjump .ImAshamedToCallyouATrainer
 	end
 
 .WillGiveNewKantoPapers
@@ -89,6 +130,11 @@ Oak:
 	verbosegiveitem KANTO_PAPERS
 	waitbutton
 	closetext
+	setevent EVENT_ELM_GOT_FUNDING
+	clearevent EVENT_NEW_ELM_AID
+	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
 	iffalse .TalkedtoOakInKanto
 	end
@@ -97,6 +143,11 @@ Oak:
 	writetext FundingGoneToElm
 	waitbutton
 	closetext
+	setevent EVENT_ELM_GOT_FUNDING
+	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	clearevent EVENT_NEW_ELM_AID
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
 	iffalse .TalkedtoOakInKanto
 	end
@@ -149,8 +200,8 @@ OaksLabTrashcan:
 
 OaksLabPC:
 	opentext
-	readvar VAR_DEXCAUGHT
-	ifgreater 150, .elmfundingemail
+	checkevent EVENT_ELM_GOT_FUNDING
+	iftrue .elmfundingemail
 	writetext OaksLabPCText
 	waitbutton
 	closetext
@@ -161,125 +212,204 @@ OaksLabPC:
 	closetext
 	end
 
+OakGivingBoxText:
+	text "..."
+	line "..."
 
-WelcomeToKantoUnderBadText:
-	text "OAK: Ah, <PLAY_G>!"
-	line "Welcome to KANTO!"
+	para "Oh, yes now I"
+	line "remember, you"
+
+	para "didn't have room"
+	line "for your trophy."
 
 	para "..."
 	line "..."
 
-	para "Oh No, someone"
-	line "stole your KANTO"
-	cont "PAPERS!"
+	para "I should have it"
+	line "around here some-"
+	cont "where."
 
-	para "That's not ideal."
-	line "It'll impede your"
+	para "Ah, here it is!"
+	line "You earned this."
 
-	para "vital #MON"
-	line "research!"
+	para "Well done!"
+	done
+
+OakAlreadyGaveBoxText:
+	text "..."
+	line "..."
+
+	para "Here about your"
+	line "trophy?"
+
+	para "I already gave"
+	line "to you."
+
+	para "..."
+	line "..."
+
+	para "Well, yes, you"
+	line "have been busy."
+
+	para "I can see how that"
+	line "might slip your"
+	cont "mind."
+	done
+
+OakComeBackLaterText:
+	text "But you haven't"
+	line "got room for it."
+
+	para "Come back when"
+	line "you have some"
+	cont "room!"
+	done
+
+
+WelcomeToKantoUnderBadText:
+	text "OAK: Ah, <PLAYER>!"
+	line "Good to see"
+	cont "you again."
+
+	para "I see your KANTO"
+	line "PAPERS are"
+	cont "missing."
+
+	para "You earned those"
+	line "fair and square."
+
+	para "Without them,"
+	line "though, you'll"
+
+	para "have trouble"
+	line "travelling in"
+	cont "KANTO."
+
+	para "And it would be"
+	line "a shame if that"
+
+	para "interfered with"
+	line "your #MON"
+	cont "research."
 
 	para "Hmm..."
 	done
 
 MaybeWeCanDoSomethingText:
-	text "I'm going to check"
-	line "your #DEX."
+	text "Let's have a look"
+	line "at your #DEX."
 
-	para "Depending on the"
-	line "reading, I might"
+	para "Depending on"
+	line "what I find,"
 
-	para "I might be able"
-	line "to pull a few"
-	cont "strings."
+	para "I may be able to"
+	line "make a few calls."
+
+	para "No promises, of"
+	line "course."
 	done
 
 WillGiveNewKantoPapers:
-	text "<PLAY_G>! That's"
-	line "incredible!"
+	text "<PLAYER>! That's"
+	line "quite an"
+	cont "achievement."
 
-	para "You've caught over"
-	line "200! Different"
-	cont "kinds of #MON!"
+	para "Over 200 kinds"
+	line "of #MON!"
 
-	para "Here, let me draft"
-	line "some KANTO PAPERS"
-	cont "for you."
+	para "That's a record"
+	line "worth noticing."
 
-	para "..."
-	line "..."
+	para "I can prepare"
+	line "replacement"
+	cont "KANTO PAPERS."
 
-	para "Of course I can"
-	line "just make them."
+	para "The documents"
+	line "themselves are"
 
-	para "It doesn't cost"
-	line "me anything."
+	para "hardly difficult"
+	line "to produce."
 
-	para "But I need to"
-	line "be able to justify"
+	para "The difficulty"
+	line "is explaining"
 
-	para "new KANTO PAPERS"
-	line "to the government"
-	cont "in SAFFRON."
+	para "to the government"
+	line "in SAFFRON why"
 
-	para "Anyway, here you"
-	line "go!"
+	para "you need another"
+	line "set."
+
+	para "Fortunately,"
+	line "I have a rather"
+	cont "good reason now."
+
+	para "Here you are."
 	done
 
 FundingGoneToElm:
-	text "That's very imp-"
-	line "ressive!"
+	text "That's very"
+	line "impressive."
 
-	para "You've caught over"
-	line "151 #MON!"
+	para "Over 151 kinds"
+	line "of #MON!"
 
-	para "That's more than"
-	line "even RED managed"
+	para "More than RED"
+	line "had recorded"
 
-	para "back when he was"
+	para "when he was"
 	line "my student."
 
-	para "I'd love to give"
-	line "you new KANTO"
-	cont "PAPERS."
+	para "I'd like to help"
+	line "with your papers."
 
-	para "But all all your"
-	line "success has meant"
+	para "But your success"
+	line "has helped me"
 
-	para "I was able to"
-	line "increase ELM's"
-	cont "budget."
+	para "secure more"
+	line "funding for"
+	cont "PROF. ELM."
 
-	para "I'm sorry, but"
-	line "there's nothing"
+	para "His work on"
+	line "evolution is"
 
-	para "left in to finance"
+	para "making a good"
+	line "case for itself."
+
+	para "I'm afraid the"
+	line "money has been"
+	cont "committed."
+
+	para "Catch a few more,"
+	line "and I'll see what"
+
+	para "I can do about"
 	line "new KANTO PAPERS."
-
-	para "Catch some more,"
-	line "and we'll talk."
 	done
 
 MoreWorkRequiredText:
-	text "That's a pretty"
-	line "decent collection."
+	text "A respectable"
+	line "collection."
 
-	para "Over 100 #MON"
-	line "is respectable for"
-	cont "most trainers." 
+	para "Over 100 kinds"
+	line "of #MON is"
 
-	para "Unfortunately,"
-	line "those numbers"
+	para "a fine start for"
+	line "any trainer."
 
-	para "aren't even enough"
-	line "to increase ELM's"
+	para "But it isn't"
+	line "quite enough"
 
-	para "budget, much less"
-	line "finance new KANTO"
-	cont "PAPERS."
+	para "to justify more"
+	line "funding for ELM,"
 
-	para "Keep working at it"
-	line "or good luck"
+	para "let alone the"
+	line "cost of new"
+	cont "KANTO PAPERS."
+
+	para "Keep at it."
+
+	para "Or, of course,"
+	line "you could try"
 
 	para "finding your"
 	line "original copy."
@@ -287,124 +417,156 @@ MoreWorkRequiredText:
 
 ElmShouldBeFiredText:
 	text "Not even 100"
-	line "species of #MON?"
+	line "kinds of #MON?"
 
-	para "PROF.ELM should"
-	line "be fired for"
+	para "I shall have to"
+	line "question ELM's"
 
-	para "allowing such"
-	line "an incompetent"
+	para "judgement in"
+	line "taking you on."
 
-	para "research assistant"
-	line "to be part of"
-	cont "his team!"
+	para "A research aide"
+	line "ought to have"
 
-	para "There's no chance"
-	line "you'll be getting"
+	para "some interest in"
+	line "the subject."
 
-	para "new KANTO PAPERS"
-	line "from me, with"
-	cont "numbers like that!"
+	para "I'm afraid there"
+	line "is no case for"
+
+	para "issuing you new"
+	line "KANTO PAPERS."
+
+	para "Not with these"
+	line "figures."
 	done
 
 ImAshamedToCallyouATrainerText:
-	text "LESS THAN 50!!!"
+	text "Less than 50?"
 
-	para "<PLAY_G>!"
+	para "<PLAYER>, really."
 
-	para "YOU SHOULD BE"
-	line "ASHAMED TO CALL"
+	para "I do wonder what"
+	line "you've been doing"
 
-	para "YOURSELF A TRAINER!"
+	para "all this time."
+
+	para "I can hardly"
+	line "present this"
+
+	para "as a case for"
+	line "new KANTO PAPERS."
+
+	para "Do try to make"
+	line "a little effort."
 	done
 
 OakWelcomeKantoText:
-	text "OAK: Ah, <PLAY_G>!"
-	line "It's good of you"
+	text "OAK: Ah, <PLAYER>!"
+	line "Good to see you."
 
-	para "to come all this"
-	line "way to KANTO."
+	para "You've come a"
+	line "long way to"
+	cont "KANTO."
 
-	para "What do you think"
-	line "of the trainers"
+	para "And what do you"
+	line "think of the"
 
-	para "out here?"
-	line "Pretty tough, huh?"
+	para "trainers here?"
+
+	para "A strong field,"
+	line "wouldn't you say?"
 	done
 
 OakLabDexCheckText:
-	text "How is your #-"
-	line "DEX coming?"
+	text "How is your"
+	line "#DEX coming?"
 
-	para "Let's see…"
+	para "Let's see..."
 	done
 
 OakLabGoodbyeText:
-	text "If you're in the"
-	line "area, I hope you"
-	cont "come visit again."
+	text "Well, do keep"
+	line "up the good work."
+
+	para "And if you're"
+	line "in the area,"
+
+	para "you're always"
+	line "welcome here."
 	done
 
 OakOpenMtSilverText:
-	text "OAK: Wow! That's"
-	line "excellent!"
+	text "OAK: Excellent!"
 
-	para "You collected the"
-	line "BADGES of GYMS in"
-	cont "KANTO. Well done!"
+	para "All the KANTO"
+	line "GYM BADGES."
 
-	para "I was right in my"
-	line "assessment of you."
+	para "I thought you"
+	line "had it in you."
 
 	para "Tell you what,"
-	line "<PLAY_G>. I'll make"
+	line "<PLAYER>."
 
-	para "arrangements so"
-	line "that you can go to"
-	cont "MT.SILVER."
+	para "I can arrange"
+	line "official access"
 
-	para "MT.SILVER is a big"
-	line "mountain that is"
+	para "to MT.SILVER"
+	line "for you."
 
-	para "home to many wild"
-	line "#MON."
+	para "The area is"
+	line "protected, and"
 
-	para "It's too dangerous"
-	line "for your average"
+	para "access is normally"
+	line "restricted."
 
-	para "trainer, so it's"
-	line "off limits. But"
+	para "There are good"
+	line "reasons for that."
 
-	para "we can make an"
-	line "exception in your"
-	cont "case, <PLAY_G>."
+	para "But your record"
+	line "gives me grounds"
 
-	para "Go up to INDIGO"
-	line "PLATEAU. You can"
+	para "to request an"
+	line "exception."
 
-	para "reach MT.SILVER"
-	line "from there."
+	para "It will take a"
+	line "little paperwork,"
+
+	para "but I can see"
+	line "to that."
+
+	para "Go to INDIGO"
+	line "PLATEAU."
+
+	para "You can reach"
+	line "MT.SILVER"
+	cont "from there."
 	done
 
 OakNoKantoBadgesText:
 	text "OAK: Hmm? You're"
 	line "not collecting"
-	cont "KANTO GYM BADGES?"
+	cont "KANTO BADGES?"
 
-	para "The GYM LEADERS in"
-	line "KANTO are tougher"
+	para "The GYM LEADERS"
+	line "here are tougher"
 
-	para "than any you"
-	line "battled in JOHTO."
+	para "than those you"
+	line "faced in JOHTO."
 
 	para "It's why we won"
 	line "the war."
 
-	para "But we wanted you"
-	line "in this country"
+	para "Naturally, that"
+	line "is the official"
 
-	para "to shake up that"
-	line "old assumption."
+	para "assessment."
+
+	para "Still, we wanted"
+	line "you here to test"
+
+	para "that assumption"
+	line "for yourself."
 	done
 
 OakYesKantoBadgesText:
@@ -412,20 +574,26 @@ OakYesKantoBadgesText:
 	line "collecting KANTO"
 	cont "GYM BADGES."
 
-	para "I imagine that"
-	line "it's hard, but the"
+	para "Not an easy task,"
+	line "I imagine."
 
-	para "experience is sure"
-	line "to help you."
+	para "But the experience"
+	line "should prove"
 
-	para "Come see me when"
-	line "you get them all."
+	para "useful, whatever"
+	line "you make of it."
 
-	para "I'll have a gift"
-	line "for you."
+	para "Come and see me"
+	line "when you have"
 
-	para "Keep trying hard,"
-	line "<PLAY_G>!"
+	para "collected them"
+	line "all."
+
+	para "I may have"
+	line "something for you."
+
+	para "Keep at it,"
+	line "<PLAYER>."
 	done
 
 OaksAssistant2Text:
@@ -451,10 +619,12 @@ OaksAssistant3Text:
 	para "..."
 	line "..."
 
-	para "Yeah really, they"
-	line "record a month's"
+	para "Yeah, really."
 
-	para "worth of shows in"
+	para "They record a"
+	line "month's worth"
+
+	para "of shows in"
 	line "advance."
 	done
 
@@ -464,16 +634,16 @@ OaksLabPoster1Text:
 	done
 
 OaksLabPoster2Text:
-	text "The SAVE option is"
-	line "on the MENU."
+	text "The SAVE option"
+	line "is on the MENU."
 
-	para "Use it in a timely"
-	line "manner."
+	para "Use it in a"
+	line "timely manner."
 	done
 
 OaksLabTrashcanText:
-	text "There's nothing in"
-	line "here…"
+	text "There's nothing"
+	line "in here..."
 	done
 
 OaksLabPCText:
@@ -483,20 +653,18 @@ OaksLabPCText:
 	para "PROF.OAK, I was"
 	line "hoping for an"
 
-	para "update regarding"
-	line "my application for"
-	cont "increased funding."
+	para "update on my"
+	line "application for"
+	cont "more funding."
 
-	para "I heard rumors"
-	line "that <PLAY_G> is"
+	para "I've heard that"
+	line "<PLAYER> is"
 
-	para "getting quite a"
-	line "reputation in"
-	cont "KANTO."
+	para "making quite a"
+	line "name in KANTO."
 
 	para "Surely that must"
-	line "bode well for my"
-	cont "application."
+	line "help my case."
 
 	para "ELM in NEW BARK"
 	line "TOWN"
@@ -506,22 +674,22 @@ OaksLabPCText2:
 	text "There's an e-mail"
 	line "message on the PC."
 
-	para "PROF.OAK, Thank"
-	line "you for putting"
+	para "PROF.OAK, thank"
+	line "you for backing"
 
-	para "in my grant app-"
-	line "lication. We've"
+	para "my grant"
+	line "application."
 
-	para "been able to"
-	line "hire a new aid!"
+	para "We've been able"
+	line "to hire a new"
+	cont "aide!"
 
-	para "Things are looking"
-	line "up!"
+	para "Things are"
+	line "looking up!"
 
 	para "ELM in NEW BARK"
 	line "TOWN"
 	done
-
 OaksLab_MapEvents:
 	db 0, 0 ; filler
 

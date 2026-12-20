@@ -5,6 +5,7 @@
 	const ELMSLAB_POKE_BALL2
 	const ELMSLAB_POKE_BALL3
 	const ELMSLAB_OFFICER
+	const ELMSLAB_NEWASSISTANT
 
 ElmsLab_MapScripts:
 	def_scene_scripts
@@ -90,60 +91,163 @@ ElmsLabWalkUpToElmScript:
 ProfElmScript:
 	faceplayer
 	opentext
+; Check for new funding
+	checkevent EVENT_ELM_GOT_FUNDING
+	iffalse .CheckSSTicket
+	checkevent EVENT_ELM_REACTED_TO_FUNDING
+	iftrue .CheckSSTicket
+	writetext ElmHappyAboutFundingText
+	waitbutton
+	closetext
+	setevent EVENT_ELM_REACTED_TO_FUNDING
+	end
+
+; Check for S.S. Ticket
+.CheckSSTicket:
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
-	iftrue ElmCheckMasterBall
+	iftrue .CheckMasterBall
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue ElmGiveTicketScript
-ElmCheckMasterBall:
+	iffalse .CheckMasterBall
+	writetext ElmGiveTicketText1
+	promptbutton
+	verbosegiveitem KANTO_PAPERS
+	waitbutton
+	writetext ElmGiveTicketText2
+	promptbutton
+	verbosegiveitem S_S_TICKET
+	setevent EVENT_GOT_SS_TICKET_FROM_ELM
+	waitbutton
+	closetext
+	end
+
+; Check for Master Ball
+.CheckMasterBall:
 	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
-	iftrue ElmCheckEverstone
+	iftrue .CheckEverstone
 	checkflag ENGINE_RISINGBADGE
-	iftrue ElmGiveMasterBallScript
-ElmCheckEverstone:
+	iffalse .CheckEverstone
+	writetext ElmGiveMasterBallText1
+	promptbutton
+	verbosegiveitem MASTER_BALL
+	iffalse .MasterBallNoRoom
+	setevent EVENT_GOT_MASTER_BALL_FROM_ELM
+	writetext ElmGiveMasterBallText2
+	waitbutton
+	closetext
+	end
+
+.MasterBallNoRoom:
+	closetext
+	end
+
+; Check for Everstone and Togepi
+.CheckEverstone:
 	checkevent EVENT_GOT_EVERSTONE_FROM_ELM
-	iftrue ElmScript_CallYou
+	iftrue .CallYou
 	checkevent EVENT_SHOWED_TOGEPI_TO_ELM
-	iftrue ElmGiveEverstoneScript
+	iftrue .GiveEverstone
 	checkevent EVENT_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE
-	iffalse ElmCheckTogepiEgg
+	iftrue .CheckTogepiParty
+	checkevent EVENT_TOGEPI_HATCHED
+	iftrue .EggHatched
+	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
+	iffalse .CheckEggProgress
+	sjump .WaitingEggHatch
+
+; Check whether Togepi or Togetic is in the party
+.CheckTogepiParty:
 	setval TOGEPI
 	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
+	iftrue .ShowTogepi
 	setval TOGETIC
 	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
+	iftrue .ShowTogepi
 	writetext ElmThoughtEggHatchedText
 	waitbutton
 	closetext
 	end
 
-ElmEggHatchedScript:
+; The egg has hatched, but Elm hasn't seen it
+.EggHatched:
 	setval TOGEPI
 	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
+	iftrue .ShowTogepi
 	setval TOGETIC
 	special FindPartyMonThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	sjump ElmCheckGotEggAgain
+	iftrue .ShowTogepi
+	writetext ElmAskToBringTogepiText
+	waitbutton
+	closetext
+	end
 
-ElmCheckTogepiEgg:
+; Check the remaining egg-related dialogue
+.CheckEggProgress:
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
-	iffalse ElmCheckGotEggAgain
-	checkevent EVENT_TOGEPI_HATCHED
-	iftrue ElmEggHatchedScript
-ElmCheckGotEggAgain:
-	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE ; why are we checking it again?
-	iftrue ElmWaitingEggHatchScript
+	iftrue .WaitingEggHatch
 	checkflag ENGINE_ZEPHYRBADGE
-	iftrue ElmAideHasEggScript
+	iftrue .AideHasEgg
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue ElmStudyingEggScript
+	iftrue .StudyingEgg
 	checkevent EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON
 	iftrue ElmAfterTheftScript
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue ElmDescribesMrPokemonScript
+
 	writetext ElmText_LetYourMonBattleIt
 	waitbutton
+	closetext
+	end
+
+; Egg dialogue
+.StudyingEgg:
+	writetext ElmStudyingEggText
+	waitbutton
+	closetext
+	end
+
+.AideHasEgg:
+	writetext ElmAideHasEggText
+	waitbutton
+	closetext
+	end
+
+.WaitingEggHatch:
+	writetext ElmWaitingEggHatchText
+	waitbutton
+	closetext
+	end
+
+; Elm sees Togepi
+.ShowTogepi:
+	writetext ShowElmTogepiText1
+	waitbutton
+	closetext
+	showemote EMOTE_SHOCK, ELMSLAB_ELM, 15
+	setevent EVENT_SHOWED_TOGEPI_TO_ELM
+	opentext
+	writetext ShowElmTogepiText2
+	promptbutton
+	writetext ShowElmTogepiText3
+	promptbutton
+	sjump .GiveEverstone
+
+; Give the Everstone
+.GiveEverstone:
+	writetext ElmGiveEverstoneText1
+	promptbutton
+	verbosegiveitem EVIOLITE
+	iffalse .NoRoomForEverstone
+	writetext ElmGiveEverstoneText2
+	waitbutton
+	closetext
+	setevent EVENT_GOT_EVERSTONE_FROM_ELM
+	end
+
+.CallYou:
+	writetext ElmText_CallYou
+	waitbutton
+
+.NoRoomForEverstone:
 	closetext
 	end
 
@@ -435,78 +539,6 @@ ElmAfterTheftScript:
 	setscene SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS
 	end
 
-ElmStudyingEggScript:
-	writetext ElmStudyingEggText
-	waitbutton
-	closetext
-	end
-
-ElmAideHasEggScript:
-	writetext ElmAideHasEggText
-	waitbutton
-	closetext
-	end
-
-ElmWaitingEggHatchScript:
-	writetext ElmWaitingEggHatchText
-	waitbutton
-	closetext
-	end
-
-ShowElmTogepiScript:
-	writetext ShowElmTogepiText1
-	waitbutton
-	closetext
-	showemote EMOTE_SHOCK, ELMSLAB_ELM, 15
-	setevent EVENT_SHOWED_TOGEPI_TO_ELM
-	opentext
-	writetext ShowElmTogepiText2
-	promptbutton
-	writetext ShowElmTogepiText3
-	promptbutton
-ElmGiveEverstoneScript:
-	writetext ElmGiveEverstoneText1
-	promptbutton
-	verbosegiveitem EVIOLITE
-	iffalse ElmScript_NoRoomForEverstone
-	writetext ElmGiveEverstoneText2
-	waitbutton
-	closetext
-	setevent EVENT_GOT_EVERSTONE_FROM_ELM
-	end
-
-ElmScript_CallYou:
-	writetext ElmText_CallYou
-	waitbutton
-ElmScript_NoRoomForEverstone:
-	closetext
-	end
-
-ElmGiveMasterBallScript:
-	writetext ElmGiveMasterBallText1
-	promptbutton
-	verbosegiveitem MASTER_BALL
-	iffalse .notdone
-	setevent EVENT_GOT_MASTER_BALL_FROM_ELM
-	writetext ElmGiveMasterBallText2
-	waitbutton
-.notdone
-	closetext
-	end
-
-ElmGiveTicketScript:
-	writetext ElmGiveTicketText1
-	promptbutton
-	verbosegiveitem KANTO_PAPERS
-	waitbutton
-	writetext ElmGiveTicketText2
-	promptbutton
-	verbosegiveitem S_S_TICKET
-	setevent EVENT_GOT_SS_TICKET_FROM_ELM
-	waitbutton
-	closetext
-	end
-
 ElmJumpBackScript1:
 	closetext
 	readvar VAR_FACING
@@ -602,9 +634,14 @@ AideScript_ReceiveTheBalls:
 	jumpstd ReceiveItemScript
 	end
 
+NewAssistantScript:
+	jumptextfaceplayer NewAidNeighbourtext
+
 ElmsAideScript:
 	faceplayer
 	opentext
+	checkevent EVENT_ELM_GOT_FUNDING
+	iftrue AideScript_NewGirl
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
 	iftrue AideScript_AfterTheft
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
@@ -630,6 +667,12 @@ AideScript_ExplainBalls:
 
 AideScript_AfterTheft:
 	writetext AideText_AfterTheft
+	waitbutton
+	closetext
+	end
+
+AideScript_NewGirl:
+	writetext AideText_NewGirl
 	waitbutton
 	closetext
 	end
@@ -1022,6 +1065,24 @@ AfterChikoritaMovement:
 	step UP
 	turn_head UP
 	step_end
+
+NewAidNeighbourtext:
+	text "Hey! <PLAYER>"
+	line "Sorry, can't talk."
+
+	para "There's so much"
+	line "work to do!"
+
+	para "..."
+	line "..."
+
+	para "Oh, yeah. PROF.ELM"
+	line "gave me a #MON!"
+
+	para "Working here has"
+	line "been so cool!"
+	done
+	
 
 ElmText_Intro:
 	text "ELM: <PLAY_G>!"
@@ -1492,6 +1553,26 @@ ElmThoughtEggHatchedText:
 	line "#MON?"
 	done
 
+ElmAskToBringTogepiText:
+	text "ELM: <PLAYER>!"
+	line "Good to see you."
+
+	para "How's that egg"
+	line "doing?"
+
+	para "..."
+	line "..."
+
+	para "It hatched!!??"
+
+	para "..."
+	line "..."
+
+	para "You must bring it"
+	line "in. I can't wait"
+	cont "to see it!"
+	done
+
 ShowElmTogepiText1:
 	text "ELM: <PLAY_G>, you"
 	line "look great!"
@@ -1575,6 +1656,16 @@ ElmGiveEverstoneText2:
 	line "Letting them com-"
 	cont "pete with fully"
 	cont "evolved #MON!"
+	done
+
+AideText_NewGirl:
+	text "The new girl has"
+	line "really helped our"
+	cont "work load."
+
+	para "Always so much to"
+	line "do. But many hands"
+	cont "makes light work!"
 	done
 
 ElmText_CallYou:
@@ -1738,6 +1829,31 @@ ElmsLabOfficerText1:
 	line "get his name?"
 	done
 
+ElmHappyAboutFundingText:
+	text "I HEARD FROM"
+	line "PROF.OAK!"
+
+	para "HE TOLD ME ABOUT"
+	line "YOUR #MON"
+	cont "RESEARCH!"
+
+	para "THANKS TO YOUR"
+	line "HARD WORK, OAK"
+	cont "HAS SECURED"
+	cont "FUNDING FOR ME!"
+
+	para "I CAN FINALLY"
+	line "EXPAND THE LAB!"
+
+	para "I'VE EVEN HIRED"
+	line "A NEW RESEARCH"
+	cont "AIDE!"
+
+	para "THERE'S SO MUCH"
+	line "MORE WE CAN"
+	cont "DISCOVER NOW!"
+	done
+
 ElmsLabOfficerText2:
 	text "OK! So <RIVAL>"
 	line "was his name."
@@ -1813,4 +1929,5 @@ ElmsLab_MapEvents:
 	object_event  6,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CyndaquilPokeBallScript, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
 	object_event  7,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TotodilePokeBallScript, EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	object_event  8,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
-	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
+	object_event  5,  3, SPRITE_OFFICER_JENNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
+	object_event  7,  9, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, NewAssistantScript, EVENT_NEW_ELM_AID
