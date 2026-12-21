@@ -44,6 +44,8 @@ Marts:
 	dw MartUnderground
 	dw MartFuchsiaFood
 	dw MartOlivineFood
+	dw MartBreakwater
+	dw MartCitrine
 	assert_table_length NUM_MARTS
 
 MartCherrygrove:
@@ -572,6 +574,26 @@ MartOlivineFood:
 	db BITTER_BERRY
 	db MINT_BERRY
 	db MYSTERYBERRY
+	db -1 ; end
+
+MartBreakwater:
+	db 10 ; # items
+	db HYPER_POTION
+	db FULL_HEAL
+	db FULL_RESTORE
+	db REVIVE
+	db MAX_REPEL
+	db X_ATTACK
+	db X_SPECIAL
+	db POKE_BALL
+	db GREAT_BALL
+	db ULTRA_BALL
+	db -1 ; end
+
+MartCitrine:
+	db 2 ; # items
+	db POKE_BALL
+	db POTION
 	db -1 ; end
 
 DefaultMart:

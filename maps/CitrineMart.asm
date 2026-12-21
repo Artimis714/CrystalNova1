@@ -9,7 +9,7 @@ CitrineMart_MapScripts:
 
 CitrineMartClerkScript:
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_VERMILION
+	pokemart MARTTYPE_STANDARD, MART_CITRINE
 	closetext
 	end
 

@@ -9,7 +9,7 @@ BreakwaterMart_MapScripts:
 
 BreakwaterMartClerkScript:
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_AZALEA
+	pokemart MARTTYPE_STANDARD, MART_BREAKWATER
 	closetext
 	end
 
