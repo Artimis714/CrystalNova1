@@ -21,7 +21,6 @@ MossHouse1Murkrow:
 	cry MURKROW
 	setval MURKROW
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

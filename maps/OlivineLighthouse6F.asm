@@ -118,7 +118,6 @@ OlivineLighthouseAmphy:
 	cry AMPHAROS
 	setval AMPHAROS
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	special FadeOutPalettes
 	special FadeInPalettes

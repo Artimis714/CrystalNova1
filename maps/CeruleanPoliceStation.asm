@@ -20,7 +20,6 @@ CeruleanDiglett:
 	cry DIGLETT
 	setval DIGLETT
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

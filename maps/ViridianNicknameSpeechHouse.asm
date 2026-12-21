@@ -21,7 +21,6 @@ Speary:
 	cry SPEAROW
 	setval SPEAROW
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -31,7 +30,6 @@ Rattey:
 	cry RATTATA
 	setval RATTATA
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

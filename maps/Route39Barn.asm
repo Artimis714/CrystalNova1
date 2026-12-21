@@ -125,7 +125,6 @@ MoomooScript:
 	cry MILTANK
 	setval MILTANK
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

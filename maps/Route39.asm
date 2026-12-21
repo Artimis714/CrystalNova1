@@ -21,7 +21,6 @@ Route39Miltank:
 	cry MILTANK
 	setval MILTANK
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

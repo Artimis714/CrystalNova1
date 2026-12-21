@@ -59,7 +59,6 @@ GoldenrodDeptStoreB1FMachopScript:
 	cry MACHOP
 	setval MACHOP
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

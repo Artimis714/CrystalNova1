@@ -36,7 +36,6 @@ CelebritysFearow:
 	cry FEAROW
 	setval FEAROW
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

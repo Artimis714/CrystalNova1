@@ -214,7 +214,6 @@ DanceTheaterRhydon:
 	cry RHYDON
 	setval RHYDON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -224,7 +223,6 @@ DanceTheaterEspeon:
 	cry ESPEON
 	setval ESPEON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -234,7 +232,6 @@ DanceTheaterUmbreon:
 	cry UMBREON
 	setval UMBREON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -244,7 +241,6 @@ DanceTheaterVaporeon:
 	cry VAPOREON
 	setval VAPOREON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -254,7 +250,6 @@ DanceTheaterJolteon:
 	cry JOLTEON
 	setval JOLTEON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -264,7 +259,6 @@ DanceTheaterFlareon:
 	cry FLAREON
 	setval FLAREON
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -620,7 +614,7 @@ DanceTheater_MapEvents:
 	object_event 10, 10, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DanceTheaterCooltrainerMScript, -1
 	object_event  3,  6, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DanceTheaterGrannyScript, -1
 	object_event  3,  1, SPRITE_ESPEON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, DanceTheaterEspeon, -1
-	object_event  7,  2, SPRITE_UMBREON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DanceTheaterUmbreon, -1
+	object_event  7,  2, SPRITE_UMBREON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, DanceTheaterUmbreon, -1
 	object_event 10,  1, SPRITE_VAPOREON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DanceTheaterVaporeon, -1
 	object_event 11,  3, SPRITE_JOLTEON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, DanceTheaterJolteon, -1
 	object_event  0,  1, SPRITE_FLAREON, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DanceTheaterFlareon, -1

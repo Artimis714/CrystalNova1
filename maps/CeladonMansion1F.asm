@@ -18,7 +18,6 @@ CeladonMansion1FMeowth:
 	cry MEOWTH
 	setval MEOWTH
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -28,7 +27,6 @@ CeladonMansion1FClefairy:
 	cry CLEFAIRY
 	setval CLEFAIRY
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -36,7 +34,8 @@ CeladonMansion1FNidoranF:
 	opentext
 	writetext CeladonMansion1FNidoranFText
 	cry NIDORAN_F
-	waitbutton
+	setval NIDORAN_F
+	special ShowPokedexEntry
 	closetext
 	end
 

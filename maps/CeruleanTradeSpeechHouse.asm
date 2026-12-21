@@ -50,7 +50,6 @@ CeruleanTradeSpeechHouseRhydonScript:
 	cry KANGASKHAN
 	setval KANGASKHAN
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 
@@ -60,7 +59,6 @@ CeruleanTradeSpeechHouseZubatScript:
 	cry ZUBAT
 	setval ZUBAT
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

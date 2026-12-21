@@ -178,7 +178,6 @@ LakeofRageShuckle:
 	cry SHUCKLE
 	setval SHUCKLE
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

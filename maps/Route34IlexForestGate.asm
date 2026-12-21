@@ -72,7 +72,6 @@ Route34IlexForestGateButterfreeScript:
 	cry BUTTERFREE
 	setval BUTTERFREE
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

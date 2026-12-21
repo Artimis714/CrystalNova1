@@ -98,7 +98,6 @@ BreakSchoolPikachu:
 	cry PIKACHU
 	setval PIKACHU
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

@@ -16,7 +16,6 @@ CitrineHouse5Oddish:
 	cry ODDISH
 	setval ODDISH
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

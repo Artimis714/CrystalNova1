@@ -137,7 +137,6 @@ VermilionMachop:
 	cry MACHOP
 	setval MACHOP
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	earthquake 30
 	opentext

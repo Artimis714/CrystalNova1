@@ -124,7 +124,6 @@ RocketBaseMurkrow:
 	special ShowPokedexEntry
 	writetext RocketBaseMurkrowText
 	cry MURKROW
-	waitbutton
 	closetext
 	setevent EVENT_LEARNED_HAIL_GIOVANNI
 	end

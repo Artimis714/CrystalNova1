@@ -70,7 +70,6 @@ PewterJigglypuff:
 	cry JIGGLYPUFF
 	setval JIGGLYPUFF
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

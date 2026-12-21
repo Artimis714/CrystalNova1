@@ -51,7 +51,6 @@ RadioTowerMeowth:
 	cry MEOWTH
 	setval MEOWTH
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

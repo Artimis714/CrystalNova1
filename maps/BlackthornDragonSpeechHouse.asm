@@ -16,7 +16,6 @@ BlackthornDragonSpeechHouseDratiniScript:
 	cry DRATINI
 	setval DRATINI
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

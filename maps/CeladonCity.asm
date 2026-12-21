@@ -34,7 +34,6 @@ CeladonCityPoliwrath:
 	cry POLIWRATH
 	setval POLIWRATH
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

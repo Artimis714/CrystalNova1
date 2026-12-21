@@ -381,7 +381,6 @@ NationalParkPersian:
 	cry PERSIAN
 	setval PERSIAN
 	special ShowPokedexEntry
-	waitbutton
 	closetext
 	end
 

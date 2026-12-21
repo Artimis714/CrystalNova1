@@ -88,6 +88,8 @@ MansionKeyboardScript:
 	appear MANSION2_PORYGON
 	cry PORYGON
 	pause 15
+	special FadeOutPalettes
+	special FadeInPalettes
 	writetext MansionComputerPorygonText2
 	waitbutton
 	playsound SFX_SHUT_DOWN_PC
@@ -102,6 +104,12 @@ MansionKeyboardScript:
 	appear MANSION2_PORYGON2
 	cry PORYGON2
 	pause 15
+	special FadeOutPalettes
+	special FadeInPalettes
+	special FadeOutPalettes
+	special FadeInPalettes
+	special FadeOutPalettes
+	special FadeInPalettes
 	writetext MansionComputerPorygon2Text2
 	waitbutton
 	playsound SFX_SHUT_DOWN_PC
