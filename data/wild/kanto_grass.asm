@@ -1675,4 +1675,35 @@ KantoGrassWildMons:
 	db 10, HERACROSS,  40, 99
 	end_grass_wildmons
 
+	def_grass_wildmons BREAKWATER_LIGHTHOUSE_OBV
+	db 2 percent, 2 percent, 2 percent
+	; morn
+	;  %, species,		min, max
+	db 27, GEODUDE,       5, 18
+	db 21, ZUBAT,         5, 18
+	db 16, DUNSPARCE,     8, 20
+	db 13, TEDDIURSA,     8, 20
+	db 11, ONIX,          10, 22
+	db 8,  DIGLETT,       5, 18
+	db 4,  WOOPER,        5, 18
+
+	; day
+	db 27, GEODUDE,       5, 18
+	db 21, TEDDIURSA,     8, 20
+	db 16, DUNSPARCE,     8, 20
+	db 13, DIGLETT,       5, 18
+	db 11, ZUBAT,         5, 18
+	db 8,  ONIX,          10, 22
+	db 4,  WOOPER,        5, 18
+
+	; nite
+	db 27, ZUBAT,         5, 18
+	db 21, DUNSPARCE,     8, 20
+	db 16, WOOPER,        5, 18
+	db 13, GEODUDE,       5, 18
+	db 11, TEDDIURSA,     8, 20
+	db 8,  DIGLETT,       5, 18
+	db 4,  ONIX,          10, 22
+	end_grass_wildmons
+
 	db -1 ; end

@@ -11,7 +11,8 @@ BreakwaterLighthouseObservationDeck_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  9, 11, BREAKWATER_LIGHTHOUSEF4, 4
+	warp_event 17,  3, PALLET_TOWN, 4
+	warp_event 13, 13, ROUTE_21, 1
 
 	def_coord_events
 

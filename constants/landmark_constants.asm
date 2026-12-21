@@ -96,6 +96,7 @@ DEF KANTO_LANDMARK EQU const_value
 	const LANDMARK_ROUTE_27          ; 5c
 	const LANDMARK_TOHJO_FALLS       ; 5d
 	const LANDMARK_ROUTE_28          ; 5e
+	const LANDMARK_SEVII_KEY
 	const LANDMARK_ROUTE_21          ; 56
 	const LANDMARK_BREAKWATER_ISLE
 	const LANDMARK_SOUTHERN_SEA

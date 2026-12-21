@@ -1,43 +1,43 @@
 ; Gray
-	RGB 30, 28, 26
-	RGB 19, 19, 19
-	RGB 13, 13, 13
+	RGB 30, 29, 27
+	RGB 22, 22, 22
+	RGB 16, 16, 16
 	RGB 07, 07, 07
 
 ; Red (Sand / Architecture)
-	RGB 29, 27, 22
-	RGB 25, 19, 11
-	RGB 17, 12, 07
-	RGB 07, 05, 03
+	RGB 31, 30, 25
+	RGB 29, 24, 16
+	RGB 24, 18, 11
+	RGB 11, 08, 04
 
 ; Green
-	RGB 25, 28, 19
-	RGB 16, 21, 01
-	RGB 10, 13, 03
+	RGB 25, 29, 19
+	RGB 13, 25, 04
+	RGB 07, 18, 03
 	RGB 04, 04, 04
 
 ; Water (blue)
-	RGB 27, 29, 31
-	RGB 15, 19, 31
-	RGB 09, 12, 27
+	RGB 31, 31, 31
+	RGB 08, 12, 31
+	RGB 01, 04, 31
 	RGB 04, 04, 04
 
 ; Yellow
-	RGB 30, 28, 26
-	RGB 28, 22, 03
-	RGB 21, 14, 02
+	RGB 30, 29, 26
+	RGB 29, 24, 04
+	RGB 23, 16, 03
 	RGB 07, 07, 07
 
 ; Brown
-	RGB 26, 28, 20
-	RGB 23, 17, 09
-	RGB 16, 10, 05
+	RGB 27, 29, 23
+	RGB 25, 19, 10
+	RGB 19, 12, 06
 	RGB 07, 05, 03
 
 ; Roof (glass)
-	RGB 28, 27, 25
-	RGB 17, 19, 31
-	RGB 14, 16, 31
+	RGB 29, 28, 27
+	RGB 19, 21, 31
+	RGB 16, 18, 31
 	RGB 07, 07, 07
 
 ; Text

@@ -225,11 +225,10 @@ ENDM
 	map_const BREAKWATER_LIGHTHOUSEF2,                     10, 10 ; 20
 	map_const BREAKWATER_LIGHTHOUSEF3,                     10, 10 ; 21
 	map_const BREAKWATER_LIGHTHOUSEF4,                     10, 10 ; 22
-	map_const BREAKWATER_LIGHTHOUSE_OBV,                   10,  8 ; 23
-	map_const BREAKWATER_GYM,                               7,  9 ; 24
-	map_const BILLS_HOUSE,                                  4,  4 ; 25
-	map_const BREAKWATER_SCHOOLHOUSE,                       4,  8 ; 26 
-	map_const BREAKWATER_RUINS,                            22,  7 ; 27
+	map_const BREAKWATER_GYM,                               7,  9 ; 23
+	map_const BILLS_HOUSE,                                  4,  4 ; 24
+	map_const BREAKWATER_SCHOOLHOUSE,                       4,  8 ; 25 
+	map_const BREAKWATER_RUINS,                            22,  7 ; 26
 	endgroup
 
 	newgroup CERULEAN                                             ;  7
@@ -330,11 +329,12 @@ ENDM
 
 	newgroup PALLET                                               ; 13
 	map_const ROUTE_1,                                     10, 18 ;  1
-	map_const PALLET_TOWN,                                 10,  9 ;  2
+	map_const PALLET_TOWN,                                 12, 11 ;  2
 	map_const REDS_HOUSE_1F,                                4,  4 ;  3
 	map_const REDS_HOUSE_2F,                                4,  4 ;  4
 	map_const BLUES_HOUSE,                                  4,  4 ;  5
 	map_const OAKS_LAB,                                     5,  6 ;  6
+	map_const BREAKWATER_LIGHTHOUSE_OBV,                   10,  8 ;  7
 	endgroup
 
 	newgroup PEWTER                                               ; 14

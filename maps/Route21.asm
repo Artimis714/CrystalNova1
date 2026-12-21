@@ -101,7 +101,7 @@ Route21_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event  7,  3, PALLET_TOWN, 4
+	warp_event 10,  7, BREAKWATER_LIGHTHOUSE_OBV, 2
 
 	def_coord_events
 

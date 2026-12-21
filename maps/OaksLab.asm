@@ -85,7 +85,6 @@ Oak:
 	writetext OakOpenMtSilverText
 	promptbutton
 	setevent EVENT_OPENED_MT_SILVER
-	setevent EVENT_ASK_YOUR_MOM_ABOUT_RED
 	checkitem KANTO_PAPERS
 	iftrue .CheckPokedex
 	end
@@ -112,7 +111,16 @@ Oak:
 	sjump .WeCanDoSomething
 
 .WeCanDoSomething:
+	checkevent EVENT_SPOKE_WITH_SEVII_GUARD
+	iffalse .WeCanDoSomethingFallthrough
+	checkevent EVENT_OAK_CLEARS_SEVII_GUARD
+	iftrue .WeCanDoSomethingFallthrough
+	writetext ClearSeviiGuardText
+	waitbutton
+	setevent EVENT_OAK_CLEARS_SEVII_GUARD
+.WeCanDoSomethingFallthrough:
 	writetext MaybeWeCanDoSomethingText
+	waitbutton
 	readvar VAR_DEXCAUGHT
 	ifgreater 200, .WillGiveNewKantoPapers
 	readvar VAR_DEXCAUGHT
@@ -293,6 +301,38 @@ WelcomeToKantoUnderBadText:
 
 	para "Hmm..."
 	done
+
+ClearSeviiGuardText:
+	text "..."
+	line "..."
+
+	para "I see. That guard"
+	line "is blocking the"
+	cont "SEVII KEY."
+
+	para "That guy is always"
+	line "on a power trip."
+
+	para "..."
+	line "..."
+
+	para "Yes, the SEVII KEY"
+	line "is the only way to"
+
+	para "access the SEVII"
+	line "ISLES."
+
+	para "..."
+	line "..."
+
+	para "Well, I'll make a"
+	line "call, and clear"
+	cont "the way." 
+
+	para "Now, let's see if"
+	line "I can help you get"
+	cont "new KANTO PAPERS."
+	done 
 
 MaybeWeCanDoSomethingText:
 	text "Let's have a look"

@@ -57,8 +57,8 @@ Landmarks:
 	landmark  60,  92, GoldenrodArchName
 	landmark  68, 108, UnionRiverName
 	assert_table_length KANTO_LANDMARK
-	landmark  52,  92, PalletTownName
-	landmark  52,  76, Route1Name
+	landmark  52,  84, PalletTownName
+	landmark  52,  72, Route1Name
 	landmark  52,  60, ViridianCityName
 	landmark  52,  52, Route2Name
 	landmark  52,  44, ViridianForestName 
@@ -102,6 +102,7 @@ Landmarks:
 	landmark  20,  84, Route27Name
 	landmark  12,  84, TohjoFallsName
 	landmark  12,  52, Route28Name
+	landmark  52,  92, SeviiKeyName
 	landmark  52, 104, Route21Name
 	landmark  28, 116, BreakwaterIsleName
 	landmark  40, 116, Route21Name
@@ -237,3 +238,4 @@ MossCaveName:        db "MOSS¯CAVE@"
 BreakwaterIsleName:  db "BREAKWATER¯ISLE@"
 BreakwaterCaveName:  db "BREAKWATER¯CAVE@"
 UnionRiverName:      db "UNION¯RIVER@"
+SeviiKeyName:        db "SEVII KEY@"

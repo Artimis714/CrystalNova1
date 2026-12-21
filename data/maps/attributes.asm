@@ -247,10 +247,10 @@ ENDM
 
 	map_attributes Route1, ROUTE_1, $0f, NORTH | SOUTH
 	connection north, ViridianCity, VIRIDIAN_CITY, -10
-	connection south, PalletTown, PALLET_TOWN, 0
+	connection south, PalletTown, PALLET_TOWN, -2
 
 	map_attributes PalletTown, PALLET_TOWN, $0f, NORTH
-	connection north, Route1, ROUTE_1, 0
+	connection north, Route1, ROUTE_1, 2
 
 	map_attributes Route21, ROUTE_21, $33, SOUTH | WEST
 	connection south, CinnabarIsland, CINNABAR_ISLAND, 0
@@ -736,7 +736,7 @@ ENDM
 	map_attributes BreakwaterLighthouseF2, BREAKWATER_LIGHTHOUSEF2, $00, 0
 	map_attributes BreakwaterLighthouseF3, BREAKWATER_LIGHTHOUSEF3, $00, 0
 	map_attributes BreakwaterLighthouseF4, BREAKWATER_LIGHTHOUSEF4, $00, 0
-	map_attributes BreakwaterLighthouseObservationDeck, BREAKWATER_LIGHTHOUSE_OBV, $24, 0
+	map_attributes BreakwaterLighthouseObservationDeck, BREAKWATER_LIGHTHOUSE_OBV, $09, 0
 	map_attributes BreakwaterGym, BREAKWATER_GYM, $00, 0
 	map_attributes CitrineLab, CITRINE_LAB, $00, 0
 	map_attributes BreakwaterSchoolhouse, BREAKWATER_SCHOOLHOUSE, $00, 0

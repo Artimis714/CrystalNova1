@@ -7,64 +7,61 @@ Route19FuchsiaGate_MapScripts:
 	def_callbacks
 
 Route19FuchsiaGateOfficerScript:
-	faceplayer
-	opentext
 	checkitem KANTO_PAPERS
 	iftrue .NoFight
-	checkevent EVENT_BEAT_GATE_GUARD19
-	iftrue .AfterScript
-	playmusic MUSIC_OFFICER_ENCOUNTER
-	farwritetext KantoOfficerStopRightThere
-	waitbutton
-	closetext
-	winlosstext OfficerGuard19WinText, 0
-	loadtrainer OFFICER, GUARD
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_GATE_GUARD19
-	closetext
-	end
+	setevent EVENT_MOSS_ALERT
+	clearevent EVENT_BEAT_CITY_POLICE_MOSS
+	jumptextfaceplayer CallingforBackupText
 
-.AfterScript:
-	farwritetext KantoOfficerDontTellAnybody
-	waitbutton
-	closetext
-	end
+.NoFight
+	clearevent EVENT_MOSS_ALERT
+	setevent EVENT_BEAT_CITY_POLICE_MOSS
+	jumptextfaceplayer BeSafeinMossForestText
 
-.NoFight:
-	checkevent EVENT_CINNABAR_ROCKS_CLEARED
-	iftrue .RocksCleared
-	farwritetext KantoOfficerHaveaNiceDay
-	waitbutton
-	closetext
-	end
+CallingforBackupText:
+	text "..."
+	line "..."
 
-.RocksCleared:
-	writetext Route19FuchsiaGateOfficerText_RocksCleared
-	waitbutton
-	closetext
-	end
+	para "MOSS is a small"
+	line "community."
 
-OfficerGuard19WinText:
-	text "Fine, if anyone"
-	line "asks, I didn't"
-	cont "see you."
+	para "You're not from"
+	line "around here."
+	cont "Show me your ID."
+
+	para "..."
+	line "..."
+
+	para "FROM JOHTO!"
+
+	para "I'm Calling for"
+	line "backup!"
 	done
 
-Route19FuchsiaGateOfficerText_RocksCleared:
-	text "Damn JOHTO rebels"
-	line "somehow found a"
 
-	para "way to set off"
-	line "the CINNABAR vol-"
-	cont "cano!"
+BeSafeinMossForestText:
+	text "..."
+	line "..."
 
-	para "Bastards deserve"
-	line "everything they"
+	para "MOSS FOREST is"
+	line "rarely visited."
 
-	para "got in the war,"
-	line "after what they"
-	cont "did to us!"
+	para "Are you here be-"
+	line "cause of the"
+	cont "rumors?"
+
+	para "..."
+	line "..."
+
+	para "Yes, I've heard"
+	line "AGATHA might be"
+	cont "in the forest."
+
+	para "Never, seen her"
+	line "myself."
+
+	para "Be careful in"
+	line "there kid!"
 	done
 
 Route19FuchsiaGate_MapEvents:
@@ -81,4 +78,4 @@ Route19FuchsiaGate_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route19FuchsiaGateOfficerScript, -1
+	object_event  0,  4, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, Route19FuchsiaGateOfficerScript, -1
