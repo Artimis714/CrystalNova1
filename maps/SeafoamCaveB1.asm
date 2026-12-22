@@ -5,6 +5,9 @@
 	const SEAFOAM1_BOARDER_MARCUS
 	const SEAFOAM1_SKIER_AMELIA
 	const SEAFOAM1_SKIER_FELICIA
+	const SEAFOAM1_POKE_BALL1
+	const SEAFOAM1_POKE_BALL2
+	const SEAFOAM1_POKE_BALL3
 
 SeafoamCaveB1_MapScripts:
 	def_scene_scripts
@@ -50,6 +53,16 @@ SeafoamB1SetUpStoneTableCallback:
 
 SeafoamB1FBoulder:
 	jumpstd StrengthBoulderScript
+
+
+Seafoam1IceBeam:
+	itemball TM_HAIL
+
+Seafoam1NeverMeltIce:
+	itemball NEVERMELTICE
+
+Seafoam1HyperPotion:
+	itemball HYPER_POTION
 
 TrainerBoarderAlvin:
 	trainer BOARDER, ALVIN, EVENT_BEAT_BOARDER_ALVIN, BoarderAlvinSeenText, BoarderAlvinBeatenText, 0, .Script
@@ -198,3 +211,6 @@ SeafoamCaveB1_MapEvents:
 	object_event 12, 20, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderMarcus, -1
 	object_event 17,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierAmelia, -1
 	object_event  5, 16, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierFelicia, -1
+	object_event 14, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, Seafoam1IceBeam, EVENT_ITEM_SEAFOAM1_1
+	object_event 35, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam1NeverMeltIce, EVENT_ITEM_SEAFOAM1_2
+	object_event 11, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam1HyperPotion, EVENT_ITEM_SEAFOAM1_3

@@ -1,5 +1,6 @@
 	object_const_def
 	const SEAFOAM3_LORELEI1
+	const SEAFOAM3_POKE_BALL1
 
 SeafoamCaveB3_MapScripts:
 	def_scene_scripts
@@ -32,6 +33,9 @@ Seafoam3LoreleiCallback:
 
 .HideLorelei:
 	endcallback
+
+Seafoam3SuperPotion:
+	itemball TEMPEST_BALL, 2
 
 TrainerLoreleiLorelei1:
 	trainer LORELEI, LORELEI1, EVENT_BEAT_SEAFOAM_LORELEI, LoreleiLorelei1SeenText, LoreleiLorelei1BeatenText, 0, .Script
@@ -108,4 +112,5 @@ SeafoamCaveB3_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 18,  6, SPRITE_LORELEI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerLoreleiLorelei1, EVENT_SEAFOAM_LORELEI_HIDDEN
+	object_event 18,  6, SPRITE_LORELEI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerLoreleiLorelei1, EVENT_SEAFOAM_LORELEI_HIDDEN
+	object_event 17,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam3SuperPotion, EVENT_ITEM_SEAFOAM3

@@ -1,4 +1,5 @@
 	object_const_def
+	const CORAL_SEA_POKE_BALL1
 
 Route19_MapScripts:
 	def_scene_scripts
@@ -9,6 +10,8 @@ Route19_MapScripts:
 CarefulSwimmingSign:
 	jumptext CarefulSwimmingSignText
 
+CoralSeaRareItem:
+	itemball PEARL
 
 CarefulSwimmingSignText:
 	text "SEAFOAM ISLAND"
@@ -28,3 +31,4 @@ Route19_MapEvents:
 	bg_event 10, 18, BGEVENT_READ, CarefulSwimmingSign
 
 	def_object_events
+	object_event 14, 18, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CoralSeaRareItem, EVENT_ITEM_CORAL_SEA

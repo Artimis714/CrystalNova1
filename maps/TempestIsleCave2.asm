@@ -2,11 +2,23 @@
 	const TEMPEST2_KIT
 	const TEMPEST2_TALIA
 	const TEMPEST2_TARO
+	const TISLECAVE2_POKE_BALL1
+	const TISLECAVE2_POKE_BALL2
+	const TISLECAVE2_POKE_BALL3
 
 TempestIsleCave2_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+TIsleCave2HyperPotion:
+	itemball HYPER_POTION
+
+TIsleCave2Calcium:
+	itemball CALCIUM
+
+TIsleCave2Ether:
+	itemball ETHER
 
 TrainerBugCatcherKit:
 	trainer BUG_CATCHER, KIT, EVENT_BEAT_BUG_CATCHER_KIT, BugCatcherKitSeenText, BugCatcherKitBeatenText, 0, .Script
@@ -142,3 +154,6 @@ TempestIsleCave2_MapEvents:
 	object_event 12, 45, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerBugCatcherKit, -1
 	object_event 26, 44, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerFTalia, -1
 	object_event 24,  4, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerBlackbeltTaro, -1
+	object_event  3, 39, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave2HyperPotion, EVENT_ITEM_TISLECAVE2_1
+	object_event  2,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave2Calcium, EVENT_ITEM_TISLECAVE2_2
+	object_event 27, 35, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave2Ether, EVENT_ITEM_TISLECAVE2_3

@@ -4,11 +4,15 @@
 	const BWLH3_SASHA
 	const BWLH3_POPPY
 	const BWLH3_IMELDA
+	const BWLHF3_POKE_BALL1
 
 BreakwaterLighthouseF3_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+BWLHF3Carbos:
+	itemball CARBOS
 
 TrainerVetFAnika:
 	trainer VET_F, ANIKA, EVENT_BEAT_LASS_ELLEN, VetFAnikaSeenText, VetFAnikaBeatenText, 0, .Script
@@ -230,3 +234,4 @@ BreakwaterLighthouseF3_MapEvents:
 	object_event  5,  4, SPRITE_GRANNY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 4, TrainerMediumSasha, -1
 	object_event 10, 16, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 3, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerPicnickerPoppy, -1
 	object_event  5, 14, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, TrainerTeacherImelda, -1
+	object_event 13, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHF3Carbos, EVENT_ITEM_BWLH_F3_1

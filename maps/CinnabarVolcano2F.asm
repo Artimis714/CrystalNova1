@@ -3,11 +3,31 @@
 	const VOLCANO2_F
 	const VOLCANO2_C
 	const VOLCANO2_V
+	const VOLCANO2_POKE_BALL1
+	const VOLCANO2_POKE_BALL2
+	const VOLCANO2_POKE_BALL3
+	const VOLCANO2_POKE_BALL4
+	const VOLCANO2_POKE_BALL5
 
 CinnabarVolcano2F_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+Volcano2MaxPotion:
+	itemball MAX_POTION
+
+Volcano2Nugget:
+	itemball NUGGET
+
+Volcano2Protein:
+	itemball PROTEIN
+
+Volcano2Elixer:
+	itemball ELIXER
+
+Volcano2Charcoal:
+	itemball CHARCOAL
 
 TrainerVolcanoFelix:
 	trainer BURGLAR, FELIX, EVENT_BEAT_BURGULAR_FELIX, VolcanoFelixSeenText, VolcanoFelixBeatenText, 0, .Script
@@ -220,3 +240,8 @@ CinnabarVolcano2F_MapEvents:
 	object_event  8, 26, SPRITE_FIREBREATHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerVolcanoCane, -1
 	object_event 33, 25, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 4, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerVolcanoBianca, -1
 	object_event 22, 16, SPRITE_VET_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerVolcanoYvett, -1
+	object_event 22,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano2MaxPotion, EVENT_ITEM_VOLCANO2_1
+	object_event 28, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano2Nugget, EVENT_ITEM_VOLCANO2_2
+	object_event 15, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano2Protein, EVENT_ITEM_VOLCANO2_3
+	object_event  4, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano2Elixer, EVENT_ITEM_VOLCANO2_4
+	object_event 28, 37, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano2Charcoal, EVENT_ITEM_VOLCANO2_5

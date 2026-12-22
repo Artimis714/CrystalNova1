@@ -7,6 +7,12 @@
 	const SEAFOAM2_BOARDER_FLOYD
 	const SEAFOAM2_SKIER_ROSALIE
 	const SEAFOAM2_SKIER_VIOLET
+	const SEAFOAM2_POKE_BALL1
+	const SEAFOAM2_POKE_BALL2
+	const SEAFOAM2_POKE_BALL3
+	const SEAFOAM2_POKE_BALL4
+	const SEAFOAM1_POKE_BALL4
+	const SEAFOAM1_POKE_BALL5
 
 SeafoamCaveB2_MapScripts:
 	def_scene_scripts
@@ -88,6 +94,24 @@ Seafoam2ArticunoScript:
 	appear SEAFOAM2_BLUE_ORB
 	reloadmapafterbattle
 	end
+
+Seafoam2IceBeam:
+	itemball TM_ICE_BEAM
+
+Seafoam2MaxElixer:
+	itemball MAX_ELIXER
+
+Seafoam2Calcium:
+	itemball CALCIUM
+
+Seafoam2BigPearl:
+	itemball BIG_PEARL
+
+Seafoam1Pearl:
+	itemball PEARL
+
+Seafoam1Revive:
+	itemball REVIVE
 
 TrainerBoarderPierce:
 	trainer BOARDER, PIERCE, EVENT_BEAT_BOARDER_PIERCE, BoarderPierceSeenText, BoarderPierceBeatenText, 0, .Script
@@ -266,3 +290,9 @@ SeafoamCaveB2_MapEvents:
 	object_event 25, 10, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBoarderFloyd, -1
 	object_event 33, 19, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierRosalie, -1
 	object_event 11,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSkierViolet, -1
+	object_event 22, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, Seafoam2IceBeam, EVENT_ITEM_SEAFOAM2_1
+	object_event 35,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam2MaxElixer, EVENT_ITEM_SEAFOAM2_2
+	object_event  2,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam2Calcium, EVENT_ITEM_SEAFOAM2_3
+	object_event 16, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam2BigPearl, EVENT_ITEM_SEAFOAM2_4
+	object_event 27,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam1Pearl, EVENT_ITEM_SEAFOAM1_4
+	object_event 24, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Seafoam1Revive, EVENT_ITEM_SEAFOAM1_5

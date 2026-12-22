@@ -1,9 +1,13 @@
 	object_const_def
+	const THUNDER_SEA_POKE_BALL1
 
 ThunderSea_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+ThunderSeaThunderPunch:
+	itemball TM_THUNDERPUNCH
 
 TempestIsleSign:
 	jumptext TempestIsleSignText
@@ -25,3 +29,4 @@ ThunderSea_MapEvents:
 	bg_event  8, 44, BGEVENT_READ, TempestIsleSign
 
 	def_object_events
+	object_event  9, 47, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, ThunderSeaThunderPunch, EVENT_ITEM_THUNDER_SEA

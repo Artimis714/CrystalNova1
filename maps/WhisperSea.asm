@@ -1,9 +1,13 @@
 	object_const_def
+	const WHISPER_SEA_POKE_BALL1
 
 WhisperSea_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+WhisperSeaRareCandy:
+	itemball RARE_CANDY
 
 TrainerFisherDeclan:
 	trainer FISHER, DECLAN, EVENT_BEAT_FISHER_DECLAN, FisherDeclanSeenText, FisherDeclanBeatenText, 0, .Script
@@ -157,3 +161,4 @@ WhisperSea_MapEvents:
 	object_event  9, 27, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 0, TrainerFisherDeclan, -1
 	object_event  9, 24, SPRITE_VET_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerArchaeologistEvan, -1
 	object_event 49, 13, SPRITE_VET_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 2, TrainerArchaeologistClive, -1
+	object_event 52, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, WhisperSeaRareCandy, EVENT_ITEM_WHISPER_SEA

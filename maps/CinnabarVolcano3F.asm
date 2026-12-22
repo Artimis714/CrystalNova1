@@ -3,6 +3,11 @@
 	const VOLCANO3_F
 	const VOLCANO3_C
 	const VOLCANO3_V
+	const VOLCANO3_POKE_BALL1
+	const VOLCANO3_POKE_BALL2
+	const VOLCANO3_POKE_BALL3
+	const VOLCANO3_POKE_BALL4
+	const VOLCANO3_POKE_BALL5
 
 CinnabarVolcano3F_MapScripts:
 	def_scene_scripts
@@ -55,6 +60,21 @@ TrainerVolcanoLeona:
 	waitbutton
 	closetext
 	end
+
+Volcano3MaxRevive:
+	itemball MAX_REVIVE
+
+Volcano3Earthquake:
+	itemball TM_EARTHQUAKE
+
+Volcano3MaxEther:
+	itemball MAX_ETHER
+
+Volcano3FireStone:
+	itemball RARE_CANDY, 2
+
+Volcano3XSpecial:
+	itemball X_SPECIAL, 3
 
 VolcanoQuincySeenText:
 	text "Not another"
@@ -207,3 +227,8 @@ CinnabarVolcano3F_MapEvents:
 	object_event 23,  5, SPRITE_FIREBREATHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerVolcanoDan, -1
 	object_event 28, 29, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerVolcanoAbby, -1
 	object_event  9, 17, SPRITE_VET_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerVolcanoLeona, -1
+	object_event 28, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano3MaxRevive, EVENT_ITEM_VOLCANO3_1
+	object_event  7, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, Volcano3Earthquake, EVENT_ITEM_VOLCANO3_2
+	object_event 24, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano3MaxEther, EVENT_ITEM_VOLCANO3_3
+	object_event 21, 27, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano3FireStone, EVENT_ITEM_VOLCANO3_4
+	object_event  9,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano3XSpecial, EVENT_ITEM_VOLCANO3_5

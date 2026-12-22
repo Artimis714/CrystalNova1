@@ -5,6 +5,8 @@
 	const BWLH2_REMY
 	const BWLH2_WYATT
 	const BWLH2_FELIX
+	const BWLHF2_POKE_BALL1
+	const BWLHF2_POKE_BALL2
 
 BreakwaterLighthouseF2_MapScripts:
 	def_scene_scripts
@@ -16,6 +18,12 @@ Route25HiddenPotion:
 
 Route25Protein:
 	itemball PROTEIN
+
+BWLHF2HyperPotion:
+	itemball HYPER_POTION
+
+BWLHF2FullHeal:
+	itemball FULL_HEAL
 
 TrainerBirdKeeperMilo:
 	trainer BIRD_KEEPER, MILO, EVENT_BEAT_CAMPER_LLOYD, BirdKeeperMiloSeenText, BirdKeeperMiloBeatenText, 0, .Script
@@ -222,9 +230,11 @@ BreakwaterLighthouseF2_MapEvents:
 	bg_event 15,  2, BGEVENT_ITEM, Route25HiddenPotion
 
 	def_object_events
-	object_event 11,  8, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route25Protein, EVENT_ROUTE_25_PROTEIN
+	object_event  9,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route25Protein, EVENT_ROUTE_25_PROTEIN
 	object_event  5, 13, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerBirdKeeperMilo, -1
 	object_event  9, 16, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 4, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerPokemaniacOscar, -1
 	object_event  4,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainermRemy, -1
 	object_event 16,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerGentlemanWyatt, -1
 	object_event 14,  9, SPRITE_ROCKER, SPRITEMOVEDATA_WALK_UP_DOWN, 5, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_TRAINER, 3, TrainerGuitaristFelix, -1
+	object_event 15, 16, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHF2HyperPotion, EVENT_ITEM_BWLH_F2_1
+	object_event  7,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHF2FullHeal, EVENT_ITEM_BWLH_F2_2

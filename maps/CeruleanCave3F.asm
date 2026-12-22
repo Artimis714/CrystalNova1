@@ -1,4 +1,10 @@
 	object_const_def
+	const CERULEANCAVE3_MEWTWO
+	const CERULEANCAVE3_POKE_BALL1
+	const CERULEANCAVE3_POKE_BALL2
+	const CERULEANCAVE3_POKE_BALL3
+	const CERULEANCAVE3_POKE_BALL4
+	const CERULEANCAVE3_POKE_BALL5
 
 CeruleanCave3F_MapScripts:
 	def_scene_scripts
@@ -16,6 +22,21 @@ CeruleanCaveMewtwo:
 	special FadeOutPalettes
 	warpfacing DOWN, CERULEAN_CITY, 21, 9
 	end
+
+CeruleanCave3MaxRevive:
+	itemball MAX_REVIVE
+
+CeruleanCave3Psychic:
+	itemball TM_PSYCHIC_M
+
+CeruleanCave3RareCandy:
+	itemball RARE_CANDY
+
+CeruleanCave3BigPearl:
+	itemball BIG_PEARL
+
+CeruleanCave3MaxEther:
+	itemball MAX_ETHER
 
 CeruleanCaveMewtwoText:
 	text "You have come"
@@ -62,3 +83,8 @@ CeruleanCave3F_MapEvents:
 
 	def_object_events
 	object_event  9, 17, SPRITE_MEWTWO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanCaveMewtwo, EVENT_CERULEAN_CAVE_MEWTWO
+	object_event 27,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave3MaxRevive, EVENT_ITEM_CERULEANCAVE3_1
+	object_event  6, 14, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_EMOTE, OBJECTTYPE_ITEMBALL, 0, CeruleanCave3Psychic, EVENT_ITEM_CERULEANCAVE3_2
+	object_event 16, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave3RareCandy, EVENT_ITEM_CERULEANCAVE3_3
+	object_event 30, 24, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave3BigPearl, EVENT_ITEM_CERULEANCAVE3_4
+	object_event 30, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, CeruleanCave3MaxEther, EVENT_ITEM_CERULEANCAVE3_5

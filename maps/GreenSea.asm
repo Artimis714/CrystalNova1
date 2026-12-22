@@ -1,9 +1,13 @@
 	object_const_def
+	const GREEN_SEA_POKE_BALL1
 
 GreenSea_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+
+GreenSeaMysticWater:
+	itemball MYSTIC_WATER
 
 TrainerSwimmermAdam:
 	trainer SWIMMERM, ADAM, EVENT_BEAT_SWIMMER_ADAM, SwimmermAdamSeenText, SwimmermAdamBeatenText, 0, .Script
@@ -127,3 +131,4 @@ GreenSea_MapEvents:
 	object_event 36,  8, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerSwimmermAdam, -1
 	object_event 31, 13, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfLydia, -1
 	object_event 18, 11, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_TRAINER, 3, TrainerSwimmerfMargot, -1
+	object_event 43,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, GreenSeaMysticWater, EVENT_ITEM_GREEN_SEA

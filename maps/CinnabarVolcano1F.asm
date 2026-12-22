@@ -5,6 +5,11 @@
 	const VOLCANO1_F
 	const VOLCANO1_C
 	const VOLCANO1_V
+	const VOLCANO1_POKE_BALL1
+	const VOLCANO1_POKE_BALL2
+	const VOLCANO1_POKE_BALL3
+	const VOLCANO1_POKE_BALL4
+	const VOLCANO1_POKE_BALL5
 
 CinnabarVolcano1F_MapScripts:
 	def_scene_scripts
@@ -69,6 +74,21 @@ TrainerVolcanoZelda:
 	waitbutton
 	closetext
 	end
+
+Volcano1HyperPotion:
+	itemball HYPER_POTION
+
+Volcano1FireStone:
+	itemball FIRE_STONE
+
+Volcano1XSpeed:
+	itemball X_SPEED
+
+Volcano1FullHeal:
+	itemball FULL_HEAL
+
+Volcano1HardStone:
+	itemball HARD_STONE
 
 VolcanoHiddenRock:
 	jumpstd SmashRockScript
@@ -259,3 +279,8 @@ CinnabarVolcano1F_MapEvents:
 	object_event 22, 33, SPRITE_FIREBREATHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerVolcanoAl, -1
 	object_event 11, 23, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 5, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 3, TrainerVolcanoClara, -1
 	object_event  6, 37, SPRITE_VET_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerVolcanoZelda, -1
+	object_event  6, 22, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano1HyperPotion, EVENT_ITEM_VOLCANO1_1
+	object_event 30, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano1FireStone, EVENT_ITEM_VOLCANO1_2
+	object_event 29, 23, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano1XSpeed, EVENT_ITEM_VOLCANO1_3
+	object_event  8, 31, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano1FullHeal, EVENT_ITEM_VOLCANO1_4
+	object_event 15, 27, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Volcano1HardStone, EVENT_ITEM_VOLCANO1_5

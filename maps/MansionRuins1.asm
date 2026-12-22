@@ -1,4 +1,9 @@
 	object_const_def
+	const MANSION1_POKE_BALL1
+	const MANSION1_POKE_BALL2
+	const MANSION1_POKE_BALL3
+	const MANSION1_POKE_BALL4
+	const MANSION1_POKE_BALL5
 
 MansionRuins1_MapScripts:
 	def_scene_scripts
@@ -75,6 +80,21 @@ SecretSwitch2Script:
 .Done:
 	closetext
 	end
+
+Mansion1Ether:
+	itemball PP_UP, 3
+
+Mansion1Nugget:
+	itemball NUGGET
+
+Mansion1FullHeal:
+	itemball FULL_HEAL
+
+Mansion1OldAmber:
+	itemball OLD_AMBER
+
+Mansion1XAccuracy:
+	itemball X_ACCURACY, 3
 
 BulbasaurtwoScript:
 	jumptext Bulbasaurtwotext
@@ -177,3 +197,8 @@ MansionRuins1_MapEvents:
 	bg_event  2, 27, BGEVENT_READ, SecretSwitch2Script
 
 	def_object_events
+	object_event  5, 21, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Mansion1Ether, EVENT_ITEM_MANSION1_1
+	object_event 14, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Mansion1Nugget, EVENT_ITEM_MANSION1_2
+	object_event 17, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Mansion1FullHeal, EVENT_ITEM_MANSION1_3
+	object_event 28,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Mansion1OldAmber, EVENT_ITEM_MANSION1_4
+	object_event 26, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Mansion1XAccuracy, EVENT_ITEM_MANSION1_5

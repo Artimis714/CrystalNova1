@@ -1,6 +1,10 @@
 	object_const_def
 	const TEMPEST1_BRAM
 	const TEMPEST1_FERN
+	const TISLECAVE1_POKE_BALL1
+	const TISLECAVE1_POKE_BALL2
+	const TISLECAVE1_POKE_BALL3
+	const TISLECAVE1_POKE_BALL4
 
 TempestIsleCave1_MapScripts:
 	def_scene_scripts
@@ -11,6 +15,18 @@ TempestIsleCave1_MapScripts:
 TempestFlypointCallback:
 	setflag ENGINE_FLYPOINT_TEMPEST
 	endcallback
+
+TIsleCave1Revive:
+	itemball REVIVE
+
+TIsleCave1HardStone:
+	itemball ETHER
+
+TIsleCave1MaxRepel:
+	itemball MAX_REPEL
+
+TIsleCave1Iron:
+	itemball IRON
 
 TrainerHikerBram:
 	trainer HIKER, BRAM, EVENT_BEAT_HIKER_BRAM, HikerBramSeenText, HikerBramBeatenText, 0, .Script
@@ -97,5 +113,9 @@ TempestIsleCave1_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event 17, 19, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 6, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerBram, -1
+	object_event 15, 28, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 6, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 4, TrainerHikerBram, -1
 	object_event  7, 20, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerPicnickerFern, -1
+	object_event 14, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave1Revive, EVENT_ITEM_TISLECAVE1_1
+	object_event  4, 17, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave1HardStone, EVENT_ITEM_TISLECAVE1_2
+	object_event  2, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave1MaxRepel, EVENT_ITEM_TISLECAVE1_3
+	object_event 11, 20, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, TIsleCave1Iron, EVENT_ITEM_TISLECAVE1_4

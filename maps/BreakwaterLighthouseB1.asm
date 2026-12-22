@@ -3,6 +3,9 @@
 	const BWLHB1_NAOMI
 	const BWLHB1_SIENNA
 	const BWLHB1_DECLAN
+	const BWLHBF1_POKE_BALL1
+	const BWLHBF1_POKE_BALL2
+	const BWLHBF1_POKE_BALL3
 
 BreakwaterLighthouseB1_MapScripts:
 	def_scene_scripts
@@ -94,6 +97,15 @@ TrainerHikerDeclan:
 	waitbutton
 	closetext
 	end
+
+BWLHBF1MaxRevive:
+	itemball MAX_REVIVE
+
+BWLHBF1PPUp:
+	itemball PP_UP
+
+BWLHBF1Nugget:
+	itemball NUGGET
 
 HikerDeclanSeenText:
 	text "Heh! Made it all"
@@ -256,3 +268,6 @@ BreakwaterLighthouseB1_MapEvents:
 	object_event  6, 15, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerCooltrainerFNaomi, -1
 	object_event 11,  6, SPRITE_BEAUTY, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerBeautySienna, -1
 	object_event  8,  3, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerDeclan, -1
+	object_event 14,  4, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHBF1MaxRevive, EVENT_ITEM_BWLH_BF1_1
+	object_event  6,  5, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHBF1PPUp, EVENT_ITEM_BWLH_BF1_2
+	object_event 18,  6, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, BWLHBF1Nugget, EVENT_ITEM_BWLH_BF1_3
