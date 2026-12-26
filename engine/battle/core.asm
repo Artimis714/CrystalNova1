@@ -2087,43 +2087,39 @@ HandleWeather:
 	ld hl, EchoLocationMistText
 	jp StdBattleTextbox
 
-.SunEffect
-	farcall SunWeatherTypeModifier
-	jp .WeatherSpecialAttackEffect
-
-
 .RainEffect
 	farcall RainWeatherTypeModifier
-	jp .WeatherSpecialAttackEffect
+	jp .Weathermods
 
-.WeatherSpecialAttackEffect
+.SunEffect
+	farcall SunWeatherTypeModifier
+.Weathermods
 	ld a, [wWeatherStatModifier]
 	cp $FE ; -2
-	jr z, .WeatherDown2
+	jr z, .SunDown2
 
 	cp $FF ; -1
-	jr z, .WeatherDown1
+	jr z, .SunDown1
 
 	cp 0
-	jr z, .WeatherEnd
+	jr z, .SunEnd
 
 	cp 1
-	jr z, .WeatherUp1
+	jr z, .SunUp1
 
 	cp 2
-	jr z, .WeatherUp2
+	jr z, .SunUp2
 
 	jp ClearBattleWeatherBuffer
 
-
-.WeatherDown2
+.SunDown2
 	ldh a, [hBattleTurn]
 	push af
 	xor 1
 	ldh [hBattleTurn], a
 
 	farcall BattleCommand_SpecialAttackDown2
-	call .WeatherStatDownMessage
+	call .SunStatDownMessage
 
 	pop af
 	ldh [hBattleTurn], a
@@ -2131,15 +2127,14 @@ HandleWeather:
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-
-.WeatherDown1
+.SunDown1
 	ldh a, [hBattleTurn]
 	push af
 	xor 1
 	ldh [hBattleTurn], a
 
 	farcall BattleCommand_SpecialAttackDown
-	call .WeatherStatDownMessage
+	call .SunStatDownMessage
 
 	pop af
 	ldh [hBattleTurn], a
@@ -2147,50 +2142,56 @@ HandleWeather:
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-
-.WeatherUp1
+.SunUp1
 	farcall BattleCommand_SpecialAttackUp
-	call .WeatherStatUpMessage
+	call .SunStatUpMessage
 	xor a
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-
-.WeatherUp2
+.SunUp2
 	farcall BattleCommand_SpecialAttackUp2
-	call .WeatherStatUpMessage
+	call .SunStatUpMessage
 	xor a
 	ld [wAttackMissed], a
 	jp ClearBattleWeatherBuffer
 
-
-.WeatherEnd
+.SunEnd
 	jp ClearBattleWeatherBuffer
 
-.WeatherStatUpMessage
+.SunStatUpMessage
 	ld a, [wFailedMessage]
 	and a
-	jr z, .WeatherStatUpSuccess
+	jr z, .SunStatUpSuccess
 	cp 2
 	ret nz
 	ld hl, SunSPATKCannotRiseFartherText
 	jp StdBattleTextbox
 
-.WeatherStatUpSuccess
+.SunStatUpSuccess
 	farcall BattleCommand_StatUpMessage
 	ret
 
-
-.WeatherStatDownMessage
+.SunStatDownMessage
 	ld a, [wFailedMessage]
 	and a
-	jr z, .WeatherStatDownSuccess
+	jr z, .SunStatDownSuccess
 	cp 3
 	ret nz
-	ld hl, SunSPATKCannotFallFartherText
-	jp StdBattleTextbox
 
-.WeatherStatDownSuccess
+	ldh a, [hBattleTurn]
+	push af
+	xor 1
+	ldh [hBattleTurn], a
+
+	ld hl, SunSPATKCannotFallFartherText
+	call StdBattleTextbox
+
+	pop af
+	ldh [hBattleTurn], a
+	ret
+
+.SunStatDownSuccess
 	farcall BattleCommand_StatDownMessage
 	ret
 
