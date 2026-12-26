@@ -36,7 +36,10 @@ _CheckTrainerBattle::
 	ld a, [hl]
 	and MAPOBJECT_TYPE_MASK
 	cp OBJECTTYPE_TRAINER
-	jr nz, .next
+	jr c, .next
+
+	cp OBJECTTYPE_MISTTRAINER + 1
+	jr nc, .next
 
 ; Is visible on the map
 	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
@@ -121,6 +124,56 @@ LoadTrainer_continue::
 	ld bc, wTempTrainerEnd - wTempTrainer
 	ld a, [wSeenTrainerBank]
 	call FarCopyBytes
+
+; Set forced battle weather.
+	ld a, WEATHER_NONE
+	ld [wForcedBattleWeather], a
+
+; Get the object type.
+	ldh a, [hLastTalked]
+	call GetMapObject
+	ld hl, MAPOBJECT_TYPE
+	add hl, bc
+	ld a, [hl]
+	and MAPOBJECT_TYPE_MASK
+
+; Select weather based on trainer type.
+	cp OBJECTTYPE_RAINTRAINER
+	jr z, .rain
+	cp OBJECTTYPE_SUNTRAINER
+	jr z, .sun
+	cp OBJECTTYPE_SANDTRAINER
+	jr z, .sand
+	cp OBJECTTYPE_HAILTRAINER
+	jr z, .hail
+	cp OBJECTTYPE_SMOGTRAINER
+	jr z, .smog
+	cp OBJECTTYPE_MISTTRAINER
+	jr z, .mist
+	jr .no_forced_weather
+
+.rain
+	ld a, WEATHER_RAIN
+	jr .set_weather
+.sun
+	ld a, WEATHER_SUN
+	jr .set_weather
+.sand
+	ld a, WEATHER_SANDSTORM
+	jr .set_weather
+.hail
+	ld a, WEATHER_HAIL
+	jr .set_weather
+.smog
+	ld a, WEATHER_SMOG
+	jr .set_weather
+.mist
+	ld a, WEATHER_MIST
+
+.set_weather
+	ld [wForcedBattleWeather], a
+
+.no_forced_weather
 	xor a
 	ld [wRunningTrainerBattleScript], a
 	scf
