@@ -2,6 +2,7 @@
 	const SILVERCAVEITEMROOMS_POKE_BALL1
 	const SILVERCAVEITEMROOMS_POKE_BALL2
 	const SILVERCAVEITEMROOMS_MEWTWO
+	const SILVERCAVEITEMROOMS_LORELEI
 
 SilverCaveItemRooms_MapScripts:
 	def_scene_scripts
@@ -11,22 +12,56 @@ SilverCaveItemRooms_MapScripts:
 
 MewTwoCallback:
 	checkevent EVENT_FOUGHT_MEWTWO
-	iftrue .NoAppear
+	iftrue .NoAppearEither
+	checkevent EVENT_CERULEAN_CAVE_MEWTWO
+	iffalse .NoAppearEither	
 	setval MEW
 	special FindPartyMonThatSpecies
-	iftrue .Appear
-	sjump .NoAppear
+	iftrue .AppearMewtwo
+	checkevent EVENT_BEAT_SEAFOAM_LORELEI
+	iftrue .AppearLorelei
+	sjump .NoAppearEither
 
-.Appear:
-	appear SILVERCAVEITEMROOMS_MEWTWO
+.NoAppearEither:
+	disappear SILVERCAVEITEMROOMS_MEWTWO
+	disappear SILVERCAVEITEMROOMS_LORELEI
 	endcallback
 
-.NoAppear:
+.AppearLorelei:
+	appear SILVERCAVEITEMROOMS_LORELEI
 	disappear SILVERCAVEITEMROOMS_MEWTWO
 	endcallback
 
-MewTwo:
+.AppearMewtwo:
+	appear SILVERCAVEITEMROOMS_MEWTWO
+	disappear SILVERCAVEITEMROOMS_LORELEI
+	endcallback
+
+
+SilverLorelei:
 	faceplayer
+	opentext
+	checkevent EVENT_BEAT_SILVER_LORELEI
+	iftrue .FightDone
+	writetext LoreleiSeenText
+	waitbutton
+	closetext
+	winlosstext LoreleiBeatenText, 0
+	loadmem wForcedBattleWeather, WEATHER_HAIL
+	loadtrainer LORELEI, LORELEI2
+	startbattle
+	iftrue .ReturnAfterBattle
+.ReturnAfterBattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_SILVER_LORELEI
+	opentext
+.FightDone
+	writetext LoreleiAfterBattleText
+	waitbutton
+	closetext
+	end
+
+MewTwo:
 	opentext
 	writetext MewTwoText
 	cry MEWTWO
@@ -42,6 +77,50 @@ MewTwo:
 	setevent EVENT_SILVER_CAVE_MEWTWO
 	reloadmapafterbattle
 	end
+
+LoreleiSeenText:
+	text "The champion from"
+	line "JOHTO."
+
+	para "I'm not surprised"
+	line "you've come here."
+
+	para "..."
+	line "..."
+
+	para "I came here for"
+	line "RED's beast."
+
+	para "Have you seen it?"
+	done
+
+LoreleiBeatenText:
+	text "I underestimated"
+	line "you again."
+	done
+
+LoreleiAfterBattleText:
+	text "..."
+	line "..."
+
+	para "So, you've met"
+	line "the creature."
+
+	para "I've seen it, but"
+	line "only briefly."
+
+	para "..."
+	line "..."
+
+	para "I can't blame it"
+	line "for hating humans."
+
+	para "I think it will"
+	line "only show itself"
+
+	para "in the presence of"
+	line "the right #MON."
+	done
 
 MewTwoText:
 	text "So, we meet at"
@@ -102,3 +181,4 @@ SilverCaveItemRooms_MapEvents:
 	object_event  6,  3, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SilverCaveItemRoomsMaxRevive, EVENT_SILVER_CAVE_ITEM_ROOMS_MAX_REVIVE
 	object_event 15, 11, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SilverCaveItemRoomsFullRestore, EVENT_SILVER_CAVE_ITEM_ROOMS_FULL_RESTORE
 	object_event 17, 10, SPRITE_MEWTWO, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, MewTwo, EVENT_SILVER_CAVE_MEWTWO
+	object_event  8, 10, SPRITE_LORELEI, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 4, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SilverLorelei, EVENT_SEAFOAM_LORELEI_HIDDEN

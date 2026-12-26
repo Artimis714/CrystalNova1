@@ -27,6 +27,8 @@ Seafoam3LoreleiCallback:
 	iffalse .HideLorelei
 	checkevent EVENT_BEAT_SKIER_VIOLET
 	iffalse .HideLorelei
+	checkevent EVENT_BEAT_SEAFOAM_LORELEI
+	iftrue .HideLorelei
 
 	appear SEAFOAM3_LORELEI1
 	endcallback

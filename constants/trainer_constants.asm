@@ -794,9 +794,11 @@ DEF KRIS EQU __trainer_class__
 
 	trainerclass LORELEI ; 47
 	const LORELEI1
+	const LORELEI2
 
 	trainerclass GREEN ; 48
 	const GREEN1
+	const GREEN2
 
 	trainerclass VET_M ; 49
 	const RONAN
