@@ -2339,6 +2339,15 @@ VeteranMGroup:
 	db 76, VILEPLUME
 	db -1 ; end
 
+	; VET_M (RIKER)
+	db "RIKER@", TRAINERTYPE_NORMAL
+	db 51, AMPHAROS
+	db 52, HOUNDOOM
+	db 53, TAUROS
+	db 52, MILTANK
+	db 50, HYPNO
+	db -1 ; end
+
 VeteranFGroup:
 	; VET_F (1)
 	db "SUE@", TRAINERTYPE_NORMAL

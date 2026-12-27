@@ -1706,4 +1706,38 @@ KantoGrassWildMons:
 	db 4,  ONIX,          10, 22
 	end_grass_wildmons
 
+
+	def_grass_wildmons ROUTE_26_CAVE
+	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	; morn
+	;  %, species,		min, max
+	db 20, SANDSLASH, 	 20,  60
+	db 20, DUGTRIO, 	 20,  60
+	db 20, GRAVELER, 	 20,  60
+	db 15, RHYHORN, 	 20,  60
+	db 15, ONIX, 	         20,  60
+	db  6, RHYDON, 	         45,  60
+	db  4, STEELIX, 	 45,  60
+
+	; day
+	;  %, species,		min, max
+	db 20, SANDSLASH, 	 20,  60
+	db 20, DUGTRIO, 	 20,  60
+	db 20, GRAVELER, 	 20,  60
+	db 15, RHYHORN, 	 20,  60
+	db 15, ONIX, 	         20,  60
+	db  6, RHYDON, 	         45,  60
+	db  4, GOLEM, 	         45,  60
+
+	; nite
+	;  %, species,		min, max
+	db 20, SANDSLASH, 	 20,  60
+	db 20, DUGTRIO, 	 20,  60
+	db 20, GRAVELER, 	 20,  60
+	db 15, RHYHORN, 	 20,  60
+	db 15, ONIX, 	         20,  60
+	db  6, RHYDON, 	         45,  60
+	db  4, STEELIX, 	 45,  60
+	end_grass_wildmons
+
 	db -1 ; end

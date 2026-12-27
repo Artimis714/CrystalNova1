@@ -806,6 +806,7 @@ DEF KRIS EQU __trainer_class__
 	const GARETH
 	const TOBIAS
 	const DORIAN
+	const RIKER
 
 	trainerclass VET_F ; 4a
 	const SUE
