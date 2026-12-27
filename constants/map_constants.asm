@@ -176,6 +176,7 @@ ENDM
 	map_const MOSS_CAVE_RUINS,                              5,  4 ; 110
 	map_const UNION_RIVER,                                 33,  7 ; 111
 	map_const GOLDENROD_ARCHIVES_BF2,                      12, 12 ; 112
+	map_const ROUTE_26_CAVE,                               15, 15 ; 113
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4

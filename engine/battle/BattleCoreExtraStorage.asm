@@ -590,3 +590,21 @@ ExtraAddLastLinkBattleToLinkRecord:
 	ret nc
 	inc e
 	ret
+
+
+FarCheckMobileBattleError:
+	ld a, [wLinkMode]
+	cp LINK_MOBILE
+	jr nz, .not_mobile ; It's not a mobile battle
+
+	ld a, [wcd2b]
+	and a
+	jr z, .not_mobile
+
+; We have a mobile battle and something else happened
+	scf
+	ret
+
+.not_mobile
+	xor a
+	ret

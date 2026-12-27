@@ -745,3 +745,4 @@ ENDM
 	map_attributes UnionRiver, UNION_RIVER, $09, 0
 	map_attributes GoldenrodArchivesBF2, GOLDENROD_ARCHIVES_BF2, $09, 0
 	map_attributes BreakwaterRuins, BREAKWATER_RUINS, $00, 0
+	map_attributes Route26Cave, ROUTE_26_CAVE, $09, 0

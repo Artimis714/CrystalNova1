@@ -351,7 +351,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_RAZOR_WIND,       AI_Smart_RazorWind
 	dbw EFFECT_SUPER_FANG,       AI_Smart_SuperFang
 	dbw EFFECT_TRAP_TARGET,      AI_Smart_TrapTarget
-	dbw EFFECT_UNUSED_2B,        AI_Smart_Unused2B
+	dbw EFFECT_PRZ_ALWAYS_HIT,   AI_Smart_AlwaysHit
 	dbw EFFECT_CONFUSE,          AI_Smart_Confuse
 	dbw EFFECT_SP_DEF_UP_2,      AI_Smart_SpDefenseUp2
 	dbw EFFECT_REFLECT,          AI_Smart_Reflect
@@ -412,6 +412,7 @@ AI_Smart_EffectHandlers:
 	dbw EFFECT_HAIL,             AI_Smart_Hail
 	dbw EFFECT_HEX,              AI_Smart_Hex
 	dbw EFFECT_SMOG,             AI_Smart_Smog
+	dbw EFFECT_MIST,             AI_Smart_Mist
 	db -1 ; end
 
 AI_Smart_Sleep:
@@ -2175,6 +2176,61 @@ AI_Smart_Hail:
 	db WATERFALL
 	db WATER_GUN
 	db -1 ; end
+
+AI_Smart_Mist:
+; Greatly discourage this move if the player is immune to Mist Accuracy Loss.
+	ld a, [wBattleMonType1]
+	push hl
+	ld hl, .MistImmuneTypes
+	ld de, 1
+	call IsInArray
+	pop hl
+	jr c, .greatly_discourage
+
+	ld a, [wBattleMonType2]
+	push hl
+	ld hl, .MistImmuneTypes
+	ld de, 1
+	call IsInArray
+	pop hl
+	jr c, .greatly_discourage
+
+; Discourage this move if player's HP is below 50%.
+	call AICheckPlayerHalfHP
+	jr nc, .discourage
+
+; Encourage move if AI has good Mist moves
+	push hl
+	ld hl, .GoodMistMoves
+	call AIHasMoveInArray
+	pop hl
+	jr c, .encourage
+
+; 50% chance to encourage this move otherwise.
+	call AI_50_50
+	ret c
+
+.encourage
+	dec [hl]
+	ret
+
+.greatly_discourage
+	inc [hl]
+.discourage
+	inc [hl]
+	ret
+
+.MistImmuneTypes
+	db PSYCHIC_TYPE
+	db GHOST
+	db DRAGON
+	db FIGHTING
+	db -1 ; end
+
+.GoodMistMoves
+	db WEATHER_BALL
+	db -1 ; end
+
 
 AI_Smart_Smog:
 ; Greatly discourage this move if the player is immune to Smog damage.

@@ -1166,3 +1166,7 @@ GoldenrodArchivesBF2_Blocks:
 
 BreakwaterRuins_Blocks:
 	INCBIN "maps/BreakwaterRuins.blk"
+
+Route26Cave_Blocks:
+	INCBIN "maps/Route26Cave.blk"
+

@@ -44,7 +44,7 @@ MoveEffectsPointers:
 	dw SuperFang
 	dw StaticDamage
 	dw TrapTarget
-	dw NormalHit
+	dw ParalyzeHit ; for EFFECT_PRZ_ALWAYS_HIT to bypass Accuracy but allow Paralysis
 	dw MultiHit
 	dw NormalHit
 	dw Mist

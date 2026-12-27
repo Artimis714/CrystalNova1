@@ -35,6 +35,24 @@ TempestZapdosScript:
 	reloadmapafterbattle
 	end
 
+TempestIsleHiddenThunderbolt:
+	hiddenitem TM_THUNDERBOLT, EVENT_HIDDENITEM_TEMPESTISLE_1
+
+TempestIsleHiddenLeftovers:
+	hiddenitem LEFTOVERS, EVENT_HIDDENITEM_TEMPESTISLE_2
+
+TempestIsleHiddenRareCandy:
+	hiddenitem RARE_CANDY, EVENT_HIDDENITEM_TEMPESTISLE_3
+
+TempestIsleHiddenMasterBall:
+	hiddenitem MASTER_BALL, EVENT_HIDDENITEM_TEMPESTISLE_4
+
+TempestIsleHiddenDragonScale:
+	hiddenitem DRAGON_SCALE, EVENT_HIDDENITEM_TEMPESTISLE_5
+
+TempestIsleHiddenTempestBall:
+	hiddenitem TEMPEST_BALL, EVENT_HIDDENITEM_TEMPESTISLE_6
+
 TempestYellowOrbScript:
 	itemball ELECTRIC_ORB
 
@@ -523,6 +541,12 @@ TempestIsle_MapEvents:
 	def_coord_events
 
 	def_bg_events
+	bg_event 50, 28, BGEVENT_ITEM, TempestIsleHiddenThunderbolt
+	bg_event 46, 39, BGEVENT_ITEM, TempestIsleHiddenLeftovers
+	bg_event 42, 12, BGEVENT_ITEM, TempestIsleHiddenRareCandy
+	bg_event 37,  6, BGEVENT_ITEM, TempestIsleHiddenMasterBall
+	bg_event 11, 28, BGEVENT_ITEM, TempestIsleHiddenDragonScale
+	bg_event 30, 49, BGEVENT_ITEM, TempestIsleHiddenTempestBall
 
 	def_object_events
 	object_event 29,  6, SPRITE_ZAPDOS, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_YELLOW, OBJECTTYPE_SCRIPT, 0, TempestZapdosScript, EVENT_TEMPEST_ZAPDOS

@@ -1569,8 +1569,10 @@ BattleCommand_CheckHit:
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
 	cp EFFECT_ALWAYS_HIT
-	ret z
-
+	jr z, .PerfectAccuracy
+	cp EFFECT_PRZ_ALWAYS_HIT
+	ret nz
+.PerfectAccuracy
 	call .StatModifiers
 
 	ld a, [wPlayerMoveStruct + MOVE_ACC]

@@ -1333,13 +1333,13 @@ String_MoveType_Top:
 String_MoveType_Bottom:
 	db "│       └@"
 String_MoveAtk:
-	db "ATK/@"
+	db "PWR/@"
 String_MoveAcc:
 	db "ACC/@"
 String_MoveEff:
 	db "EFF/@"
 String_MoveNoPower:
-	db "---@"
+	db " - @"
 
 PlaceMoveScreenArrows:
 	call PlaceMoveScreenLeftArrow

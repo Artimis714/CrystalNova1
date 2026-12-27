@@ -257,7 +257,7 @@ Moves:
 	move SUNNY_DAY,    EFFECT_SUNNY_DAY,           0, FIRE,          90, 10,   0
 	move CRUNCH,       EFFECT_DEFENSE_DOWN_HIT,   95, DARK,          95, 15,  50
 	move MIRROR_COAT,  EFFECT_MIRROR_COAT,         1, PSYCHIC_TYPE, 100, 20,   0
-	move SHOCK_WAVE,   EFFECT_ALWAYS_HIT,         80, ELECTRIC,     100, 20,   0
+	move SHOCK_WAVE,   EFFECT_PRZ_ALWAYS_HIT,     80, ELECTRIC,     100, 20,  25
 	move EXTREMESPEED, EFFECT_PRIORITY_HIT,       87, NORMAL,       100, 10,   0
 	move ANCIENTPOWER, EFFECT_ALL_UP_HIT,        120, ROCK,          70,  5,  22
 	move SHADOW_BALL,  EFFECT_SP_DEF_DOWN_HIT,    95, GHOST,         95, 15,  50

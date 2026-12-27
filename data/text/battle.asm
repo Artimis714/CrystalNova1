@@ -186,18 +186,6 @@ SunSPATKCannotFallFartherText:
 	cont "won't fall further!"
 	prompt
 
-RainSPDEFCannotRiseFartherText:
-	text "<USER>'s"
-	line "special defense"
-	cont "won't rise further!"
-	prompt
-
-RainSPDEFCannotFallFartherText:
-	text "<USER>'s"
-	line "special defense"
-	cont "won't fall further!"
-	prompt
-
 ItStartedToSmogText:
 	text "SMOG obscured the"
 	line "battlefield!"

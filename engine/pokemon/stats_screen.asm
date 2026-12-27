@@ -945,10 +945,10 @@ LoadGreenPage:
 	ret
 
 .Atk:
-	db "ATK@"
+	db "PWR@"
 
 .ThreeDashes:
-	db "---@"
+	db " - @"
 
 .Acc:
 	db "ACC@"

@@ -58,6 +58,30 @@ TrainerHikerLandon:
 	closetext
 	end
 
+MossCaveHiddenBrickPiece1:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+
+MossCaveHiddenBrickPiece2:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+
+MossCaveHiddenBrickPiece3:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
+
+MossCaveHiddenBrickPiece4:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+
+MossCaveHiddenBrickPiece5:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+
+MossCaveHiddenBrickPiece6:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
+
+MossCaveHiddenBrickPiece7:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7
+
+MossCaveHiddenBrickPiece8:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
+
 ArchaeologistIvorSeenText:
 	text "This cave may"
 	line "hide ancient"
@@ -134,7 +158,15 @@ MossCave_MapEvents:
 	coord_event 26, 3, SCENE_MOSSCAVE_PIT, MossCavePitScript
 
 	def_bg_events
+	bg_event  7, 22, BGEVENT_ITEM, MossCaveHiddenBrickPiece1
+	bg_event  2, 20, BGEVENT_ITEM, MossCaveHiddenBrickPiece2
+	bg_event 15, 24, BGEVENT_ITEM, MossCaveHiddenBrickPiece3
+	bg_event  2,  2, BGEVENT_ITEM, MossCaveHiddenBrickPiece4
+	bg_event 16,  2, BGEVENT_ITEM, MossCaveHiddenBrickPiece5
+	bg_event 27, 21, BGEVENT_ITEM, MossCaveHiddenBrickPiece6
+	bg_event 21, 23, BGEVENT_ITEM, MossCaveHiddenBrickPiece7
+	bg_event  4, 27, BGEVENT_ITEM, MossCaveHiddenBrickPiece8
 
 	def_object_events
-	object_event 0, 1, SPRITE_VET_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerArchaeologistIvor, EVENT_NUGGET_BRIDGE_AWAY
-	object_event 0, 2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 1, TrainerHikerLandon, -1
+	object_event 16,  4, SPRITE_VET_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 1, TrainerArchaeologistIvor, EVENT_NUGGET_BRIDGE_AWAY
+	object_event  9, 27, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 3, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 3, TrainerHikerLandon, -1

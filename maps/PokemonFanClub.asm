@@ -388,6 +388,7 @@ VermilionPrisonWardenScript2:
 	waitbutton
 	closetext
 	; Unlock Cell 5.
+	special HealParty
 	playsound SFX_TRANSACTION
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
 	changeblock 23, 6, $4F

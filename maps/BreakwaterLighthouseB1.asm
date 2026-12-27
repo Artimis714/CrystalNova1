@@ -102,10 +102,34 @@ BWLHBF1MaxRevive:
 	itemball MAX_REVIVE
 
 BWLHBF1PPUp:
-	itemball PP_UP
+	itemball PP_UP, 3
 
 BWLHBF1Nugget:
 	itemball NUGGET
+
+BreakwaterLighthouseBF1HiddenBrickPiece1:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+
+BreakwaterLighthouseBF1HiddenBrickPiece2:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+
+BreakwaterLighthouseBF1HiddenBrickPiece3:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
+
+BreakwaterLighthouseBF1HiddenBrickPiece4:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+
+BreakwaterLighthouseBF1HiddenBrickPiece5:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+
+BreakwaterLighthouseBF1HiddenBrickPiece6:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
+
+BreakwaterLighthouseBF1HiddenBrickPiece7:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7
+
+BreakwaterLighthouseBF1HiddenBrickPiece8:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
 
 HikerDeclanSeenText:
 	text "Heh! Made it all"
@@ -262,6 +286,14 @@ BreakwaterLighthouseB1_MapEvents:
 
 	def_bg_events
 	bg_event  5, 10, BGEVENT_READ, CreviceScript
+	bg_event 12, 11, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece1
+	bg_event 15,  7, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece2
+	bg_event  9, 14, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece3
+	bg_event  2,  8, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece4
+	bg_event 11, 15, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece5
+	bg_event 10,  6, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece6
+	bg_event  5, 15, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece7
+	bg_event 13,  2, BGEVENT_ITEM, BreakwaterLighthouseBF1HiddenBrickPiece8
 
 	def_object_events
 	object_event  9,  9, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerFPhoebe, -1

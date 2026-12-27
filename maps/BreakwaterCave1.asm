@@ -36,6 +36,30 @@ BreakwaterCavePitScript:
 	warpcheck
 	end
 
+BreakwaterCaveHiddenBrickPiece1:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+
+BreakwaterCaveHiddenBrickPiece2:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+
+BreakwaterCaveHiddenBrickPiece3:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
+
+BreakwaterCaveHiddenBrickPiece4:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+
+BreakwaterCaveHiddenBrickPiece5:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+
+BreakwaterCaveHiddenBrickPiece6:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
+
+BreakwaterCaveHiddenBrickPiece7:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7
+
+BreakwaterCaveHiddenBrickPiece8:
+	hiddenitem BRICK_PIECE, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_8
+
 TrainerArchaeologistCyrus:
 	trainer ARCHAEOLOGIST, CYRUS, EVENT_BEAT_ARCHAEOLOGIST_CYRUS, ArchaeologistCyrusSeenText, ArchaeologistCyrusBeatenText, 0, .Script
 
@@ -171,6 +195,14 @@ BreakwaterCave1_MapEvents:
 	coord_event 2, 3, SCENE_BREAKWATERCAVE_PIT, BreakwaterCavePitScript
 
 	def_bg_events
+	bg_event 21, 21, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece1
+	bg_event 24, 18, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece2
+	bg_event  3, 18, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece3
+	bg_event  2,  4, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece4
+	bg_event 21, 18, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece5
+	bg_event 15, 21, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece6
+	bg_event  5, 21, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece7
+	bg_event 11, 22, BGEVENT_ITEM, BreakwaterCaveHiddenBrickPiece8
 
 	def_object_events
 	object_event 21,  4, SPRITE_VET_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_TRAINER, 3, TrainerArchaeologistCyrus, EVENT_NUGGET_BRIDGE_AWAY

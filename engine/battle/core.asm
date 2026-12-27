@@ -2727,19 +2727,6 @@ WinTrainerBattle:
 	ret
 
 .battle_tower
-	call BattleWinSlideInEnemyTrainerFrontpic
-	ld c, 40
-	call DelayFrames
-	call EmptyBattleTextbox
-	call WaitPressAorB_BlinkCursor
-	ld hl, wPayDayMoney
-	ld a, [hli]
-	or [hl]
-	inc hl
-	or [hl]
-	ret nz
-	call ClearTilemap
-	call ClearBGPalettes
 	ret
 
 .give_money
@@ -3127,20 +3114,7 @@ PlayerPartyMonEntrance:
 	jp SpikesDamage
 
 CheckMobileBattleError:
-	ld a, [wLinkMode]
-	cp LINK_MOBILE
-	jr nz, .not_mobile ; It's not a mobile battle
-
-	ld a, [wcd2b]
-	and a
-	jr z, .not_mobile
-
-; We have a mobile battle and something else happened
-	scf
-	ret
-
-.not_mobile
-	xor a
+	farcall FarCheckMobileBattleError
 	ret
 
 IsMobileBattle:
@@ -3267,19 +3241,6 @@ LostBattle:
 	ret
 
 .battle_tower
-; Remove the enemy from the screen.
-	hlcoord 0, 0
-	lb bc, 8, 21
-	call ClearBox
-	call BattleWinSlideInEnemyTrainerFrontpic
-
-	ld c, 40
-	call DelayFrames
-
-	call EmptyBattleTextbox
-	call WaitPressAorB_BlinkCursor
-	call ClearTilemap
-	call ClearBGPalettes
 	ret
 
 .not_canlose
@@ -3317,18 +3278,6 @@ LostBattle:
 	ret
 
 .mobile
-; Remove the enemy from the screen.
-	hlcoord 0, 0
-	lb bc, 8, 21
-	call ClearBox
-	call BattleWinSlideInEnemyTrainerFrontpic
-
-	ld c, 40
-	call DelayFrames
-
-	ld c, $3 ; lost
-	farcall Mobile_PrintOpponentBattleMessage
-	scf
 	ret
 
 EnemyMonFaintedAnimation:
@@ -6167,7 +6116,7 @@ MoveInfoBox:
 
 .NormalPower
 	hlcoord 1, 10
-	ld [hl], "A"
+	ld [hl], "P"
 	inc hl
 
 	ld a, [wPlayerMoveStruct + MOVE_POWER]
@@ -6218,7 +6167,7 @@ MoveInfoBox:
 	; Display power
 	ld [wBuffer1], a
 	hlcoord 1, 10
-	ld [hl], "A"
+	ld [hl], "P"
 	inc hl
 	ld de, wBuffer1
 	lb bc, 1, 3
@@ -6252,6 +6201,8 @@ MoveInfoBox:
 	cp EFFECT_BLIZZARD
 	jr z, .BlizzardHail
 	cp EFFECT_ALWAYS_HIT
+	jr z, .AlwaysHitAccuracy
+	cp EFFECT_PRZ_ALWAYS_HIT
 	jr z, .AlwaysHitAccuracy
 
 	jr .NormalAccuracy
@@ -6293,7 +6244,7 @@ MoveInfoBox:
 ; Normal accuracy calculation
 .NormalAccuracy
 	hlcoord 6, 10
-	ld [hl], "C"
+	ld [hl], "A"
 	inc hl
 
 	ld a, [wPlayerMoveStruct + MOVE_ACC]
@@ -6357,10 +6308,10 @@ MoveInfoBox:
 	db "OHKO@"
 
 .HexPowerString:
-	db "A140@"
+	db "P140@"
 
 .WeatherAccuracyString:
-	db "C100@"
+	db "A100@"
 
 .Water:
 	db "WATER@"
@@ -6381,7 +6332,7 @@ MoveInfoBox:
 	db "PSYCHIC@"
 
 .WeatherBallPowerAccuracy:
-	db "A100 C100@"
+	db "P100 A100@"
 
 .WeatherBallEffect:
 	db "E 15@"

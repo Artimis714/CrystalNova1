@@ -637,3 +637,6 @@ INCLUDE "maps/AgathasHouse.asm"
 
 SECTION "Citrine City Map", ROMX
 INCLUDE "maps/CitrineCity.asm"
+
+SECTION "HyperBeam Cavern Map", ROMX
+INCLUDE "maps/Route26Cave.asm"
