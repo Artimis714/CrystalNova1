@@ -76,6 +76,21 @@ CitrineDoorBiomedicalScript:
 	closetext
 	end
 
+CitrineCityHiddenNugget:
+	hiddenitem NUGGET, EVENT_HIDDENITEM_CITRINE_1
+
+CitrineCityHiddenRareCandy:
+	hiddenitem RARE_CANDY, EVENT_HIDDENITEM_CITRINE_2
+
+CitrineCityHiddenPearl:
+	hiddenitem PEARL, EVENT_HIDDENITEM_CITRINE_3
+
+CitrineCityHiddenPPUp:
+	hiddenitem PP_UP, EVENT_HIDDENITEM_CITRINE_4
+
+CitrineCityHiddenStardust:
+	hiddenitem STARDUST, EVENT_HIDDENITEM_CITRINE_5
+
 CitrineFloristSign:
 	jumptext CitrineFloristSignText
 
@@ -498,6 +513,11 @@ CitrineCity_MapEvents:
 	bg_event 31, 23, BGEVENT_UP, CitrineDoorLockedScript
 	bg_event 33, 19, BGEVENT_UP, CitrineDoorLockedScript
 	bg_event 23, 21, BGEVENT_UP, CitrineDoorBiomedicalScript
+	bg_event 21, 20, BGEVENT_ITEM, CitrineCityHiddenNugget
+	bg_event 27,  4, BGEVENT_ITEM, CitrineCityHiddenRareCandy
+	bg_event 22, 10, BGEVENT_ITEM, CitrineCityHiddenPearl
+	bg_event 11, 10, BGEVENT_ITEM, CitrineCityHiddenPPUp
+	bg_event 36, 36, BGEVENT_ITEM, CitrineCityHiddenStardust
 
 
 	def_object_events

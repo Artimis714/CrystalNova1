@@ -26,6 +26,15 @@ MossPokeCenterSign:
 MossCaveSign:
 	jumptext MossCaveSignText
 
+MossIsleHiddenTinymushroom:
+	hiddenitem TINYMUSHROOM, EVENT_HIDDENITEM_MOSS_1
+
+MossIsleHiddenBigMushroom:
+	hiddenitem BIG_MUSHROOM, EVENT_HIDDENITEM_MOSS_2
+
+MossIsleHiddenSilverLeaf:
+	hiddenitem GOLD_LEAF, EVENT_HIDDENITEM_MOSS_3
+
 MossOfficer1Trainer:
 	trainer OFFICER, GUARD, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2, MossPoliceSeenText, MossPoliceWinText, 0, .Script
 
@@ -206,6 +215,9 @@ MossIsle_MapEvents:
 	def_bg_events
 	bg_event  8, 17, BGEVENT_READ, MossPokeCenterSign
 	bg_event 20, 18, BGEVENT_READ, MossCaveSign
+	bg_event 20, 12, BGEVENT_ITEM, MossIsleHiddenTinymushroom
+	bg_event  5, 16, BGEVENT_ITEM, MossIsleHiddenBigMushroom
+	bg_event  9,  5, BGEVENT_ITEM, MossIsleHiddenSilverLeaf
 
 	def_object_events
 	object_event 15,  9, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MossIsleFisher, -1

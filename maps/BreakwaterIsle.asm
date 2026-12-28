@@ -36,6 +36,18 @@ BreakwaterIsleSign:
 BreakwaterIsleGymSign: 
 	jumptext BreakwaterGymText
 
+BreakwaterIsleHiddenStardust:
+	hiddenitem STARDUST, EVENT_HIDDENITEM_BREAKWATER_1
+
+BreakwaterIsleHiddenBigPearl:
+	hiddenitem BIG_PEARL, EVENT_HIDDENITEM_BREAKWATER_2
+
+BreakwaterIsleHiddenMysticWater:
+	hiddenitem MYSTIC_WATER, EVENT_HIDDENITEM_BREAKWATER_3
+
+BreakwaterIsleHiddenRareCandy:
+	hiddenitem RARE_CANDY, EVENT_HIDDENITEM_BREAKWATER_4
+
 BreakwaterLighthouseSign:
 	jumptext BreakwaterLighthouseText
 
@@ -415,6 +427,10 @@ BreakwaterIsle_MapEvents:
 	bg_event 17,  7, BGEVENT_READ, BreakwaterRuinedBuildingScript
 	bg_event 26, 22, BGEVENT_READ, BreakwaterBillsHouseScript
 	bg_event 32, 18, BGEVENT_READ, BreakwaterSchoolhouseScript
+	bg_event 31, 13, BGEVENT_ITEM, BreakwaterIsleHiddenStardust
+	bg_event  2, 16, BGEVENT_ITEM, BreakwaterIsleHiddenBigPearl
+	bg_event 14, 17, BGEVENT_ITEM, BreakwaterIsleHiddenMysticWater
+	bg_event 33, 27, BGEVENT_ITEM, BreakwaterIsleHiddenRareCandy
 
 	def_object_events
 	object_event 31, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, DAY | NITE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BreakwaterFisher, -1
