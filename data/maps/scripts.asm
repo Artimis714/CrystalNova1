@@ -36,7 +36,6 @@ INCLUDE "maps/RuinsOfAlphAerodactylWordRoom.asm"
 INCLUDE "maps/UnionCave1F.asm"
 INCLUDE "maps/UnionCaveB1F.asm"
 INCLUDE "maps/UnionCaveB2F.asm"
-INCLUDE "maps/SlowpokeWellB1F.asm"
 INCLUDE "maps/SlowpokeWellB2F.asm"
 INCLUDE "maps/OlivineLighthouse1F.asm"
 INCLUDE "maps/OlivineLighthouse2F.asm"
@@ -649,3 +648,6 @@ INCLUDE "maps/CeladonRocketHideout2.asm"
 
 SECTION "Celadon Rocket Map3", ROMX
 INCLUDE "maps/CeladonRocketHideout3.asm"
+
+SECTION "Slowpoke Well Map 1", ROMX
+INCLUDE "maps/SlowpokeWellB1F.asm"

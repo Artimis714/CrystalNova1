@@ -1167,3 +1167,47 @@ JennyLetsSeeSomePapersText::
 	line "thinking of one of"
 	cont "the other JENNYs."
 	done
+
+JessiePrepareForTroubleText::
+	text "JESSIE: Prepare"
+	line "for trouble!"
+	done
+
+JamesAndMakeitDoubleText::
+	text "JAMES: And make it"
+	line "double!"
+
+	para "JESSIE: To protect"
+	line "the world from"
+	cont "devastation!"
+
+	para "JAMES: To unite"
+	line "all peoples within"
+	cont "our nation."
+
+	para "JESSIE: To de-"
+	line "nounce the evils"
+	cont "of truth and love!"
+
+	para "JAMES: To extend"
+	line "our reach to the"
+	cont "stars above!"
+
+	para "JESSIE!"
+
+	para "JAMES!"
+
+	para "JESSIE: TEAM"
+	line "ROCKET blast off"
+	cont "at the speed of"
+	cont "light!"
+
+	para "JAMES: Surrender"
+	line "now or prepare to"
+	cont "fight!"
+	done
+
+MeowthThatsRightText::
+	text "MEOWTH!"
+	line "That's right!"
+	done
