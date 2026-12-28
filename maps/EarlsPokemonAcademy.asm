@@ -91,27 +91,27 @@ AcademyBlackboard:
 	end
 
 .Poison:
-	writetext AcademyPoisonText
+	writetext AcademySunText
 	waitbutton
 	sjump .Loop
 
 .Paralysis:
-	writetext AcademyParalysisText
+	writetext AcademyRainText
 	waitbutton
 	sjump .Loop
 
 .Sleep:
-	writetext AcademySleepText
+	writetext AcademySandstormText
 	waitbutton
 	sjump .Loop
 
 .Burn:
-	writetext AcademyBurnText
+	writetext AcademyHailText
 	waitbutton
 	sjump .Loop
 
 .Freeze:
-	writetext AcademyFreezeText
+	writetext AcademySmogText
 	waitbutton
 	sjump .Loop
 
@@ -213,6 +213,9 @@ EarlsPokemonAcademyGameboyKid1Text:
 	line "#MON to the"
 	cont "guy beside me."
 
+	para "..."
+	line "..."
+
 	para "What was it?"
 	line "a level 1 NATU!"
 	done
@@ -241,6 +244,12 @@ EarlsPokemonAcademyYoungster2Text:
 
 	para "I've heard Xitems"
 	line "work that way too!"
+
+	para "..."
+	line "..."
+
+	para "No, they don't heal"
+	line "they boost a stat."
 	done
 
 AcademyBlackboardText:
@@ -251,9 +260,9 @@ AcademyBlackboardText:
 	line "affect a battle."
 	done
 
-AcademyPoisonText:
+AcademySunText:
 	text "When it's Sunny."
-	line "the following."
+	line "the following move"
 	cont "TYPES are boosted"
 
 	para "GRASS"
@@ -266,14 +275,48 @@ AcademyPoisonText:
 	line "DARK"
 	cont "GHOST"
 
+	para "Sun affects the"
+	line "SPECIAL ATTACK of"
+	cont "certain #MON."
+
+	para "If a #MON is:"
+	line "FIRE"
+	cont "GRASS"
+	cont "GROUND"
+	cont "or BUG TYPE,"
+
+	para "then its SPECIAL"
+	line "ATTACK increases"
+
+	para "one stage every"
+	line "round."
+
+	para "If a #MON is:"
+	line "WATER"
+	cont "ICE"
+	cont "GHOST"
+	cont "or DARK TYPE,"
+
+	para "then its SPECIAL"
+	line "ATTACK decreases"
+
+	para "one stage every"
+	line "round."
+
+	para "These effects can"
+	line "stack or cancel"
+	cont "out depending on"
+	cont "what types the"
+	cont "#MON has."
+
 	para "Also SOLARBEAM"
 	line "Doesn't need to"
 	cont "charge!"
 	done
 
-AcademyParalysisText:
+AcademyRainText:
 	text "When it's Raining."
-	line "the following."
+	line "the following move"
 	cont "TYPES are boosted"
 
 	para "GRASS"
@@ -285,6 +328,40 @@ AcademyParalysisText:
 
 	para "FIRE"
 	line "FLYING"
+
+	para "Rain affects the"
+	line "SPECIAL ATTACK of"
+	cont "certain #MON."
+
+	para "If a #MON is:"
+	line "WATER"
+	cont "ELECTRIC"
+	cont "GRASS"
+	cont "or BUG TYPE,"
+
+	para "then its SPECIAL"
+	line "ATTACK increases"
+
+	para "one stage every"
+	line "round."
+
+	para "If a #MON is:"
+	line "FIRE"
+	cont "GROUND"
+	cont "FLYING"
+	cont "or STEEL TYPE,"
+
+	para "then its SPECIAL"
+	line "ATTACK decreases"
+
+	para "one stage every"
+	line "round."
+
+	para "These effects can"
+	line "stack or cancel"
+	cont "out depending on"
+	cont "what types the"
+	cont "#MON has."
 
 	para "Also SOLARBEAM"
 	line "is weaker in the"
@@ -298,7 +375,7 @@ AcademyParalysisText:
 	line "ZAP CANNON."
 	done
 
-AcademySleepText:
+AcademySandstormText:
 	text "When there's a"
 	line "SANDSTORM, the"
 	cont "following TYPES" 
@@ -328,7 +405,7 @@ AcademySleepText:
 	cont "DRAGON"
 	done
 
-AcademyBurnText:
+AcademyHailText:
 	text "When there's hail"
 	line "the following."
 	cont "TYPES are boosted"
@@ -366,7 +443,7 @@ AcademyBurnText:
 	cont "FIRE"
 	done
 
-AcademyFreezeText:
+AcademySmogText:
 	text "When there's smog"
 	line "the following."
 	cont "TYPES are boosted"

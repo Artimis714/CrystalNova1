@@ -90,8 +90,8 @@ ElmsHousePCText2:
 	text "KANTO war-time"
 	line "findings from"
 
-	para "project GENESIS"
-	line "in VII ISLAND's"
+	para "project GENESIS in"
+	line "the SEVII ISLE's"
 
 	para "TANOBY RUINS dis-"
 	line "play similarities"
@@ -155,8 +155,19 @@ ElmsHousePCText3:
 	cont "cent of sherds"
 
 	para "found at TANOBY"
-	line "were made on VII"
-	cont "ISLAND."
+	line "were made on site,"
+
+	para "or on the nearby"
+	line "MOSS ISLE."
+
+	para "A further 12 per"
+	line "cent of sherds" 
+
+	para "have inclusions"
+	line "from elsewhere in"
+
+	para "SEVII, notably"
+	line "from BREAKWATER."
 
 	para "The rest of the"
 	line "TANOBY WEAR seems"
@@ -240,6 +251,10 @@ ElmsHousePCText6:
 
 	para "this is a dead"
 	line "end."
+
+	para "If ruins exist"
+	line "they are in-"
+	cont "accessible."
 
 	para "Keep reading?"
 	done

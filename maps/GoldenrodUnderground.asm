@@ -414,7 +414,7 @@ GoldenrodUndergroundScript_ShopClosed:
 	end
 
 GoldenrodUndergroundCoinCase:
-	itemball COIN_CASE
+	itemball PP_UP
 
 GoldenrodUndergroundNoEntrySign:
 	jumptext GoldenrodUndergroundNoEntryText
@@ -443,9 +443,16 @@ SupernerdEricBeatenText:
 	done
 
 SupernerdEricAfterBattleText:
-	text "I guess I have to"
-	line "do things fair and"
-	cont "square…"
+	text "Did you know that"
+	line "PAY DAY gives"
+	cont "GAME CORNER COINS?"
+
+	para "..."
+	line "..."
+
+	para "The game corner"
+	line "staff can't tell"
+	cont "the difference."
 	done
 
 SupernerdTeruSeenText:

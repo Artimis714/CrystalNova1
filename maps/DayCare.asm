@@ -124,14 +124,15 @@ DayCareText_DescribeOddEgg:
 	line "deal with this"
 
 	para "nonsense when we"
-	line "lived on IV ISLAND"
+	line "lived in CITRINE"
+	cont "CITY."
 
 	para "But that place has"
 	line "devolved into a"
 
 	para "den of Spring-"
 	line "breakers from the"
-	cont "bit city."
+	cont "big city."
 
 	para "Sigh... kids these"
 	line "days."

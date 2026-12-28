@@ -643,13 +643,23 @@ PokefanmBrandonAfterText:
 	line "lost some useful"
 	cont "moves!"
 
-	para "I hear there's a"
-	line "MOVE REMINDER"
-	cont "up in BLACKTHORN."
+	para "..."
+	line "..."
 
-	para "I'll have to make"
-	line "my way up there"
-	cont "soon!"
+	para "I heard there was"
+	line "a MOVE REMINDER"
+
+	para "all the way out"
+	line "in CITRINE CITY."
+
+	para "But getting out"
+	line "to the SEVII"
+	cont "ISLES is damn"
+	cont "near impossible."
+
+	para "CITRINE CITY might"
+	line "as well be on the"
+	cont "moon!"
 	done
 
 CooltrainerfIreneSeenText:

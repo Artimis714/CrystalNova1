@@ -211,8 +211,9 @@ LolitaWasSoHotText:
 	para "I'd just divorced"
 	line "my ex wife, and"
 
-	para "We were going to"
-	line "move to IV Island."
+	para "our dream was to"
+	line "move here to"
+	cont "CITRINE CITY."
 
 	para "My LOLITA was so"
 	line "hot! By MEW, I was"

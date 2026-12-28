@@ -208,11 +208,11 @@ MrPokemonIntroText3:
 	line "who run a #MON"
 	cont "DAY-CARE service."
 
-	para "They came from IV"
-	line "Island. Beautiful"
+	para "They came from"
+	line "CITRINE CITY."
 
-	para "place! Lots of"
-	line "tourists."
+	para "Beautiful island,"
+	line "Lots of tourists."
 
 	para "You should see my"
 	line "fifth home there."
@@ -257,7 +257,7 @@ MrPokemonsHouse_MrPokemonHealText:
 	line "SECRET POTION."
 
 	para "I've got a con-"
-	line "tact in CIANWOOD."
+	line "tact in CIANWOOD"
 
 	para "who makes the"
 	line "stuff."
@@ -293,10 +293,12 @@ MrPokemonText_ImDependingOnYou:
 MrPokemonText_AlwaysNewDiscoveries:
 	text "I just got back"
 	line "from my Beach"
-	cont "house on IV Island"
+
+	para "house in CITRINE"
+	line "CITY."
 	
 	para "It's spring break"
-	line "so the island"
+	line "so the island is"
 
 	para "full of students"
 	line "from SAFFRON."
@@ -337,7 +339,7 @@ MrPokemonsHouse_OakText1:
 	line "I am."
 
 	para "My name is OAK!"
-	line "and I'm the lead"
+	line "And I'm the lead"
 
 	para "#MON researcher"
 	line "for the Imperial"
@@ -430,10 +432,10 @@ MrPokemonsHouse_OakText1:
 	cont "up to 252 species"
 
 	para "For JOHTO, even"
-	line "KANTO that should"
+	line "KANTO and SEVII,"
 
-	para "be more than"
-	line "enough."
+	para "that should be"
+	line "more than enough."
 
 	para "I'll keep tabs"
 	line "on your progress"
@@ -451,7 +453,45 @@ MrPokemonsHouse_GetDexText:
 	done
 
 MrPokemonsHouse_OakText2:
-	text "Go meet many kinds"
+	text "I've customized"
+	line "some features."
+
+	para "Do check the INFO"
+	line "tab on a #MON's"
+	cont "page."
+
+	para "You can see more"
+	line "data when you've"
+	cont "caught a #MON."
+
+	para "Had to remove the"
+	line "PRINT option."
+
+	para "..."
+	line "..."
+
+	para "I know, I was"
+	line "disappointed too!"
+
+	para "..."
+	line "..."
+
+	para "Well, I am getting"
+	line "a new one! Ahaha!"
+
+	para "..."
+	line "..."
+
+	para "Oh, right features"
+	line "that reminds me."
+
+	para "AREA search now"
+	line "lets you toggle"
+
+	para "between MORN, DAY"
+	line "NITE, and WATER."
+
+	para "Go meet many kinds"
 	line "of #MON and"
 
 	para "complete that"
@@ -472,7 +512,7 @@ MrPokemonsHouse_OakText2:
 
 	para "The new RADIO"
 	line "TOWER was a great"
-	para "investment!"
+	cont "investment!"
 
 	para "Thanks again MR"
 	line "#MON for your"
@@ -531,8 +571,8 @@ MrPokemonsHouse_ForeignMagazinesText:
 	cont "ing clothing."
 
 	para "Girls Gone Wild"
-	line "IV Island Spring"
-	cont "Break!"
+	line "CITRINE CITY"
+	cont "Spring Break!"
 
 	para "MR #MON: Hey!"
 	line "<PLAY_G>, keep"

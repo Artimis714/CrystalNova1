@@ -161,12 +161,14 @@ SecretsofMewTwoText:
 	cont "RIB."
 
 	para "It was in the"
-	line "TANOBY RUINS"
-	cont "on VII Island."
+	line "TANOBY RUINS."
+
+	para "It's west of MOSS"
+	line "ISLE."
 
 	para "We were all set"
 	line "to resurrect"
-	cont "mew."
+	cont "MEW."
 
 	para "But our research"
 	line "indicated that"

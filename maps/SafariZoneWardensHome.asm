@@ -318,6 +318,19 @@ NowICanLeaveText:
 	para "<PLAYER>!"
 	line "thank you for"
 	cont "everything!"
+
+	para "..."
+	line "..."
+
+	para "I'm not sure,"
+	line "but my grandpa"
+
+	para "got back last"
+	line "week, and he says"
+
+	para "the SAFARI Zone"
+	line "should open again"
+	cont "soon!"
 	done
 
 WardensGranddaughterText1:
@@ -375,15 +388,17 @@ WardensGranddaughterText1:
 	cont "air-raid!"
 
 	para "I was at boarding"
-	line "school over in"
-	cont "III Island, but"
+	line "school out on"
 
-	para "Mom and my sister"
-	line "RORY died in the"
-	cont "attack!"
+	para "BREAKWATER Isle,"
+	line "but Mom and my"
+
+	para "sister RORY died"
+	line "in the attack!"
 
 	para "I deserve to live"
-	line "here."
+	line "here. I'm from"
+	cont "KANTO damn it!"
 
 	para "The SAFARI WARDEN"
 	line "is an old family"

@@ -174,8 +174,9 @@ PokemaniacEthanSeenText:
 	para "You should see"
 	line "photoshoot in the"
 
-	para "IV ISLAND SPRING"
-	line "BREAK EDITION!"
+	para "CITRINE CITY"
+	line "SPRING BREAK"
+	cont "EDITION!"
 	done
 
 PokemaniacEthanBeatenText:

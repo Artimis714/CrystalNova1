@@ -368,20 +368,24 @@ Route40Lass2Text:
 	line "keeps giving me"
 
 	para "dirty looks. I'm"
-	line "from VII island"
+	line "from MOSS ISLE,"
 
 	para "but everyone here"
 	line "thinks I'm from"
 	cont "KANTO!"
 
 	para "I wanted to visit"
-	line "the RUINS of ALPH"
+	line "the RUINS of ALPH."
 
-	para "on my home island"
-	line "we have a similar"
+	para "..."
+	line "..."
 
-	para "place called the"
-	line "TANOBY RUINS."
+	para "Off the coast of"
+	line "my home island,"
+
+	para "we have a similar"
+	line "place called the"
+	cont "TANOBY RUINS."
 
 	para "We didn't have a"
 	line "University, but"
