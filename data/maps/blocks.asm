@@ -1066,6 +1066,15 @@ CinnabarVolcano3F_Blocks:
 CinnabarVolcanoSummit_Blocks:
 	INCBIN "maps/CinnabarVolcanoSummit.blk"
 
+CeladonRocketHideout1_Blocks:
+	INCBIN "maps/CeladonRocketHideout1.blk"
+
+CeladonRocketHideout2_Blocks:
+	INCBIN "maps/CeladonRocketHideout2.blk"
+
+CeladonRocketHideout3_Blocks:
+	INCBIN "maps/CeladonRocketHideout3.blk"
+
 SECTION "Map Blocks 5", ROMX
 
 TempestIsle_Blocks:

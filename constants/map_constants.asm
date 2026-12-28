@@ -438,6 +438,9 @@ ENDM
 	map_const ROUTE_16_GATE,                                5,  4 ; 24
 	map_const ROUTE_7_SAFFRON_GATE,                         5,  4 ; 25
 	map_const ROUTE_17_ROUTE_18_GATE,                       5,  4 ; 26
+	map_const CELADON_ROCKET_HIDEOUT_1,                    15, 15 ; 27
+	map_const CELADON_ROCKET_HIDEOUT_2,                    10, 10 ; 28
+	map_const CELADON_ROCKET_HIDEOUT_3,                    12, 12 ; 29
 	endgroup
 
 	newgroup CIANWOOD                                             ; 21

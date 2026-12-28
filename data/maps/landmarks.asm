@@ -124,6 +124,7 @@ Landmarks:
 	landmark 100,  52, SilphCoName
 	landmark  28, 116, BreakwaterCaveName
 	landmark  36,  60, HyperBeamCavernName
+	landmark  76,  52, CeladonRocketName
 	assert_table_length NUM_LANDMARKS
 
 NewBarkTownName:     db "NEW BARK¯TOWN@"
@@ -241,3 +242,4 @@ BreakwaterCaveName:  db "BREAKWATER¯CAVE@"
 UnionRiverName:      db "UNION¯RIVER@"
 SeviiKeyName:        db "SEVII KEY@"
 HyperBeamCavernName: db "HYPER BEAM¯CAVERN@"
+CeladonRocketName:   db "REBEL's¯BASE@"

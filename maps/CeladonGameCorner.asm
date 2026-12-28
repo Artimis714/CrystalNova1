@@ -13,6 +13,18 @@ CeladonGameCorner_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_TILES, CeladonGameCornerRocketBaseCallback
+
+CeladonGameCornerRocketBaseCallback:
+	checkevent EVENT_CELADON_ROCKET_HIDEOUT_DOOR
+	iftrue .ShowStairs
+	changeblock 15, 0, $28
+	endcallback
+
+.ShowStairs
+	changeblock 15, 0, $31
+	endcallback
+
 
 CeladonGameCornerClerkScript:
 	jumpstd GameCornerCoinVendorScript
@@ -103,7 +115,20 @@ CeladonGameCornerGrampsScript:
 	end
 
 CeladonGameCornerPoster1Script:
-	jumptext CeladonGameCornerPoster1Text
+	checkevent EVENT_CELADON_ROCKET_HIDEOUT_DOOR
+	iftrue .Done
+	showemote EMOTE_SHOCK, PLAYER, 20
+	opentext
+	writetext CeladonGameCornerPoster1Text
+	waitbutton
+	closetext
+	changeblock 15, 0, $31
+	reloadmappart
+	setevent EVENT_CELADON_ROCKET_HIDEOUT_DOOR
+	end
+
+.Done
+	end
 
 CeladonGameCornerPoster2Script:
 	jumptext CeladonGameCornerPoster2Text
@@ -289,7 +314,8 @@ CeladonGameCornerPoster1Text:
 	para "Underneath this"
 	line "poster…"
 
-	para "There's nothing!"
+	para "There's a secret"
+	line "staircase!"
 	done
 
 CeladonGameCornerPoster2Text:
@@ -321,22 +347,23 @@ CeladonGameCorner_MapEvents:
 	def_warp_events
 	warp_event 14, 13, CELADON_CITY, 6
 	warp_event 15, 13, CELADON_CITY, 6
+	warp_event 15,  0, CELADON_ROCKET_HIDEOUT_1, 4
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  6, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  1,  7, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  1,  8, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  1,  9, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  1, 10, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  1, 11, BGEVENT_LEFT, CeladonGameCornerCardFlipScript
-	bg_event  6,  6, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  6,  7, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  6,  8, BGEVENT_READ, CeladonGameCornerCardFlipScript
+	bg_event  1,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  1,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  1,  8, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  1,  9, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  1, 10, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  1, 11, BGEVENT_LEFT, CeladonGameCornerSlotMachineScript
+	bg_event  6,  6, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  6,  7, BGEVENT_READ, CeladonGameCornerSlotMachineScript
+	bg_event  6,  8, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
 	bg_event  6,  9, BGEVENT_READ, CeladonGameCornerSodaCanScript
-	bg_event  6, 10, BGEVENT_READ, CeladonGameCornerCardFlipScript
-	bg_event  6, 11, BGEVENT_RIGHT, CeladonGameCornerCardFlipScript
+	bg_event  6, 10, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
+	bg_event  6, 11, BGEVENT_RIGHT, CeladonGameCornerLuckySlotMachineScript
 	bg_event  7,  6, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
 	bg_event  7,  7, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript
 	bg_event  7,  8, BGEVENT_READ, CeladonGameCornerLuckySlotMachineScript

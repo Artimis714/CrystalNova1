@@ -746,3 +746,6 @@ ENDM
 	map_attributes GoldenrodArchivesBF2, GOLDENROD_ARCHIVES_BF2, $09, 0
 	map_attributes BreakwaterRuins, BREAKWATER_RUINS, $00, 0
 	map_attributes Route26Cave, ROUTE_26_CAVE, $09, 0
+	map_attributes CeladonRocketHideout1, CELADON_ROCKET_HIDEOUT_1, $00, 0
+	map_attributes CeladonRocketHideout2, CELADON_ROCKET_HIDEOUT_2, $00, 0
+	map_attributes CeladonRocketHideout3, CELADON_ROCKET_HIDEOUT_3, $00, 0

@@ -1835,6 +1835,7 @@
 	const EVENT_BIKESHOP_CLOSED
 	const EVENT_READY_TO_ROCK
 	const EVENT_OAK_IN_MT_SILVER
+	const EVENT_CELADON_ROCKET_HIDEOUT_DOOR
 ; Unused: next 48 events
 
 	const_next 2048

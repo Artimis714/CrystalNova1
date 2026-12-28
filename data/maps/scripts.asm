@@ -640,3 +640,12 @@ INCLUDE "maps/CitrineCity.asm"
 
 SECTION "HyperBeam Cavern Map", ROMX
 INCLUDE "maps/Route26Cave.asm"
+
+SECTION "Celadon Rocket Map1", ROMX
+INCLUDE "maps/CeladonRocketHideout1.asm"
+
+SECTION "Celadon Rocket Map2", ROMX
+INCLUDE "maps/CeladonRocketHideout2.asm"
+
+SECTION "Celadon Rocket Map3", ROMX
+INCLUDE "maps/CeladonRocketHideout3.asm"

@@ -23,6 +23,7 @@ CeladonCity_MapScripts:
 
 CeladonCityFlypointCallback:
 	setflag ENGINE_FLYPOINT_CELADON
+	clearevent EVENT_CELADON_ROCKET_HIDEOUT_DOOR
 	endcallback
 
 CeladonCityFisherScript:
