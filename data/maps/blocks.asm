@@ -1075,6 +1075,9 @@ CeladonRocketHideout2_Blocks:
 CeladonRocketHideout3_Blocks:
 	INCBIN "maps/CeladonRocketHideout3.blk"
 
+BurnedTowerB2F_Blocks:
+	INCBIN "maps/BurnedTowerB2F.blk"
+
 SECTION "Map Blocks 5", ROMX
 
 TempestIsle_Blocks:

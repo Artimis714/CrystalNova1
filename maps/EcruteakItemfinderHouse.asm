@@ -46,7 +46,7 @@ EcruteakHistoryBook:
 	showemote EMOTE_SHOCK, PLAYER, 15
 	setevent EVENT_CHARRED_JOURNAL
 	appear ECRUTEAKITEMFINDERHOUSE_GHOST
-	end
+	jump KimonoGirlMiraGhost
 
 .AbbreviatedJournal:
 	writetext CharredInkText
@@ -62,19 +62,178 @@ EcruteakHistoryBook:
 	end
 
 KimonoGirlMiraGhost:
-	trainer KIMONO_GIRL, MIRA, EVENT_BEAT_BEAUTY_RACHAEL, KimonoGirlMiraGhostSeenText, KimonoGirlMiraGhostBeatenText, 0, .Script
-
-.Script:
-	endifjustbattled
 	opentext
-	writetext KimonoGirlMiraGhostAfterBattleText
+	checkevent EVENT_BEAT_BEAUTY_RACHAEL
+	iftrue .AfterBattle
+	showemote EMOTE_SHOCK, ECRUTEAKITEMFINDERHOUSE_GHOST, 15
+	writetext KimonoGirlMiraGhostSeenText
+	waitbutton
+	closetext
+	loadmem wForcedBattleWeather, WEATHER_MIST
+	winlosstext KimonoGirlMiraGhostBeatenText, 0
+	loadtrainer KIMONO_GIRL, MIRA
+	startbattle
+	iftrue .ReloadafterBattle
+.ReloadafterBattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_BEAUTY_RACHAEL
 	setevent EVENT_GHOST_RACHAEL
+	sjump .SkipfacePlayer
+.AfterBattle
+	faceplayer
+.SkipfacePlayer
+	opentext
+	checkevent EVENT_GOT_SILVER_WING
+	iftrue .BeastCheck
+	writetext KimonoGirlMiraGhostAfterBattleText
 	waitbutton
 	closetext
 	end
 
+.BeastCheck
+	checkevent EVENT_FOUGHT_SUICUNE
+	iffalse .NoRainbowWing
+	checkevent EVENT_BEAT_RAIKOU
+	iffalse .NoRainbowWing
+	checkevent EVENT_BEAT_ENTEI
+	iffalse .NoRainbowWing
+	setevent EVENT_BURNEDTOWER_GHOST3
+	setevent EVENT_BURNED_TOWER_PIT
+	writetext RainbowWingText
+	waitbutton
+	closetext
+	disappear ECRUTEAKITEMFINDERHOUSE_POKEDEX
+	disappear ECRUTEAKITEMFINDERHOUSE_GHOST
+	end
+	
+
+.NoRainbowWing
+	checkevent EVENT_GHOST_ABBREVIATED_TEXT
+	iftrue .ShortVersion
+	setevent EVENT_GHOST_ABBREVIATED_TEXT
+	writetext YouMetMySoldier
+	waitbutton
+.ShortVersion
+	writetext BeastCriteriaText
+	waitbutton
+	closetext
+	end
+
+
 ItemFinderHouseRadio:
 	jumptext BrokenRadioText
+
+YouMetMySoldier:
+	text "..."
+	line "..."
+
+	para "You... I know"
+	line "you."
+
+	para "..."
+	line "..."
+
+	para "You met my"
+	line "soldier."
+
+	para "..."
+	line "..."
+
+	para "I see, it pains"
+	line "me to know he has"
+
+	para "lived with these"
+	line "regrets."
+
+	para "But I thank you"
+	line "for passing on"
+	cont "my love."
+
+	para "We made mistakes,"
+	line "but we tried."
+
+	para "And sacred HO-OH"
+	line "never fell into"
+
+	para "the hands of the"
+	line "KANTO ARMY."
+
+	para "It is enough."
+
+	para "..."
+	line "..."
+
+	para "The RAINBOW WING?"
+
+	para "Yes, it still"
+	line "survives."
+
+	para "It's power revived"
+	line "three beasts who"
+	cont "roam this land."
+
+	para "..."
+	line "..."
+
+	para "You were there"
+	line "when they were"
+	cont "resurrected?" 
+
+	para "..."
+	line "..."
+
+	para "Yes, I do believe"
+	line "they are angry."
+	done
+
+BeastCriteriaText:
+	text "RAIKOU, ENTEI"
+	line "and SUICUNE."
+
+	para "If you can settle"
+	line "their spirits, I"
+
+	para "will open the"
+	line "passage to the"
+	cont "RAINBOW WING."
+	done
+
+RainbowWingText:
+	text "..."
+	line "..."
+
+	para "So... you have"
+	line "returned."
+
+	para "Good. I can feel"
+	line "the deeds you've"
+	cont "done."
+
+	para "RAIKOU, ENTEI"
+	line "and SUICUNE are"
+	cont "at peace."
+
+	para "My energy is"
+	line "fading."
+
+	para "I am not long"
+	line "for this plane."
+
+	para "But as promised"
+	line "I will open the"
+
+	para "passage to the"
+	line "RAINBOW WING."
+
+	para "You are worthy"
+	line "of it."
+
+	para "of this I am"
+	line "certain."
+
+	para "Seek the place"
+	line "of resurrection."
+	done
 
 EcruteakHistoryBookText:
 	text "This house is"
@@ -98,7 +257,7 @@ EcruteakTwoTowersText:
 	para "People say KANTO"
 	line "wanted to burn the"
 
-	para "BRASS tower, but"
+	para "BRASS TOWER, but"
 	line "that wasn't so."
 
 	para "They occupied our"
@@ -134,6 +293,22 @@ EcruteakThreeMonText:
 
 	para "secrets of the"
 	line "tower."
+
+	para "We knew the KANTO"
+	line "army wanted to"
+
+	para "use sacred HO-OH"
+	line "for their war."
+
+	para "I hid the RAINBOW"
+	line "WING in the BRASS"
+	cont "TOWER."
+
+	para "in a hidden vault"
+	line "built long before"
+
+	para "the great TOWERS"
+	line "of ECRUTEAK."
 
 	para "Keep reading?"
 	done
@@ -192,12 +367,9 @@ KimonoGirlMiraGhostAfterBattleText:
 	para "But that KANTO"
 	line "officer, failed."
 
-	para "My lover, hid the"
-	line "sacred SILVER WING"
-	cont "from her!"
-
-	para "No, my lover hid"
-	line "it from them all!"
+	para "The sacred RAINBOW"
+	line "WING survives."
+	cont "As does my lover."
 
 	para "He's a good man."
 	line "I watch him when"
@@ -274,6 +446,6 @@ EcruteakItemfinderHouse_MapEvents:
 	bg_event  2,  1, BGEVENT_READ, ItemFinderHouseRadio
 
 	def_object_events
-	object_event  3,  3, SPRITE_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakHistoryBook, -1
-	object_event  2,  2, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, KimonoGirlMiraGhost, EVENT_BURNEDTOWER_GHOST3
+	object_event  3,  3, SPRITE_POKEDEX, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakHistoryBook, EVENT_BURNED_TOWER_PIT
+	object_event  2,  2, SPRITE_GHOST_FLOATING, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KimonoGirlMiraGhost, EVENT_BURNEDTOWER_GHOST3
 

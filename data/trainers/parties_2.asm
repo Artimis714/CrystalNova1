@@ -2027,8 +2027,8 @@ KimonoGirlGroup:
 
 	; KIMONO_GIRL (7)
 	db "MIRA@", TRAINERTYPE_NORMAL
-	db 60, DEWGONG
-	db 55, BELLOSSOM
+	db 60, ESPEON
+	db 55, GIRAFARIG
 	db 55, AERODACTYL
 	db 55, NINETALES
 	db -1 ; end

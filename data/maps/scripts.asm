@@ -183,7 +183,6 @@ INCLUDE "maps/WiseTriosRoom.asm"
 INCLUDE "maps/DanceTheater.asm"
 INCLUDE "maps/EcruteakMart.asm"
 INCLUDE "maps/EcruteakGym.asm"
-INCLUDE "maps/EcruteakItemfinderHouse.asm"
 INCLUDE "maps/ViridianNicknameSpeechHouse.asm"
 INCLUDE "maps/TrainerHouse1F.asm"
 INCLUDE "maps/TrainerHouseB1F.asm"
@@ -230,7 +229,6 @@ INCLUDE "maps/CeruleanCity.asm"
 INCLUDE "maps/SproutTower1F.asm"
 INCLUDE "maps/SproutTower2F.asm"
 INCLUDE "maps/SproutTower3F.asm"
-INCLUDE "maps/TinTower1F.asm"
 INCLUDE "maps/TinTower2F.asm"
 INCLUDE "maps/TinTower3F.asm"
 INCLUDE "maps/TinTower4F.asm"
@@ -437,13 +435,6 @@ INCLUDE "maps/Route10North.asm"
 INCLUDE "maps/Route26.asm"
 
 
-SECTION "Map Scripts 27", ROMX
-
-INCLUDE "maps/MrPokemonsHouse.asm"
-INCLUDE "maps/PewterCity.asm"
-INCLUDE "maps/SilverCaveOutside.asm"
-
-
 SECTION "Map Scripts 28", ROMX
 
 INCLUDE "maps/EcruteakTinTowerEntrance.asm"
@@ -539,9 +530,6 @@ INCLUDE "maps/CitrineHouse3.asm"
 INCLUDE "maps/CitrineHouse4.asm"
 INCLUDE "maps/CitrineHouse5.asm"
 INCLUDE "maps/CitrineHouse6.asm"
-
-SECTION "Map Scripts 35", ROMX
-INCLUDE "maps/ViridianCityGate.asm"
 
 
 SECTION "Map Scripts 36", ROMX
@@ -651,3 +639,24 @@ INCLUDE "maps/CeladonRocketHideout3.asm"
 
 SECTION "Slowpoke Well Map 1", ROMX
 INCLUDE "maps/SlowpokeWellB1F.asm"
+
+SECTION "Secret Basement", ROMX
+INCLUDE "maps/BurnedTowerB2F.asm"
+
+SECTION "Mira's House", ROMX
+INCLUDE "maps/EcruteakItemfinderHouse.asm"
+
+SECTION "Pewter City Map", ROMX
+INCLUDE "maps/PewterCity.asm"
+
+SECTION "Silver Cave Out Map", ROMX
+INCLUDE "maps/SilverCaveOutside.asm"
+
+SECTION "Map Scripts 27", ROMX
+INCLUDE "maps/MrPokemonsHouse.asm"
+
+SECTION "Map Scripts 35", ROMX
+INCLUDE "maps/ViridianCityGate.asm"
+
+SECTION "Tin Tower 1 Map", ROMX
+INCLUDE "maps/TinTower1F.asm"

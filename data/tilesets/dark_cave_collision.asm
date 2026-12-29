@@ -108,3 +108,4 @@
 	tilecoll WATER, WATER, WATER, FLOOR ; 6b
 	tilecoll FLOOR, WATER, WATER, WATER ; 6c
 	tilecoll WATER, FLOOR, WATER, WATER ; 6d
+	tilecoll FLOOR, FLOOR, PIT, FLOOR ; 6e

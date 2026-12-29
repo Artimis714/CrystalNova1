@@ -25,10 +25,31 @@ BurnedTowerB1FNoop2Scene:
 
 BurnedTowerB1FLadderCallback:
 	checkevent EVENT_RELEASED_THE_BEASTS
-	iftrue .HideLadder
-	changeblock 6, 14, $02 ; floor
-.HideLadder:
+	iffalse .JustFloor
+	changeblock 6, 14, $1F ; ladder
+	checkevent EVENT_BURNED_TOWER_PIT
+	iftrue .PitCallback
+	changeblock 10, 5, $09 ; floor
+	changeblock  9, 9, $09 ; floor
 	endcallback
+
+.JustFloor:
+	changeblock 6, 14, $02 ; floor
+	changeblock 10, 5, $09 ; floor
+	changeblock  9, 9, $09 ; floor
+	endcallback
+
+.PitCallback:
+	changeblock 10, 5, $3F ; pit
+	checkevent EVENT_FOUNDATIONS_OF_BURNED_TOWER
+	iftrue .PitLadder
+	changeblock  9, 9, $09 ; floor
+	endcallback
+
+.PitLadder:
+	changeblock  9, 9, $0B ; floor
+	endcallback
+
 
 ReleaseTheBeasts:
 	playmusic MUSIC_NONE
@@ -249,6 +270,8 @@ BurnedTowerB1F_MapEvents:
 	warp_event  3, 13, BURNED_TOWER_1F, 10
 	warp_event 17, 14, BURNED_TOWER_1F, 12
 	warp_event  7, 15, BURNED_TOWER_1F, 14
+	warp_event 10,  5, BURNED_TOWER_B2F, 1
+	warp_event  9,  9, BURNED_TOWER_B2F, 2
 
 	def_coord_events
 	coord_event 10,  6, SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS, ReleaseTheBeasts

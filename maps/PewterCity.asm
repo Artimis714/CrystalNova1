@@ -65,11 +65,8 @@ PewterCityGrampsScript:
 
 .YouMetHerGhost:
 	writetext PewterCityGrampsText
-	promptbutton
-	verbosegiveitem SILVER_WING
+	waitbutton 
 	setevent EVENT_GOT_SILVER_WING
-	setevent EVENT_BURNEDTOWER_GHOST3
-	writetext PewterCityGrampsText2
 	closetext
 	end
 
@@ -273,6 +270,21 @@ FromJOHTOEHText:
 	para "to do in the name"
 	line "of the great WAR."
 
+	para "..."
+	line "..."
+
+	para "Kiddo, I was"
+	line "there when the"
+
+	para "BRASS TOWER"
+	line "burned."
+
+	para "There's so much"
+	line "more to that"
+
+	para "story than anyone"
+	line "knows."
+
 	para "I fell in love"
 	line "with a girl from"
 
@@ -280,11 +292,17 @@ FromJOHTOEHText:
 	line "early days of the"
 	cont "WAR."
 
-	para "She died in the"
-	line "fires that"
+	para "Her name was MIRA."
 
-	para "consumed the"
-	line "BRASS TOWER."
+	para "..."
+	line "..."
+
+	para "She kept a"
+	line "journal. I'd give"
+
+	para "anything to have"
+	line "known her"
+	cont "thoughts."
 
 	para "It's been decades"
 	line "but I miss her"
@@ -292,12 +310,13 @@ FromJOHTOEHText:
 	done
 
 PewterCityGrampsText:
-	text "..."
+	text "Yes? Hello there."
+
+	para "..."
 	line "..."
 
-	para "Yes? Hello there"
-	line "You've met my"
-	cont "MIRA!"
+	para "You've met my"
+	line "MIRA!"
 
 	para "..."
 
@@ -309,39 +328,51 @@ PewterCityGrampsText:
 	line "I've lived with"
 
 	para "the guilt of what"
-	line "my commanding off-"
-	cont "icer did to her."
+	line "happened in my"
+
+	para "last days in"
+	line "ECRUTEAK."
+
+	para "..."
+	line "..."
+
+	para "My MIRA was a"
+	line "Priestess of"
+	cont "HO-OH!"
+
+	para "In our own way"
+	line "we tried to resist"
+	cont "the occupation."
+
+	para "We needed to"
+	line "protect one of"
+
+	para "ECRUTEAK's sacred"
+	line "relics."
 
 	para "I don't know how"
-	line "they got wind of"
-	cont "the SILVER WING."
+	line "they learned we"
 
-	para "But they did horr-"
-	line "ible things to my"
-	cont "MIRA."
+	para "hid the RAINBOW"
+	line "WING, but they"
 
-	para "She was right, I"
-	line "hid it from them."
+	para "did horrible"
+	line "things to my MIRA"
 
-	para "Thank you for"
-	line "coming to find me."
+	para "to learn where it"
+	line "went. My superior"
 
-	para "I believe MIRA"
-	line "would've wanted"
+	para "believed only"
+	line "MIRA was to blame."
 
-	para "me to entrust you"
-	line "with this."
-	done
+	para "..."
+	line "..."
 
-PewterCityGrampsText2:
-	text "Yes, that's the"
-	line "SILVER WING."
+	para "She tortured MIRA"
+	line "for it, and then"
 
-	para "They tortured my"
-	line "MIRA for it, and"
-
-	para "then they stormed"
-	line "the BRASS TOWER."
+	para "they stormed the"
+	line "BRASS TOWER."
 
 	para "The Priestesses of"
 	line "LUGIA fought back."
@@ -368,15 +399,57 @@ PewterCityGrampsText2:
 	para "We left ECRUTEAK"
 	line "soon after."
 
-	para "It was a small"
-	line "rebellion, but I've"
+	para "..."
+	line "..."
 
-	para "kept it safe all"
-	line "these years."
+	para "I never saw my"
+	line "MIRA again."
 
-	para "Anyway, it should"
-	line "be returned to"
-	cont "JOHTO."
+	para "..." 
+	line "..."
+
+	para "No, I was scared."
+	line "The love of my"
+
+	para "life was tortured"
+	line "and I stayed with"
+	cont "the war."
+
+	para "..."
+	line "..."
+
+	para "Following orders."
+	line "A mass grave east"
+	cont "of OLIVINE, isn't"
+	cont "orders."
+
+	para "..."
+	line "..."
+
+	para "Thank you, kiddo."
+	line "that's more than"
+	cont "I deserve." 
+
+	para "..."
+	line "..."
+
+	para "I'm afraid, I"
+	line "don't know what"
+
+	para "happened to the"
+	line "RAINBOW WING."
+
+	para "maybe it really"
+	line "did burn with the"
+	cont "BRASS TOWER."
+
+	para "Only MIRA knew."
+
+	para "If you see her"
+	line "shade again, she"
+
+	para "may be inclined"
+	line "to tell you."
 
 	para "I'm sorry kiddo,"
 	line "for everything"
@@ -472,7 +545,7 @@ PewterCity_MapEvents:
 	def_object_events
 	object_event 19, 11, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 5, 2, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, PewterCityCooltrainerFScript, -1
 	object_event 25, 26, SPRITE_COOLTRAINER_F, SPRITEMOVEDATA_WANDER, 3, 2, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, PewterCityBugCatcherScript, -1
-	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, EVENT_PEWTER_ALERT
+	object_event 29, 17, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, PewterCityGrampsScript, EVENT_BURNED_TOWER_PIT
 	object_event 32,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree1, -1
 	object_event 30,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterCityFruitTree2, -1
 	object_event 18, 31, SPRITE_OFFICER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 4, PewterTownCityPolice1Script, EVENT_BEAT_CITY_POLICE_PEWTER

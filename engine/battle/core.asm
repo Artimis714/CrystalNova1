@@ -8942,6 +8942,27 @@ BattleEnd_HandleRoamMons:
 	jr .update_roam_mons
 
 .caught_or_defeated_roam_mon
+	; Check if the defeated roaming Pokémon was Raikou
+	ld a, [wTempEnemyMonSpecies]
+	cp RAIKOU
+	jr nz, .check_entei
+
+	ld de, EVENT_BEAT_RAIKOU
+	ld b, SET_FLAG
+	call EventFlagAction
+	jr .remove_roam_mon
+
+.check_entei
+	; Check if the defeated roaming Pokémon was Entei
+	ld a, [wTempEnemyMonSpecies]
+	cp ENTEI
+	jr nz, .remove_roam_mon
+
+	ld de, EVENT_BEAT_ENTEI
+	ld b, SET_FLAG
+	call EventFlagAction
+
+.remove_roam_mon
 	call GetRoamMonHP
 	ld [hl], 0
 	call GetRoamMonMapGroup

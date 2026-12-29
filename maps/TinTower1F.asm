@@ -29,13 +29,13 @@ TinTower1FNoopScene:
 TinTower1FNPCsCallback:
 	checkevent EVENT_GOT_RAINBOW_WING
 	iftrue .GotRainbowWing
-	checkevent EVENT_BEAT_ELITE_FOUR
-	iffalse .FaceBeasts
 	special BeastsCheck
 	iffalse .FaceBeasts
+	checkevent EVENT_FOUGHT_SUICUNE
+	iftrue .FoughtSuicune
+.GotRainbowWing:
 	clearevent EVENT_TIN_TOWER_1F_WISE_TRIO_2
 	setevent EVENT_TIN_TOWER_1F_WISE_TRIO_1
-.GotRainbowWing:
 	checkevent EVENT_FOUGHT_HO_OH
 	iffalse .Done
 	appear TINTOWER1F_EUSINE
@@ -75,7 +75,7 @@ TinTower1FNPCsCallback:
 	endcallback
 
 TinTower1FStairsCallback:
-	checkevent EVENT_GOT_RAINBOW_WING
+	checkevent EVENT_SAGE_OPENS_TIN_TOWER_STAIRCASE
 	iftrue .DontHideStairs
 	changeblock 10, 2, $09 ; floor
 .DontHideStairs:
@@ -189,11 +189,10 @@ TinTower1FSage5Script:
 	opentext
 	checkevent EVENT_FOUGHT_HO_OH
 	iftrue .FoughtHoOh
-	checkevent EVENT_GOT_RAINBOW_WING
+	checkevent EVENT_SAGE_OPENS_TIN_TOWER_STAIRCASE
 	iftrue .GotRainbowWing
 	writetext TinTower1FSage5Text1
-	promptbutton
-	verbosegiveitem RAINBOW_WING
+	waitbutton
 	closetext
 	refreshscreen
 	earthquake 72
@@ -201,7 +200,7 @@ TinTower1FSage5Script:
 	playsound SFX_STRENGTH
 	changeblock 10, 2, $20 ; stairs
 	reloadmappart
-	setevent EVENT_GOT_RAINBOW_WING
+	setevent EVENT_SAGE_OPENS_TIN_TOWER_STAIRCASE
 	closetext
 	opentext
 .GotRainbowWing:
@@ -328,126 +327,6 @@ TinTower1FEusineSuicuneText:
 	para "Later, <PLAYER>!"
 	done
 
-TinTower1FSage1Text:
-	text "According to"
-	line "legend…"
-
-	para "When the souls of"
-	line "#MON and humans"
-
-	para "commune, from the"
-	line "heavens descends a"
-
-	para "#MON of rainbow"
-	line "colors…"
-
-	para "Could it mean the"
-	line "legendary #MON"
-
-	para "are testing us"
-	line "humans?"
-
-	para "If so, I can see"
-	line "why the legendary"
-
-	para "#MON of rainbow"
-	line "colors fled our"
-	cont "land."
-
-	para "During the war,"
-	line "the hands of both"
-
-	para "KANTO and JOHTO"
-	line "were stained red."
-	done
-
-TinTower1FSage2Text:
-	text "When the BRASS"
-	line "TOWER burned,"
-
-	para "three nameless"
-	line "#MON were said"
-
-	para "to have perished."
-	line "It was tragic."
-
-	para "However…"
-
-	para "A rainbow-colored"
-	line "#MON…"
-
-	para "In other words…"
-
-	para "HO-OH descended"
-	line "from the sky and"
-
-	para "gave new life to"
-	line "the three #MON."
-
-	para "They are…"
-
-	para "SUICUNE, ENTEI and"
-	line "RAIKOU."
-
-	para "That is what they"
-	line "say."
-	done
-
-TinTower1FSage3Text:
-	text "The two TOWERS are"
-	line "said to have been"
-
-	para "built to foster"
-	line "friendship and"
-
-	para "hope between #-"
-	line "MON and people."
-
-	para "That was 700 years"
-	line "ago, but the ideal"
-
-	para "still remains"
-	line "important today."
-
-	para "We must hold fast"
-	line "to these ideals"
-
-	para "as we work to"
-	line "rebuild after the"
-	cont "great War."
-	done
-
-TinTower1FSage4Text1:
-	text "HO-OH appears to"
-	line "have descended"
-
-	para "upon this, the TIN"
-	line "TOWER!"
-	done
-
-TinTower1FSage5Text1:
-	text "This will protect"
-	line "you. And you have"
-	
-	para "Already proven"
-	line "yourself worthy."
-
-	para "Please, take it."
-	done
-
-TinTower1FSage5Text2:
-	text "Now, go."
-	done
-
-TinTower1FSage6Text1:
-	text "I believe you are"
-	line "being tested."
-
-	para "Free your mind"
-	line "from uncertainty,"
-	cont "and advance."
-	done
-
 TinTower1FEusineHoOhText:
 	text "SUICUNE is one"
 	line "thing... but no"
@@ -474,69 +353,308 @@ TinTower1FEusineHoOhText:
 	cont "material."
 	done
 
+TinTower1FSage1Text:
+	text "According to our"
+	line "oldest legends..."
+
+	para "When the souls of"
+	line "#MON and humans"
+
+	para "commune, from the"
+	line "heavens descends a"
+
+	para "#MON of rainbow"
+	line "colors."
+
+	para "..."
+	line "..."
+
+	para "Sacred HO-OH has"
+	line "not been seen"
+
+	para "since the early"
+	line "days of the WAR."
+
+	para "A priestess of"
+	line "HO-OH stole the"
+
+	para "sacred RAINBOW"
+	line "WING during the"
+	cont "war."
+
+	para "Without it, HO-OH"
+	line "would not return"
+
+	para "to roost in the"
+	line "TIN TOWER."
+
+	para "..."
+	line "..."
+
+	para "The priestess?"
+
+	para "Some say she fled."
+	line "Others say she"
+
+	para "perished in the"
+	line "BRASS TOWER fire."
+
+	para "We may never know."
+	done
+
+TinTower1FSage2Text:
+	text "When the BRASS"
+	line "TOWER burned,"
+
+	para "three nameless"
+	line "#MON were said"
+
+	para "to have perished."
+	line "It was a tragedy."
+
+	para "Yet the old"
+	line "legends tell of"
+
+	para "a rainbow-colored"
+	line "#MON descending"
+
+	para "from the heavens"
+	line "and restoring"
+
+	para "life to the three"
+	line "#MON."
+
+	para "They became known"
+	line "as SUICUNE, ENTEI"
+	cont "and RAIKOU."
+
+	para "That is what our"
+	line "tradition teaches."
+	done
+
+TinTower1FSage3Text:
+	text "The two TOWERS"
+	line "were built to"
+
+	para "foster friendship"
+	line "and hope between"
+	cont "#MON and people."
+
+	para "That was 700 years"
+	line "ago."
+
+	para "Yet these ideals"
+	line "are more important"
+	cont "now than ever."
+
+	para "Our people have"
+	line "suffered enough."
+
+	para "We must rebuild"
+	line "what was lost,"
+
+	para "and remember what"
+	line "these TOWERS"
+
+	para "were built to"
+	line "represent."
+	done
+
+TinTower1FSage4Text1:
+	text "HO-OH has returned"
+	line "to the TIN TOWER!"
+
+	para "After all these"
+	line "years..."
+
+	para "This should be a"
+	line "blessing."
+
+	para "And yet..."
+
+	para "..."
+	line "..."
+
+	para "Yes, we fear what"
+	line "KANTO will do if"
+
+	para "they learn of its"
+	line "return!"
+	done
+
 TinTower1FSage4Text2:
 	text "The legendary"
 	line "#MON are said"
 
 	para "to embody three"
-	line "powers…"
+	line "great powers."
 
 	para "Lightning, the"
 	line "wrath of the gods."
 
-	para "Fire, the spark of"
-	line "life. and"
+	para "Fire, the spark"
+	line "of life."
 
 	para "Water, the ever"
 	line "changing flow of"
+	cont "time."
+
+	para "Together, they"
+	line "represent the"
+
+	para "balance HO-OH"
+	line "once restored."
+	done
+
+TinTower1FSage5Text1:
+	text "The RAINBOW WING..."
+	line "It has returned."
+
+	para "And with it, so"
+	line "has HO-OH."
+
+	para "We have guarded"
+	line "this sacred place"
+
+	para "for generations."
+	line "We cannot allow"
+
+	para "history to repeat"
+	line "itself."
+
+	para "KANTO once came"
+	line "for the legendary"
+
+	para "#MON. Now they"
+	line "rule our land."
+
+	para "We cannot protect"
+	line "HO-OH as we once"
+
+	para "did. We have no"
+	line "choice but to ask"
+	cont "for your help."
+
+	para "..."
+	line "..."
+
+	para "You intend to"
+	line "capture HO-OH?"
+
+	para "..."
+	line "..."
+
+	para "No. That cannot"
+	line "be allowed."
+
+	para "..."
+	line "..."
+
+	para "But if KANTO were"
+	line "to claim it..."
+
+	para "..."
+	line "..."
+
+	para "Such power was"
+	line "never meant for"
+	cont "human hands."
+
+	para "To capture HO-OH"
+	line "would be a tragedy."
+
+	para "But a tragedy"
+	line "we may endure,"
+
+	para "if it means keeping"
+	line "HO-OH from KANTO."
+
+	para "I would sooner"
+	line "see HO-OH in your"
+	cont "hands than theirs."
+
+	para "You understand"
+	line "what we ask?"
+
+	para "..."
+	line "..."
+
+	para "Very well."
+	done
+
+TinTower1FSage5Text2:
+	text "Please... go."
+	line "We have little"
 	cont "time."
 	done
 
 TinTower1FSage5Text3:
 	text "When the legendary"
-	line "#MON appeared…"
+	line "#MON appeared,"
 
-	para "They struck terror"
-	line "in those who saw"
-	cont "their rise."
+	para "they struck terror"
+	line "into those who"
 
-	para "And…"
+	para "witnessed their"
+	line "power."
 
 	para "Some even took to"
 	line "futile attacks."
 
 	para "The legendary"
-	line "#MON, knowing"
+	line "#MON fled,"
 
-	para "their own power,"
-	line "fled, ignoring the"
-	cont "frightened people."
+	para "knowing their"
+	line "power could bring"
 
-	para "This was the power"
-	line "KANTO hoped to"
+	para "only more fear"
+	line "and destruction."
 
-	para "gain by invading"
-	line "JOHTO. It was to"
+	para "KANTO sought to"
+	line "control them."
 
-	para "this end that they"
-	line "set fire to the"
+	para "It was for this"
+	line "purpose that they"
+
+	para "invaded JOHTO and"
+	line "came to the"
 	cont "BRASS TOWER."
 
-	para "And while they may"
-	line "have conquered us,"
+	para "The TOWER burned."
+	line "The legendary"
+	cont "#MON vanished."
 
-	para "we are lucky they"
-	line "failed in the"
-
-	para "capture of the"
-	line "legendary #MON."
+	para "We were fortunate"
+	line "that KANTO failed"
+	cont "to capture them."
 
 	para "FOREST PROTECTOR"
 	line "only knows what"
 
 	para "horrors they would"
-	line "have unleashed on"
-	cont "our people."
+	line "have unleashed."
+
+	para "And now HO-OH has"
+	line "returned..."
+
+	para "We can only pray"
+	line "that history does"
+	cont "not repeat itself."
+	done
+
+TinTower1FSage6Text1:
+	text "I believe you are"
+	line "being tested."
+
+	para "Free your mind"
+	line "from uncertainty,"
+	cont "and advance."
+
+	para "Do not mistake"
+	line "our concern for"
+
+	para "permission to"
+	line "wander freely."
 	done
 
 TinTower1FSage6Text2:

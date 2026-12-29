@@ -177,6 +177,7 @@ ENDM
 	map_const UNION_RIVER,                                 33,  7 ; 111
 	map_const GOLDENROD_ARCHIVES_BF2,                      12, 12 ; 112
 	map_const ROUTE_26_CAVE,                               15, 15 ; 113
+	map_const BURNED_TOWER_B2F,                             4,  4 ; 114
 	endgroup
 
 	newgroup ECRUTEAK                                             ;  4
