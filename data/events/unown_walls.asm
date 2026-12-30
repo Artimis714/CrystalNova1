@@ -36,6 +36,12 @@ UnownWalls:
 	unownwall "ILEX"
 ; UNOWNWORDS_WHIRL
 	unownwall "WHIRL"
+; UNOWNWORDS_HO_OH
+	unownwall "HO-OH"
+; UNOWNWORDS_MAINO
+	unownwall "MAINO"
+; UNOWNWORDS_KASA
+	unownwall "KASA"
 
 MenuHeaders_UnownWalls:
 ; UNOWNWORDS_ESCAPE
@@ -62,3 +68,12 @@ MenuHeaders_UnownWalls:
 ; UNOWNWORDS_WHIRL
 	db MENU_BACKUP_TILES
 	menu_coords 4, 4, 15, 9
+; UNOWNWORDS_HO_OH
+	db MENU_BACKUP_TILES
+	menu_coords 4, 4, 15, 9
+; UNOWNWORDS_MAINO
+	db MENU_BACKUP_TILES
+	menu_coords 4, 4, 15, 9
+; UNOWNWORDS_KASA
+	db MENU_BACKUP_TILES
+	menu_coords 5, 4, 15, 9

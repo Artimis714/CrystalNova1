@@ -1211,3 +1211,9 @@ MeowthThatsRightText::
 	text "MEOWTH!"
 	line "That's right!"
 	done
+
+StrangmarkingsText::
+	text "I've seen markings"
+	line "like this before"
+	cont "in Alph."
+	done

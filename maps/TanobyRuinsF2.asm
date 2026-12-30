@@ -211,7 +211,7 @@ YellowOrbScript:
 
 TanobyThreeUnown:
 	opentext
-	writetext strangmarkingstanoby2Text
+	farwritetext StrangmarkingsText
 	setval UNOWNWORDS_THREE
 	special DisplayUnownWords
 	closetext
@@ -219,7 +219,7 @@ TanobyThreeUnown:
 
 TanobyIsleUnown:
 	opentext
-	writetext strangmarkingstanoby2Text
+	farwritetext StrangmarkingsText
 	setval UNOWNWORDS_ISLES
 	special DisplayUnownWords
 	closetext
@@ -313,12 +313,6 @@ RedOrbNoItemText:
 	cont "pedestal..."
 	para "They resemble a"
 	line "flame."
-	done
-
-strangmarkingstanoby2Text:
-	text "I've seen markings"
-	line "like this before"
-	cont "in Alph."
 	done
 
 TanobyMewPicText:

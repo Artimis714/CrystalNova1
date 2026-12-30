@@ -79,3 +79,4 @@
 	tilecoll WALL, WALL, FLOOR, FLOOR ; 4e
 	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 4f
 	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 50
+	tilecoll WALL, WALL, WALL, WALL ; 51

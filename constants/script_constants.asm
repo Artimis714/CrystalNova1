@@ -339,6 +339,9 @@ DEF NUM_UNOWN_PUZZLES EQU const_value
 	const UNOWNWORDS_ISLES  ; 5
 	const UNOWNWORDS_ILEX   ; 6
 	const UNOWNWORDS_WHIRL  ; 7
+	const UNOWNWORDS_HO_OH  ; 8
+	const UNOWNWORDS_MAINO  ; 9
+	const UNOWNWORDS_KASA   ; a
 
 ; MoveTutor setval arguments
 	const_def 1

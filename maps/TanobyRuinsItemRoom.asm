@@ -9,7 +9,7 @@ TanobyRuinsItemRoom_MapScripts:
 
 TanobyWhirlUnown:
 	opentext
-	writetext strangmarkingstanoby3Text
+	farwritetext StrangmarkingsText
 	setval UNOWNWORDS_WHIRL
 	special DisplayUnownWords
 	closetext
@@ -17,7 +17,7 @@ TanobyWhirlUnown:
 
 TanobyIlexUnown:
 	opentext
-	writetext strangmarkingstanoby3Text
+	farwritetext StrangmarkingsText
 	setval UNOWNWORDS_ILEX
 	special DisplayUnownWords
 	closetext
@@ -57,16 +57,9 @@ TanobyGSBall:
 	closetext
 	end
 	
-
 NoRoomGSText:
 	text "You don't have"
 	line "room for this!"
-	done
-
-strangmarkingstanoby3Text:
-	text "I've seen markings"
-	line "like this before"
-	cont "in Alph."
 	done
 
 TanobyRuinsItemRoom_MapEvents:
