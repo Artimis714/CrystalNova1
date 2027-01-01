@@ -96,9 +96,6 @@ INCBIN "gfx/tilesets/tower.2bpp.lz"
 TilesetTowerMeta::
 INCBIN "data/tilesets/tower_metatiles.bin"
 
-TilesetTowerColl::
-INCLUDE "data/tilesets/tower_collision.asm"
-
 TilesetLabGFX::
 INCBIN "gfx/tilesets/lab.2bpp.lz"
 
@@ -294,6 +291,8 @@ INCBIN "data/tilesets/ruins_of_alph_metatiles.bin"
 TilesetRuinsOfAlphColl::
 INCLUDE "data/tilesets/ruins_of_alph_collision.asm"
 
+TilesetTowerColl::
+INCLUDE "data/tilesets/tower_collision.asm"
 
 SECTION "Tileset Data 8", ROMX
 

@@ -32,7 +32,7 @@ BurnedTower1FHoleAndLadderCallback:
 	iftrue .KeepHoleOpen
 	changeblock 10, 8, $32 ; floor
 .KeepHoleOpen:
-	checkevent EVENT_RELEASED_THE_BEASTS
+	checkevent EVENT_DEFEATED_JESSIE_JAMES_2
 	iftrue .HideBasement
 	changeblock 6, 14, $09 ; ladder
 .HideBasement:
