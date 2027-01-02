@@ -792,6 +792,7 @@ DEF KRIS EQU __trainer_class__
 	trainerclass JESSIEJAMES ; 46
 	const JESSIEJAMES1
 	const JESSIEJAMES2
+	const JESSIEJAMES3
 
 	trainerclass LORELEI ; 47
 	const LORELEI1

@@ -42,6 +42,8 @@ MeetMomScript:
 	setflag ENGINE_POKEGEAR
 	setflag ENGINE_PHONE_CARD
 	giveitem KEY_CHAIN
+	giveitem FRESH_WATER, 2
+	giveitem LAVA_COOKIE
 	giveitem COIN_CASE
 	addcellnum PHONE_MOM
 	setscene SCENE_PLAYERSHOUSE1F_NOOP
